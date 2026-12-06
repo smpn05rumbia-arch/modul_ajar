@@ -93,7 +93,7 @@
             <ul class="space-y-3 text-sm text-brand-50">
               <li class="flex items-start gap-3"><span class="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-accent-500/90 text-[11px] font-bold">&#10003;</span><span><strong class="font-semibold">Modul Ajar, ATP &amp; KKTP</strong> dalam satu alur kerja.</span></li>
               <li class="flex items-start gap-3"><span class="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-accent-500/90 text-[11px] font-bold">&#10003;</span><span><strong class="font-semibold">12 mata pelajaran</strong> Kelas VII&ndash;IX, termasuk Muatan Lokal.</span></li>
-              <li class="flex items-start gap-3"><span class="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-accent-500/90 text-[11px] font-bold">&#10003;</span><span><strong class="font-semibold">Unduh Word &amp; cetak PDF</strong>, riwayat tersimpan lintas perangkat.</span></li>
+              <li class="flex items-start gap-3"><span class="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-accent-500/90 text-[11px] font-bold">&#10003;</span><span><strong class="font-semibold">Unduh Word &amp; cetak PDF</strong>, riwayat tersimpan privat di perangkat masing-masing.</span></li>
             </ul>
           </div>
 
@@ -330,10 +330,9 @@
         <div class="step-card !space-y-3">
           <div class="flex items-center justify-between gap-2">
             <div>
-              <p class="step-title">Riwayat &amp; Lintas Perangkat</p>
-              <p class="step-sub">Maksimal 10 modul terakhir</p>
+              <p class="step-title">Riwayat Perangkat Ini</p>
+              <p class="step-sub">Tersimpan privat di perangkat Anda (maks. 10 modul)</p>
             </div>
-            <button type="button" id="btnCloudModal" class="hidden text-[11px] font-semibold text-brand-700 hover:text-brand-900 bg-brand-50 px-2.5 py-1 rounded-md border border-brand-200">Cloud Sync</button>
           </div>
           <div class="flex flex-wrap gap-1.5">
             <button type="button" id="btnShareLink" class="btn-ghost !text-[11px] !px-2.5 !py-1">Salin Link</button>
@@ -403,7 +402,7 @@
       <div class="flex items-start justify-between bg-brand-900 text-white rounded-t-2xl px-5 py-4">
         <div>
           <h3 class="text-sm font-bold">Panel Admin</h3>
-          <p class="text-[11px] text-brand-200">Pengaturan sekolah, database cloud, dan riwayat.</p>
+          <p class="text-[11px] text-brand-200">Pengaturan identitas sekolah dan riwayat perangkat ini.</p>
         </div>
         <button type="button" id="btnCloseAdminModal" class="text-brand-200 hover:text-white text-xl leading-none px-1" aria-label="Tutup">&times;</button>
       </div>
@@ -436,11 +435,8 @@
         </div>
 
         <div class="space-y-3 border-t border-slate-100 pt-4">
-          <p class="step-title">Database &amp; Riwayat</p>
-          <div class="flex flex-wrap gap-2">
-            <button type="button" id="btnAdminOpenCloud" class="btn-ghost flex-1 !border-brand-200 !bg-brand-50 !text-brand-800">Atur Cloud Sync</button>
-            <button type="button" id="btnAdminClearAll" class="btn-ghost !border-rose-200 !bg-rose-50 !text-rose-700 hover:!bg-rose-100">Kosongkan Riwayat</button>
-          </div>
+          <p class="step-title">Riwayat Lokal Perangkat</p>
+          <button type="button" id="btnAdminClearAll" class="btn-ghost w-full !border-rose-200 !bg-rose-50 !text-rose-700 hover:!bg-rose-100">Kosongkan Riwayat Perangkat Ini</button>
         </div>
       </div>
     </div>
@@ -1086,7 +1082,6 @@ create policy "Authenticated access" on silima_modul_ajar_riwayat
       adminSekolahInput: document.getElementById('adminSekolahInput'),
       adminKepsekInput: document.getElementById('adminKepsekInput'),
       btnAdminApplySchool: document.getElementById('btnAdminApplySchool'),
-      btnAdminOpenCloud: document.getElementById('btnAdminOpenCloud'),
       btnAdminClearAll: document.getElementById('btnAdminClearAll'),
       mapel: document.getElementById('inputMapel'),
       kelas: document.getElementById('inputKelas'),
@@ -1113,7 +1108,6 @@ create policy "Authenticated access" on silima_modul_ajar_riwayat
       btnShareLink: document.getElementById('btnShareLink'),
       btnExportJson: document.getElementById('btnExportJson'),
       inputImportJson: document.getElementById('inputImportJson'),
-      btnCloudModal: document.getElementById('btnCloudModal'),
       cloudModal: document.getElementById('cloudModal'),
       btnCloseCloudModal: document.getElementById('btnCloseCloudModal'),
       inputCloudProvider: document.getElementById('inputCloudProvider'),
@@ -1896,86 +1890,33 @@ INSTRUKSI PENYUSUNAN:
       kodeGuru: 'umum'
     };
 
-    async function loadHistory() {
-      if (cloudConfig.provider === 'gas' && cloudConfig.gasUrl) {
-        try {
-          const endpoint = `${cloudConfig.gasUrl}?kode=${encodeURIComponent(cloudConfig.kodeGuru)}`;
-          const res = await fetch(endpoint);
-          if (res.ok) {
-            const rows = await res.json();
-            if (Array.isArray(rows)) {
-              state.history = rows;
-              renderHistory();
-              return;
-            }
+    const LOCAL_HISTORY_KEY = 'portal_modul_ajar_smp_history_v1';
+
+    function loadHistory() {
+      try {
+        const raw = localStorage.getItem(LOCAL_HISTORY_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (Array.isArray(parsed)) {
+            state.history = parsed;
           }
-        } catch (e) {
-          showToast('Gagal memuat Google Sheets, menggunakan riwayat sesi.');
         }
-      } else if (cloudConfig.provider === 'supabase' && cloudConfig.url && cloudConfig.key) {
-        try {
-          const endpoint = `${cloudConfig.url.replace(/\/$/, '')}/rest/v1/silima_modul_ajar_riwayat?kode_guru=eq.${encodeURIComponent(cloudConfig.kodeGuru)}&order=created_at.desc&limit=12`;
-          const res = await fetch(endpoint, {
-            headers: {
-              'apikey': cloudConfig.key,
-              'Authorization': `Bearer ${state.supabaseToken || cloudConfig.key}`
-            }
-          });
-          if (res.ok) {
-            const rows = await res.json();
-            state.history = rows.map(r => r.payload);
-            renderHistory();
-            return;
-          }
-        } catch (e) {
-          showToast('Gagal memuat Supabase, menggunakan riwayat sesi.');
-        }
+      } catch (e) {
+        state.history = [];
       }
       renderHistory();
     }
 
-    async function saveHistory(moduleData) {
+    function saveHistory(moduleData) {
       state.history = [moduleData, ...state.history.filter(h =>
         !(h.mapelKey === moduleData.mapelKey && h.kelas === moduleData.kelas && h.semester === moduleData.semester && h.materiTitle === moduleData.materiTitle)
       )].slice(0, 10);
-      renderHistory();
-
-      if (cloudConfig.provider === 'gas' && cloudConfig.gasUrl) {
-        try {
-          await fetch(cloudConfig.gasUrl, {
-            method: 'POST',
-            mode: 'no-cors',
-            body: JSON.stringify({
-              id: moduleData.id,
-              kode_guru: cloudConfig.kodeGuru,
-              payload: moduleData
-            })
-          });
-        } catch (e) {
-          showToast('Tersimpan di sesi (Google Sheets belum terhubung).');
-        }
-      } else if (cloudConfig.provider === 'supabase' && cloudConfig.url && cloudConfig.key) {
-        try {
-          const endpoint = `${cloudConfig.url.replace(/\/$/, '')}/rest/v1/silima_modul_ajar_riwayat`;
-          const res = await fetch(endpoint, {
-            method: 'POST',
-            headers: {
-              'apikey': cloudConfig.key,
-              'Authorization': `Bearer ${state.supabaseToken || cloudConfig.key}`,
-              'Content-Type': 'application/json',
-              'Prefer': 'resolution=merge-duplicates'
-            },
-            body: JSON.stringify({
-              id: moduleData.id,
-              kode_guru: cloudConfig.kodeGuru,
-              payload: moduleData
-            })
-          });
-          if (!res.ok) showToast('Tersimpan di sesi, tetapi gagal ke Supabase (cek tabel & izin).');
-        } catch (e) {
-          showToast('Tersimpan di sesi (Supabase belum terhubung).');
-        }
+      try {
+        localStorage.setItem(LOCAL_HISTORY_KEY, JSON.stringify(state.history));
+      } catch (e) {
+        // Abaikan jika browser membatasi penyimpanan lokal
       }
+      renderHistory();
     }
 
     function encodeSharePayload(d) {
@@ -2225,8 +2166,9 @@ INSTRUKSI PENYUSUNAN:
 
     el.btnClearHistory.addEventListener('click', () => {
       state.history = [];
+      try { localStorage.removeItem(LOCAL_HISTORY_KEY); } catch (e) {}
       renderHistory();
-      showToast('Daftar riwayat sesi dibersihkan.');
+      showToast('Riwayat di perangkat ini dibersihkan.');
     });
 
     el.btnShareLink.addEventListener('click', () => {
@@ -2264,6 +2206,7 @@ INSTRUKSI PENYUSUNAN:
           const imported = JSON.parse(ev.target.result);
           if (Array.isArray(imported)) {
             state.history = imported.slice(0, 15);
+            try { localStorage.setItem(LOCAL_HISTORY_KEY, JSON.stringify(state.history)); } catch (e) {}
             renderHistory();
             if (state.history[0]) {
               state.currentModule = state.history[0];
@@ -2289,16 +2232,7 @@ INSTRUKSI PENYUSUNAN:
 
     el.inputCloudProvider.addEventListener('change', toggleCloudProviderFields);
 
-    el.btnCloudModal.addEventListener('click', () => {
-      el.inputCloudProvider.value = cloudConfig.provider;
-      el.inputGasUrl.value = cloudConfig.gasUrl;
-      el.inputSupabaseUrl.value = cloudConfig.url;
-      el.inputSupabaseKey.value = cloudConfig.key;
-      el.inputKodeGuru.value = cloudConfig.kodeGuru;
-      toggleCloudProviderFields();
-      el.cloudModal.classList.remove('hidden');
-      el.cloudModal.classList.add('flex');
-    });
+
 
     el.btnCloseCloudModal.addEventListener('click', () => {
       el.cloudModal.classList.add('hidden');
@@ -2365,7 +2299,6 @@ INSTRUKSI PENYUSUNAN:
       el.roleBadge.innerHTML = `<span class="w-1.5 h-1.5 rounded-full ${isAdmin ? 'bg-amber-400' : 'bg-accent-500'}"></span> ${isAdmin ? 'Admin' : 'Guru'} &bull; ${escapeHtml(shown)}`;
       el.roleBadge.className = 'hidden sm:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-semibold bg-white/10 text-white ring-1 ring-white/20 max-w-[16rem] truncate';
       el.btnAdminPanel.classList.toggle('hidden', !isAdmin);
-      el.btnCloudModal.classList.toggle('hidden', !isAdmin);
       window.scrollTo(0, 0);
       showToast(`Selamat datang, ${shown}!`);
     }
@@ -2464,8 +2397,7 @@ INSTRUKSI PENYUSUNAN:
       state.userRole = null;
       state.supabaseToken = '';
       state.userEmail = '';
-      state.history = [];
-      renderHistory();
+
       cloudConfig.kodeGuru = 'umum';
       el.loginError.classList.add('hidden');
       el.appShell.classList.add('hidden');
@@ -2500,17 +2432,14 @@ INSTRUKSI PENYUSUNAN:
       showToast('Identitas sekolah diterapkan ke formulir.');
     });
 
-    el.btnAdminOpenCloud.addEventListener('click', () => {
-      el.adminModal.classList.add('hidden');
-      el.adminModal.classList.remove('flex');
-      el.btnCloudModal.click();
-    });
+
 
     el.btnAdminClearAll.addEventListener('click', () => {
       state.history = [];
+      try { localStorage.removeItem(LOCAL_HISTORY_KEY); } catch (e) {}
       renderHistory();
       el.adminStatRiwayat.textContent = '0';
-      showToast('Riwayat sesi dikosongkan oleh Admin.');
+      showToast('Riwayat di perangkat ini dikosongkan oleh Admin.');
     });
 
     // Boot
@@ -2523,7 +2452,7 @@ INSTRUKSI PENYUSUNAN:
     loadFromUrlHash();
     [el.model, el.alat].forEach(i => i.addEventListener('change', () => generateAndRender(false)));
     [el.siswa, el.jp, el.pertemuan, el.customMateri].forEach(i => i.addEventListener('input', () => generateAndRender(false)));
-    renderHistory();
+    loadHistory();
     generateAndRender(false);
   </script>
 </body>

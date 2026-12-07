@@ -6,6 +6,7 @@
   <title>Portal Perangkat Ajar SMP — Kurikulum Merdeka &amp; Deep Learning</title>
   <meta name="theme-color" content="#0b2a5b" />
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script>
     window.tailwind = window.tailwind || {};
     tailwind.config = {
@@ -93,7 +94,7 @@
             <ul class="space-y-3 text-sm text-brand-50">
               <li class="flex items-start gap-3"><span class="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-accent-500/90 text-[11px] font-bold">&#10003;</span><span><strong class="font-semibold">Modul Ajar, ATP &amp; KKTP</strong> dalam satu alur kerja.</span></li>
               <li class="flex items-start gap-3"><span class="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-accent-500/90 text-[11px] font-bold">&#10003;</span><span><strong class="font-semibold">12 mata pelajaran</strong> Kelas VII&ndash;IX, termasuk Muatan Lokal.</span></li>
-              <li class="flex items-start gap-3"><span class="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-accent-500/90 text-[11px] font-bold">&#10003;</span><span><strong class="font-semibold">Unduh Word &amp; cetak PDF</strong>, riwayat tersimpan privat di perangkat masing-masing.</span></li>
+              <li class="flex items-start gap-3"><span class="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-accent-500/90 text-[11px] font-bold">&#10003;</span><span><strong class="font-semibold">Unduh Word &amp; cetak PDF</strong>, riwayat tersimpan privat di perangkat Anda.</span></li>
             </ul>
           </div>
 
@@ -330,8 +331,8 @@
         <div class="step-card !space-y-3">
           <div class="flex items-center justify-between gap-2">
             <div>
-              <p class="step-title">Riwayat Perangkat Ini</p>
-              <p class="step-sub">Tersimpan privat di perangkat Anda (maks. 10 modul)</p>
+              <p class="step-title">Riwayat di Perangkat Ini</p>
+              <p class="step-sub">Maks. 10 modul &bull; privat, tersimpan hanya di browser ini</p>
             </div>
           </div>
           <div class="flex flex-wrap gap-1.5">
@@ -402,7 +403,7 @@
       <div class="flex items-start justify-between bg-brand-900 text-white rounded-t-2xl px-5 py-4">
         <div>
           <h3 class="text-sm font-bold">Panel Admin</h3>
-          <p class="text-[11px] text-brand-200">Pengaturan identitas sekolah dan riwayat perangkat ini.</p>
+          <p class="text-[11px] text-brand-200">Pengaturan sekolah dan riwayat.</p>
         </div>
         <button type="button" id="btnCloseAdminModal" class="text-brand-200 hover:text-white text-xl leading-none px-1" aria-label="Tutup">&times;</button>
       </div>
@@ -435,89 +436,10 @@
         </div>
 
         <div class="space-y-3 border-t border-slate-100 pt-4">
-          <p class="step-title">Riwayat Lokal Perangkat</p>
-          <button type="button" id="btnAdminClearAll" class="btn-ghost w-full !border-rose-200 !bg-rose-50 !text-rose-700 hover:!bg-rose-100">Kosongkan Riwayat Perangkat Ini</button>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- ===================== MODAL CLOUD ===================== -->
-  <div id="cloudModal" class="no-print fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/60 backdrop-blur-sm p-4">
-    <div class="bg-white rounded-2xl border border-slate-200 max-w-lg w-full shadow-2xl max-h-[90vh] overflow-y-auto soft-scroll">
-      <div class="flex items-start justify-between bg-brand-900 text-white rounded-t-2xl px-5 py-4">
-        <div>
-          <h3 class="text-sm font-bold">Sinkronisasi Cloud</h3>
-          <p class="text-[11px] text-brand-200">Akses riwayat modul dari perangkat mana pun.</p>
-        </div>
-        <button type="button" id="btnCloseCloudModal" class="text-brand-200 hover:text-white text-xl leading-none px-1" aria-label="Tutup">&times;</button>
-      </div>
-      <div class="p-5 space-y-4">
-        <div>
-          <label for="inputCloudProvider" class="field-label">Penyedia Database</label>
-          <select id="inputCloudProvider" class="field-input">
-            <option value="gas">Google Sheets + Apps Script</option>
-            <option value="supabase">Supabase</option>
-          </select>
-        </div>
-
-        <div id="gasFields" class="space-y-2">
-          <label for="inputGasUrl" class="field-label">URL Web App Apps Script</label>
-          <input type="text" id="inputGasUrl" placeholder="https://script.google.com/macros/s/.../exec" class="field-input" />
-          <details class="text-[11px] bg-slate-50 p-3 rounded-lg border border-slate-200">
-            <summary class="font-semibold text-slate-700 cursor-pointer">Kode Google Apps Script (tempel di Google Sheets)</summary>
-            <pre class="mt-2 text-[10px] bg-slate-900 text-slate-100 p-3 rounded-lg overflow-x-auto soft-scroll">function doGet(e) {
-  var sheet = SpreadsheetApp.getActiveSpreadsheet().getActiveSheet();
-  var kode = (e.parameter.kode || 'umum').toLowerCase();
-  var rows = sheet.getDataRange().getValues();
-  var out = [];
-  for (var i = rows.length - 1; i >= 0; i--) {
-    if (String(rows[i][1] || '').toLowerCase() === kode) {
-      try { out.push(JSON.parse(rows[i][2])); } catch (err) {}
-      if (out.length >= 12) break;
-    }
-  }
-  return ContentService.createTextOutput(JSON.stringify(out)).setMimeType(ContentService.MimeType.JSON);
-}
-function doPost(e) {
-  var sheet = SpreadsheetApp.getActiveSpreadsheet().getActiveSheet();
-  var body = JSON.parse(e.postData.contents);
-  sheet.appendRow([body.id, body.kode_guru, JSON.stringify(body.payload), new Date()]);
-  return ContentService.createTextOutput(JSON.stringify({ok:true})).setMimeType(ContentService.MimeType.JSON);
-}</pre>
-          </details>
-        </div>
-
-        <div id="supabaseFields" class="hidden space-y-3">
-          <div>
-            <label for="inputSupabaseUrl" class="field-label">Project URL</label>
-            <input type="text" id="inputSupabaseUrl" placeholder="https://xxxx.supabase.co" class="field-input" />
+          <p class="step-title">Riwayat</p>
+          <div class="flex flex-wrap gap-2">
+            <button type="button" id="btnAdminClearAll" class="btn-ghost !border-rose-200 !bg-rose-50 !text-rose-700 hover:!bg-rose-100">Kosongkan Riwayat</button>
           </div>
-          <div>
-            <label for="inputSupabaseKey" class="field-label">Publishable / Anon Key</label>
-            <input type="text" id="inputSupabaseKey" placeholder="sb_publishable_..." class="field-input" />
-          </div>
-          <details class="text-[11px] bg-slate-50 p-3 rounded-lg border border-slate-200">
-            <summary class="font-semibold text-slate-700 cursor-pointer">SQL tabel (jalankan di proyek Supabase)</summary>
-            <pre class="mt-2 text-[10px] bg-slate-900 text-slate-100 p-3 rounded-lg overflow-x-auto soft-scroll">create table if not exists silima_modul_ajar_riwayat (
-  id text primary key,
-  kode_guru text not null,
-  payload jsonb not null,
-  created_at timestamptz default now()
-);
-alter table silima_modul_ajar_riwayat enable row level security;
--- Hanya pengguna yang sudah login yang boleh membaca/menulis:
-create policy "Authenticated access" on silima_modul_ajar_riwayat
-  for all to authenticated using (true) with check (true);</pre>
-          </details>
-        </div>
-
-        <div>
-          <label for="inputKodeGuru" class="field-label">Kode Unik Guru / Sekolah</label>
-          <input type="text" id="inputKodeGuru" placeholder="mis. smp1-andi" class="field-input" />
-        </div>
-        <div class="flex justify-end pt-1">
-          <button type="button" id="btnSaveCloud" class="btn-primary !py-2 !text-xs">Simpan &amp; Muat dari Cloud</button>
         </div>
       </div>
     </div>
@@ -1108,16 +1030,6 @@ create policy "Authenticated access" on silima_modul_ajar_riwayat
       btnShareLink: document.getElementById('btnShareLink'),
       btnExportJson: document.getElementById('btnExportJson'),
       inputImportJson: document.getElementById('inputImportJson'),
-      cloudModal: document.getElementById('cloudModal'),
-      btnCloseCloudModal: document.getElementById('btnCloseCloudModal'),
-      inputCloudProvider: document.getElementById('inputCloudProvider'),
-      gasFields: document.getElementById('gasFields'),
-      supabaseFields: document.getElementById('supabaseFields'),
-      inputGasUrl: document.getElementById('inputGasUrl'),
-      inputSupabaseUrl: document.getElementById('inputSupabaseUrl'),
-      inputSupabaseKey: document.getElementById('inputSupabaseKey'),
-      inputKodeGuru: document.getElementById('inputKodeGuru'),
-      btnSaveCloud: document.getElementById('btnSaveCloud'),
       historyList: document.getElementById('historyList'),
       tabModul: document.getElementById('tabModul'),
       tabAtp: document.getElementById('tabAtp'),
@@ -1882,41 +1794,43 @@ INSTRUKSI PENYUSUNAN:
     // =========================================================
     // 6. CROSS-DEVICE HISTORY (CLOUD SUPABASE + SHARE LINK + JSON)
     // =========================================================
+    // Konfigurasi Supabase hanya untuk LOGIN (SSO). Riwayat modul TIDAK dikirim ke server.
     const cloudConfig = {
-      provider: 'supabase',
-      gasUrl: '',
       url: 'https://nzxjrvtmfulpafuabwgm.supabase.co',
-      key: 'sb_publishable_PeKzehl-gecaXoyoCG_g5w_q9t0gimc',
-      kodeGuru: 'umum'
+      key: 'sb_publishable_PeKzehl-gecaXoyoCG_g5w_q9t0gimc'
     };
 
-    const LOCAL_HISTORY_KEY = 'portal_modul_ajar_smp_history_v1';
+    // Klien Supabase dengan pengaturan bawaan: sesi login disimpan di localStorage
+    // (kunci sb-<proyek>-auth-token) sehingga SAMA dengan Roster & SILIMA -> single sign-on.
+    const sb = (window.supabase && window.supabase.createClient)
+      ? window.supabase.createClient(cloudConfig.url, cloudConfig.key)
+      : null;
+
+    // Riwayat modul disimpan per perangkat (localStorage), jadi guru yang memakai akun
+    // bersama tidak bisa saling melihat riwayat. Pindah perangkat: pakai Ekspor/Impor .json.
+    const HISTORY_KEY = 'modul_ajar_riwayat_v1';
+    const HISTORY_MAX = 10;
+
+    function persistHistory() {
+      try { localStorage.setItem(HISTORY_KEY, JSON.stringify(state.history.slice(0, HISTORY_MAX))); }
+      catch (e) { showToast('Riwayat tidak dapat disimpan di browser ini (penyimpanan penuh atau diblokir).'); }
+    }
 
     function loadHistory() {
       try {
-        const raw = localStorage.getItem(LOCAL_HISTORY_KEY);
-        if (raw) {
-          const parsed = JSON.parse(raw);
-          if (Array.isArray(parsed)) {
-            state.history = parsed;
-          }
-        }
-      } catch (e) {
-        state.history = [];
-      }
+        const raw = localStorage.getItem(HISTORY_KEY);
+        const arr = raw ? JSON.parse(raw) : [];
+        state.history = Array.isArray(arr) ? arr.slice(0, HISTORY_MAX) : [];
+      } catch (e) { state.history = []; }
       renderHistory();
     }
 
     function saveHistory(moduleData) {
       state.history = [moduleData, ...state.history.filter(h =>
         !(h.mapelKey === moduleData.mapelKey && h.kelas === moduleData.kelas && h.semester === moduleData.semester && h.materiTitle === moduleData.materiTitle)
-      )].slice(0, 10);
-      try {
-        localStorage.setItem(LOCAL_HISTORY_KEY, JSON.stringify(state.history));
-      } catch (e) {
-        // Abaikan jika browser membatasi penyimpanan lokal
-      }
+      )].slice(0, HISTORY_MAX);
       renderHistory();
+      persistHistory();
     }
 
     function encodeSharePayload(d) {
@@ -2165,10 +2079,12 @@ INSTRUKSI PENYUSUNAN:
     });
 
     el.btnClearHistory.addEventListener('click', () => {
+      if (!state.history.length) return;
+      if (!confirm('Hapus semua riwayat modul di perangkat ini?')) return;
       state.history = [];
-      try { localStorage.removeItem(LOCAL_HISTORY_KEY); } catch (e) {}
+      persistHistory();
       renderHistory();
-      showToast('Riwayat di perangkat ini dibersihkan.');
+      showToast('Riwayat di perangkat ini dihapus.');
     });
 
     el.btnShareLink.addEventListener('click', () => {
@@ -2205,8 +2121,8 @@ INSTRUKSI PENYUSUNAN:
         try {
           const imported = JSON.parse(ev.target.result);
           if (Array.isArray(imported)) {
-            state.history = imported.slice(0, 15);
-            try { localStorage.setItem(LOCAL_HISTORY_KEY, JSON.stringify(state.history)); } catch (e) {}
+            state.history = imported.slice(0, HISTORY_MAX);
+            persistHistory();
             renderHistory();
             if (state.history[0]) {
               state.currentModule = state.history[0];
@@ -2222,37 +2138,6 @@ INSTRUKSI PENYUSUNAN:
       };
       reader.readAsText(file);
       e.target.value = '';
-    });
-
-    function toggleCloudProviderFields() {
-      const isGas = el.inputCloudProvider.value === 'gas';
-      el.gasFields.classList.toggle('hidden', !isGas);
-      el.supabaseFields.classList.toggle('hidden', isGas);
-    }
-
-    el.inputCloudProvider.addEventListener('change', toggleCloudProviderFields);
-
-
-
-    el.btnCloseCloudModal.addEventListener('click', () => {
-      el.cloudModal.classList.add('hidden');
-      el.cloudModal.classList.remove('flex');
-    });
-
-    el.btnSaveCloud.addEventListener('click', () => {
-      cloudConfig.provider = el.inputCloudProvider.value;
-      cloudConfig.gasUrl = el.inputGasUrl.value.trim();
-      cloudConfig.url = el.inputSupabaseUrl.value.trim();
-      cloudConfig.key = el.inputSupabaseKey.value.trim();
-      cloudConfig.kodeGuru = el.inputKodeGuru.value.trim() || 'umum';
-      el.cloudModal.classList.add('hidden');
-      el.cloudModal.classList.remove('flex');
-      if ((cloudConfig.provider === 'gas' && cloudConfig.gasUrl) || (cloudConfig.provider === 'supabase' && cloudConfig.url && cloudConfig.key)) {
-        loadHistory();
-        showToast('Terhubung ke Cloud Sync!');
-      } else {
-        showToast('Mode sesi aktif (tanpa cloud).');
-      }
     });
 
     el.tabModul.addEventListener('click', () => switchTab('modul'));
@@ -2345,47 +2230,23 @@ INSTRUKSI PENYUSUNAN:
         return;
       }
 
+      if (!sb) {
+        showLoginError('Pustaka login gagal dimuat. Periksa koneksi internet lalu muat ulang halaman.');
+        return;
+      }
+
       setLoginLoading(true);
       try {
-        const base = cloudConfig.url.replace(/\/$/, '');
-        const res = await fetch(`${base}/auth/v1/token?grant_type=password`, {
-          method: 'POST',
-          headers: { 'apikey': cloudConfig.key, 'Content-Type': 'application/json' },
-          body: JSON.stringify({ email: mappedEmail, password: p })
-        });
-        const data = await res.json().catch(() => ({}));
-        if (!(res.ok && data.access_token)) {
-          const raw = String(data.error_description || data.msg || '').toLowerCase();
-          showLoginError(raw.includes('invalid') || !raw
+        const { data, error } = await sb.auth.signInWithPassword({ email: mappedEmail, password: p });
+        if (error || !data || !data.session) {
+          const raw = String((error && error.message) || '').toLowerCase();
+          showLoginError(!raw || raw.includes('invalid')
             ? 'Username atau kata sandi tidak cocok.'
-            : (data.error_description || data.msg));
+            : error.message);
           return;
         }
-
-        state.supabaseToken = data.access_token;
-        state.userEmail = data.user?.email || u;
-        cloudConfig.provider = 'supabase';
-        cloudConfig.kodeGuru = state.userEmail;
-
-        let role = 'guru';
-        let profileName = u;
-        try {
-          const profRes = await fetch(
-            `${base}/rest/v1/silima_profiles?id=eq.${encodeURIComponent(data.user.id)}&select=nama,role`,
-            { headers: { 'apikey': cloudConfig.key, 'Authorization': `Bearer ${data.access_token}` } }
-          );
-          if (profRes.ok) {
-            const rows = await profRes.json();
-            if (rows && rows[0]) {
-              role = rows[0].role === 'admin' ? 'admin' : 'guru';
-              profileName = rows[0].nama || u;
-            }
-          }
-        } catch (err) { /* profil opsional, lanjut sebagai guru */ }
-
         el.loginPass.value = '';
-        enterPortal(role, profileName);
-        loadHistory();
+        await startSession(data.session, u);
       } catch (err) {
         showLoginError('Gagal terhubung ke server. Periksa koneksi internet Anda lalu coba lagi.');
       } finally {
@@ -2393,12 +2254,30 @@ INSTRUKSI PENYUSUNAN:
       }
     });
 
-    el.btnLogout.addEventListener('click', () => {
+    // Masuk ke portal dari sesi yang sudah ada (login baru ATAU sesi dari Roster/SILIMA)
+    async function startSession(session, fallbackName) {
+      const user = session.user || {};
+      state.userEmail = user.email || fallbackName || '';
+
+      let role = 'guru';
+      let profileName = fallbackName || (state.userEmail.split('@')[0]) || '';
+      try {
+        const { data: prof } = await sb.from('silima_profiles').select('nama,role').eq('id', user.id).maybeSingle();
+        if (prof) {
+          role = prof.role === 'admin' ? 'admin' : 'guru';
+          profileName = prof.nama || profileName;
+        }
+      } catch (err) { /* profil opsional, lanjut sebagai guru */ }
+
+      enterPortal(role, profileName);
+      loadHistory();
+    }
+
+    function showLoginScreen() {
       state.userRole = null;
       state.supabaseToken = '';
       state.userEmail = '';
-
-      cloudConfig.kodeGuru = 'umum';
+      state.history = [];
       el.loginError.classList.add('hidden');
       el.appShell.classList.add('hidden');
       el.appShell.classList.remove('flex');
@@ -2407,7 +2286,21 @@ INSTRUKSI PENYUSUNAN:
       el.loginScreen.classList.add('flex');
       el.loginScreen.style.display = 'flex';
       el.loginPass.value = '';
+    }
+
+    el.btnLogout.addEventListener('click', async () => {
+      // scope 'local': hanya perangkat ini yang keluar. Tanpa ini, akun guru bersama
+      // akan keluar di SEMUA perangkat guru lain.
+      try { if (sb) await sb.auth.signOut({ scope: 'local' }); } catch (e) {}
+      showLoginScreen();
     });
+
+    // Jika keluar dari aplikasi lain (Roster/SILIMA) di browser yang sama
+    if (sb) {
+      sb.auth.onAuthStateChange((event) => {
+        if (event === 'SIGNED_OUT' && state.userRole) showLoginScreen();
+      });
+    }
 
     el.btnAdminPanel.addEventListener('click', () => {
       el.adminStatRiwayat.textContent = String(state.history.length);
@@ -2432,14 +2325,12 @@ INSTRUKSI PENYUSUNAN:
       showToast('Identitas sekolah diterapkan ke formulir.');
     });
 
-
-
     el.btnAdminClearAll.addEventListener('click', () => {
       state.history = [];
-      try { localStorage.removeItem(LOCAL_HISTORY_KEY); } catch (e) {}
+      persistHistory();
       renderHistory();
       el.adminStatRiwayat.textContent = '0';
-      showToast('Riwayat di perangkat ini dikosongkan oleh Admin.');
+      showToast('Riwayat di perangkat ini dikosongkan.');
     });
 
     // Boot
@@ -2454,6 +2345,18 @@ INSTRUKSI PENYUSUNAN:
     [el.siswa, el.jp, el.pertemuan, el.customMateri].forEach(i => i.addEventListener('input', () => generateAndRender(false)));
     loadHistory();
     generateAndRender(false);
+
+    // SSO: kalau sudah login di Roster/SILIMA, langsung masuk tanpa mengetik lagi
+    (async function restoreSession() {
+      if (!sb) return;
+      setLoginLoading(true);
+      el.loginLabel.textContent = 'Memeriksa sesi...';
+      try {
+        const { data } = await sb.auth.getSession();
+        if (data && data.session) await startSession(data.session);
+      } catch (e) { /* tampilkan layar login */ }
+      finally { setLoginLoading(false); }
+    })();
   </script>
 </body>
 </html>

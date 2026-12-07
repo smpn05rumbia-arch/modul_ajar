@@ -214,7 +214,10 @@
             </div>
           </div>
           <div>
-            <label for="inputMateri" class="field-label">Materi Pembelajaran</label>
+            <div class="flex items-center justify-between mb-1.5">
+              <label for="inputMateri" class="field-label !mb-0">Materi Pembelajaran</label>
+              <span id="materiCountBadge" class="text-[10px] font-semibold text-brand-700 bg-brand-50 px-2 py-0.5 rounded-full">0 topik</span>
+            </div>
             <select id="inputMateri" class="field-input"></select>
           </div>
           <div id="customMateriWrap" class="hidden">
@@ -480,52 +483,73 @@
         materi: {
           '7': {
             Ganjil: [
-              { id: 'pjok7-g1', title: 'Permainan Invasi: Bola Basket (Chest Pass & Dribbling)', elemen: 'Terampil Bergerak & Belajar melalui Gerak', fokus: 'variasi gerak spesifik mengoper (chest pass/bounce pass) dan menggiring bola serta strategi mencari ruang kosong' },
-              { id: 'pjok7-g2', title: 'Permainan Invasi: Sepak Bola (Mengumpan & Menghentikan Bola)', elemen: 'Terampil Bergerak & Belajar melalui Gerak', fokus: 'keterampilan mengumpan dengan kaki bagian dalam, mengontrol bola, dan kerja sama tim dalam permainan kecil' },
-              { id: 'pjok7-g3', title: 'Permainan Net: Bola Voli (Passing Bawah & Servis Bawah)', elemen: 'Terampil Bergerak & Belajar melalui Gerak', fokus: 'posisi tubuh, perkenaan lengan saat passing bawah, dan koordinasi komunikasi tim' },
-              { id: 'pjok7-g4', title: 'Atletik: Lari Jarak Pendek & Jalan Cepat', elemen: 'Terampil Bergerak & Bergaya Hidup Aktif', fokus: 'teknik start jongkok, ayunan lengan, dan menjaga ritme napas serta langkah' },
-              { id: 'pjok7-g5', title: 'Bela Diri: Pencak Silat (Kuda-kuda, Pukulan & Tangkisan)', elemen: 'Terampil Bergerak & Belajar melalui Gerak', fokus: 'keseimbangan kuda-kuda dasar, sikap pasang, dan pengendalian emosi diri' }
+              { id: 'pjok7-g1', title: 'Permainan Invasi: Bola Basket (Chest Pass, Bounce Pass & Overhead Pass)', elemen: 'Terampil Bergerak & Belajar melalui Gerak', fokus: 'variasi gerak spesifik mengoper dan menangkap bola basket secara akurat dalam permainan kecil' },
+              { id: 'pjok7-g2', title: 'Permainan Invasi: Bola Basket (Dribbling & Shooting Dasar)', elemen: 'Terampil Bergerak & Belajar melalui Gerak', fokus: 'keterampilan menggiring bola sambil bergerak dan menembak ke ring dari jarak dekat' },
+              { id: 'pjok7-g3', title: 'Permainan Invasi: Sepak Bola (Mengumpan & Menghentikan Bola)', elemen: 'Terampil Bergerak & Belajar melalui Gerak', fokus: 'keterampilan mengumpan dengan kaki bagian dalam/luar, mengontrol bola, dan kerja sama tim' },
+              { id: 'pjok7-g4', title: 'Permainan Invasi: Sepak Bola (Menggiring & Menendang ke Gawang)', elemen: 'Terampil Bergerak & Belajar melalui Gerak', fokus: 'kelincahan menggiring bola melewati rintangan dan ketepatan menendang bola ke sasaran' },
+              { id: 'pjok7-g5', title: 'Permainan Invasi: Bola Tangan Sederhana (Lempar Tangkap & Serangan Tim)', elemen: 'Terampil Bergerak & Belajar melalui Gerak', fokus: 'koordinasi melempar dan menangkap bola sambil berlari serta transisi menyerang-bertahan' },
+              { id: 'pjok7-g6', title: 'Permainan Net: Bola Voli (Passing Bawah & Servis Bawah)', elemen: 'Terampil Bergerak & Belajar melalui Gerak', fokus: 'posisi tubuh, perkenaan lengan saat passing bawah, dan komunikasi tim' },
+              { id: 'pjok7-g7', title: 'Permainan Net: Bulu Tangkis (Pegangan Raket, Servis & Pukulan Forehand)', elemen: 'Terampil Bergerak & Belajar melalui Gerak', fokus: 'cara memegang raket, langkah kaki dasar (footwork), dan ketepatan servis' },
+              { id: 'pjok7-g8', title: 'Atletik: Lari Jarak Pendek (Start Jongkok & Akselerasi)', elemen: 'Terampil Bergerak & Bergaya Hidup Aktif', fokus: 'teknik start jongkok (bersedia-siap-ya), ayunan lengan, dan kecepatan lari 50–100 meter' },
+              { id: 'pjok7-g9', title: 'Atletik: Jalan Cepat (Teknik Langkah & Kecondongan Badan)', elemen: 'Terampil Bergerak & Bergaya Hidup Aktif', fokus: 'menjaga kontak kaki dengan tanah dan ritme ayunan pinggul serta lengan' },
+              { id: 'pjok7-g10', title: 'Bela Diri: Pencak Silat (Kuda-kuda, Sikap Pasang, Pukulan & Tangkisan)', elemen: 'Terampil Bergerak & Belajar melalui Gerak', fokus: 'keseimbangan kuda-kuda dasar, sikap pasang, dan pengendalian emosi diri' }
             ],
             Genap: [
-              { id: 'pjok7-p1', title: 'Permainan Lapangan: Bola Kasti / Rounders', elemen: 'Terampil Bergerak & Belajar melalui Gerak', fokus: 'melempar, menangkap, memukul bola, dan pengambilan keputusan berlari antartiang' },
-              { id: 'pjok7-p2', title: 'Senam Lantai: Guling Depan & Guling Belakang', elemen: 'Terampil Bergerak & Bergaya Hidup Aktif', fokus: 'kelenturan tubuh, tumpuan tangan yang aman, dan keberanian mencoba dengan pengawasan teman' },
-              { id: 'pjok7-p3', title: 'Aktivitas Gerak Berirama (Senam Irama)', elemen: 'Terampil Bergerak & Bergaya Hidup Aktif', fokus: 'keserasian langkah kaki dan ayunan lengan mengikuti ketukan musik' },
-              { id: 'pjok7-p4', title: 'Kebugaran Jasmani: Kekuatan, Kelenturan & Daya Tahan', elemen: 'Bergaya Hidup Aktif', fokus: 'mengukur denyut nadi latihan dan menyusun latihan sirkuit sederhana' },
-              { id: 'pjok7-p5', title: 'Kesehatan Remaja: Pertumbuhan Tubuh & Gizi Seimbang', elemen: 'Memilih Hidup yang Menyehatkan', fokus: 'menganalisis pola makan gizi seimbang (Isi Piringku) dan kebersihan diri masa pubertas' }
+              { id: 'pjok7-p1', title: 'Permainan Lapangan: Bola Kasti (Melempar, Menangkap & Memukul)', elemen: 'Terampil Bergerak & Belajar melalui Gerak', fokus: 'akurasi lemparan melambung/mendatar, teknik memukul, dan keputusan berlari antartiang' },
+              { id: 'pjok7-p2', title: 'Permainan Lapangan: Rounders / Kippers Sederhana', elemen: 'Terampil Bergerak & Belajar melalui Gerak', fokus: 'strategi penjagaan lapangan (fielding) dan kerja sama mematikan pelari' },
+              { id: 'pjok7-p3', title: 'Permainan Tradisional Nusantara (Gobak Sodor & Bentengan)', elemen: 'Terampil Bergerak & Belajar melalui Gerak', fokus: 'kelincahan mengubah arah gerak, strategi tim, dan pelestarian olahraga tradisional' },
+              { id: 'pjok7-p4', title: 'Senam Lantai: Guling Depan (Forward Roll) & Guling Belakang', elemen: 'Terampil Bergerak & Bergaya Hidup Aktif', fokus: 'kelenturan tubuh, tumpuan tangan yang aman, dan bantuan teman sebaya' },
+              { id: 'pjok7-p5', title: 'Senam Lantai: Sikap Lilin & Kayang Dasar', elemen: 'Terampil Bergerak & Bergaya Hidup Aktif', fokus: 'kekuatan otot perut, punggung, dan keseimbangan tumpuan tubuh' },
+              { id: 'pjok7-p6', title: 'Aktivitas Gerak Berirama (Langkah Kaki & Ayunan Lengan Dasar)', elemen: 'Terampil Bergerak & Bergaya Hidup Aktif', fokus: 'keserasian langkah kaki dan ayunan lengan mengikuti ketukan musik/hitungan' },
+              { id: 'pjok7-p7', title: 'Kebugaran Jasmani: Kekuatan, Kelenturan & Daya Tahan Jantung-Paru', elemen: 'Bergaya Hidup Aktif', fokus: 'mengukur denyut nadi latihan dan menyusun latihan sirkuit sederhana' },
+              { id: 'pjok7-p8', title: 'Kesehatan Remaja: Pertumbuhan Tubuh & Kebersihan Diri Masa Pubertas', elemen: 'Memilih Hidup yang Menyehatkan', fokus: 'memahami perubahan fisik-emosional masa pubertas dan menjaga kebersihan reproduksi' },
+              { id: 'pjok7-p9', title: 'Kesehatan Remaja: Pola Makan Sehat, Bergizi & Seimbang (Isi Piringku)', elemen: 'Memilih Hidup yang Menyehatkan', fokus: 'menganalisis kebutuhan zat gizi remaja dan menyusun menu harian sehat' }
             ]
           },
           '8': {
             Ganjil: [
-              { id: 'pjok8-g1', title: 'Permainan Invasi: Bola Basket (Lay-up & Pola Penyerangan)', elemen: 'Terampil Bergerak & Belajar melalui Gerak', fokus: 'kombinasi dribbling menuju lay-up shoot dan transisi bertahan ke menyerang' },
-              { id: 'pjok8-g2', title: 'Permainan Net: Bulu Tangkis (Servis Panjang/Pendek & Lob)', elemen: 'Terampil Bergerak & Belajar melalui Gerak', fokus: 'pegangan raket (forehand/backhand), footwork dasar, dan penempatan shuttlecock' },
-              { id: 'pjok8-g3', title: 'Permainan Net: Tenis Meja (Servis & Pukulan Forehand/Backhand)', elemen: 'Terampil Bergerak & Belajar melalui Gerak', fokus: 'pegangan bet, pantulan bola, dan refleks gerak menyamping' },
-              { id: 'pjok8-g4', title: 'Atletik: Lompat Jauh Gaya Jongkok & Tolak Peluru', elemen: 'Terampil Bergerak & Bergaya Hidup Aktif', fokus: 'awalan, tolakan satu kaki terkuat, dan teknik menolak peluru yang aman' },
-              { id: 'pjok8-g5', title: 'Bela Diri: Pencak Silat (Tendangan & Elakan Berpasangan)', elemen: 'Terampil Bergerak & Belajar melalui Gerak', fokus: 'kombinasi serang-bela terukur dan etika sportivitas bela diri' }
+              { id: 'pjok8-g1', title: 'Permainan Invasi: Bola Basket (Lay-up Shoot & Pivot)', elemen: 'Terampil Bergerak & Belajar melalui Gerak', fokus: 'kombinasi dribbling menuju lay-up shoot serta gerak memutar poros (pivot) melindungi bola' },
+              { id: 'pjok8-g2', title: 'Permainan Invasi: Sepak Bola / Futsal (Kombinasi Umpan Satu-Dua & Shooting)', elemen: 'Terampil Bergerak & Belajar melalui Gerak', fokus: 'kerja sama umpan dinding (wall pass) dan akurasi tendangan ke gawang' },
+              { id: 'pjok8-g3', title: 'Permainan Net: Bola Voli (Passing Atas & Servis Atas)', elemen: 'Terampil Bergerak & Belajar melalui Gerak', fokus: 'perkenaan jari tangan saat passing atas dan koordinasi umpan kepada penyerang' },
+              { id: 'pjok8-g4', title: 'Permainan Net: Bulu Tangkis (Servis Panjang/Pendek, Lob & Dropshot)', elemen: 'Terampil Bergerak & Belajar melalui Gerak', fokus: 'pegangan raket forehand/backhand, footwork, dan penempatan shuttlecock' },
+              { id: 'pjok8-g5', title: 'Permainan Net: Tenis Meja (Servis & Pukulan Forehand/Backhand)', elemen: 'Terampil Bergerak & Belajar melalui Gerak', fokus: 'pegangan bet (shakehand/penhold), pantulan bola, dan refleks gerak menyamping' },
+              { id: 'pjok8-g6', title: 'Atletik: Lompat Jauh Gaya Jongkok (Awalan, Tolakan, Melayang & Mendarat)', elemen: 'Terampil Bergerak & Bergaya Hidup Aktif', fokus: 'ketepatan tumpuan pada papan tolak dan pendaratan dua kaki yang aman' },
+              { id: 'pjok8-g7', title: 'Atletik: Tolak Peluru Gaya Menyamping (O\'Brien / Ortodoks)', elemen: 'Terampil Bergerak & Bergaya Hidup Aktif', fokus: 'cara memegang peluru, posisi awal menyamping, dan tolakan eksplosif yang aman' },
+              { id: 'pjok8-g8', title: 'Bela Diri: Pencak Silat (Tendangan, Elakan & Hindaran Berpasangan)', elemen: 'Terampil Bergerak & Belajar melalui Gerak', fokus: 'kombinasi serang-bela terukur dan etika sportivitas bela diri' }
             ],
             Genap: [
-              { id: 'pjok8-p1', title: 'Permainan Lapangan: Softball (Pitching & Catching)', elemen: 'Terampil Bergerak & Belajar melalui Gerak', fokus: 'koordinasi melempar cepat, menangkap dengan glove, dan strategi base running' },
-              { id: 'pjok8-p2', title: 'Senam Lantai: Meroda (Cartwheel) & Sikap Lilin', elemen: 'Terampil Bergerak & Bergaya Hidup Aktif', fokus: 'kekuatan otot inti, keseimbangan terbalik, dan teknik bantuan teman sebaya' },
+              { id: 'pjok8-p1', title: 'Permainan Lapangan: Softball (Pitching, Catching & Memukul Bola)', elemen: 'Terampil Bergerak & Belajar melalui Gerak', fokus: 'koordinasi melempar cepat, menangkap dengan glove, dan strategi base running' },
+              { id: 'pjok8-p2', title: 'Senam Lantai: Meroda (Cartwheel) & Guling Lenting', elemen: 'Terampil Bergerak & Bergaya Hidup Aktif', fokus: 'kekuatan otot inti, keseimbangan terbalik, dan teknik bantuan teman sebaya' },
               { id: 'pjok8-p3', title: 'Gerak Berirama: Rangkaian Langkah & Ayunan Lengan Berkelompok', elemen: 'Terampil Bergerak & Bergaya Hidup Aktif', fokus: 'kreativitas menyusun koreografi gerak berirama secara tim' },
-              { id: 'pjok8-p4', title: 'Aktivitas Air: Renang Gaya Dada (Pengambilan Napas & Meluncur)', elemen: 'Terampil Bergerak & Bergaya Hidup Aktif', fokus: 'koordinasi gerakan kaki katak, tarikan lengan, dan keselamatan di air' },
-              { id: 'pjok8-p5', title: 'Kesehatan: Pencegahan Pergaulan Bebas & Keselamatan Jalan Raya', elemen: 'Memilih Hidup yang Menyehatkan', fokus: 'pengambilan keputusan asertif menghadapi tekanan teman sebaya dan etika berkendara/berjalan aman' }
+              { id: 'pjok8-p4', title: 'Aktivitas Air: Renang Gaya Dada (Gerakan Kaki, Lengan & Pernapasan)', elemen: 'Terampil Bergerak & Bergaya Hidup Aktif', fokus: 'koordinasi gerakan kaki katak, tarikan lengan, dan keselamatan di kolam renang' },
+              { id: 'pjok8-p5', title: 'Kebugaran Jasmani: Kelincahan, Kecepatan & Keseimbangan', elemen: 'Bergaya Hidup Aktif', fokus: 'melatih komponen kebugaran terkait keterampilan gerak melalui pos latihan' },
+              { id: 'pjok8-p6', title: 'Kesehatan: Pencegahan Pergaulan Bebas pada Remaja', elemen: 'Memilih Hidup yang Menyehatkan', fokus: 'pengambilan keputusan asertif menghadapi tekanan negatif teman sebaya' },
+              { id: 'pjok8-p7', title: 'Kesehatan: Keselamatan Diri dan Orang Lain di Jalan Raya', elemen: 'Memilih Hidup yang Menyehatkan', fokus: 'memahami rambu lalu lintas, etika pejalan kaki/pesepeda, dan pencegahan kecelakaan' }
             ]
           },
           '9': {
             Ganjil: [
-              { id: 'pjok9-g1', title: 'Permainan Invasi: Sepak Bola (Strategi Formasi & Pressing)', elemen: 'Terampil Bergerak & Belajar melalui Gerak', fokus: 'evaluasi taktik menyerang-bertahan, komunikasi kapten tim, dan fair play' },
-              { id: 'pjok9-g2', title: 'Permainan Net: Bola Voli (Passing Atas, Smash & Blocking)', elemen: 'Terampil Bergerak & Belajar melalui Gerak', fokus: 'rangkaian umpan-smash-bendungan dalam permainan 4v4 atau 6v6' },
-              { id: 'pjok9-g3', title: 'Atletik: Lari Estafet (4x100m) & Lempar Cakram', elemen: 'Terampil Bergerak & Bergaya Hidup Aktif', fokus: 'teknik pergantian tongkat estafet (visual/non-visual) dan putaran lempar cakram' },
-              { id: 'pjok9-g4', title: 'Bela Diri: Pencak Silat (Rangkaian Jurus Tunggal)', elemen: 'Terampil Bergerak & Belajar melalui Gerak', fokus: 'penghayatan gerak, ketepatan sasaran, dan pengendalian napas' }
+              { id: 'pjok9-g1', title: 'Permainan Invasi: Sepak Bola (Strategi Formasi & Pressing Tim)', elemen: 'Terampil Bergerak & Belajar melalui Gerak', fokus: 'evaluasi taktik menyerang-bertahan, kepemimpinan kapten tim, dan fair play' },
+              { id: 'pjok9-g2', title: 'Permainan Invasi: Bola Basket (Taktik Penyerangan & Zone Defense)', elemen: 'Terampil Bergerak & Belajar melalui Gerak', fokus: 'penerapan pola penyerangan dan pertahanan wilayah dalam permainan 3v3 atau 5v5' },
+              { id: 'pjok9-g3', title: 'Permainan Net: Bola Voli (Kombinasi Umpan, Smash & Blocking)', elemen: 'Terampil Bergerak & Belajar melalui Gerak', fokus: 'rangkaian umpan-smash-bendungan dalam permainan 4v4 atau 6v6' },
+              { id: 'pjok9-g4', title: 'Permainan Net: Bulu Tangkis (Strategi Permainan Tunggal & Ganda)', elemen: 'Terampil Bergerak & Belajar melalui Gerak', fokus: 'rotasi posisi ganda dan variasi pukulan menyerang-bertahan' },
+              { id: 'pjok9-g5', title: 'Permainan Net: Tenis Meja (Variasi Spin & Taktik Permainan Ganda)', elemen: 'Terampil Bergerak & Belajar melalui Gerak', fokus: 'pergerakan kaki bergantian (footwork ganda) dan pengembalian bola terarah' },
+              { id: 'pjok9-g6', title: 'Atletik: Lari Estafet (4x100m) & Pergantian Tongkat', elemen: 'Terampil Bergerak & Bergaya Hidup Aktif', fokus: 'teknik pergantian tongkat estafet (visual/non-visual) di zona pergantian' },
+              { id: 'pjok9-g7', title: 'Atletik: Lempar Cakram & Lompat Tinggi Gaya Straddle/Flop Dasar', elemen: 'Terampil Bergerak & Bergaya Hidup Aktif', fokus: 'putaran lempar cakram yang aman dan koordinasi tolakan lompat tinggi' },
+              { id: 'pjok9-g8', title: 'Bela Diri: Pencak Silat (Rangkaian Jurus Tunggal Baku)', elemen: 'Terampil Bergerak & Belajar melalui Gerak', fokus: 'penghayatan gerak, ketepatan sasaran, dan pengendalian napas' }
             ],
             Genap: [
-              { id: 'pjok9-p1', title: 'Kebugaran Jasmani: Tes Kebugaran Pelajar & Program Latihan Mandiri', elemen: 'Bergaya Hidup Aktif', fokus: 'mengukur VO2Max/daya tahan dan merancang jadwal latihan mingguan pribadi' },
-              { id: 'pjok9-p2', title: 'Senam Lantai & Gerak Berirama: Rangkaian Keterampilan Terpadu', elemen: 'Terampil Bergerak & Bergaya Hidup Aktif', fokus: 'menggabungkan unsur kekuatan, kelenturan, dan ritme dalam penampilan kelompok' },
-              { id: 'pjok9-p3', title: 'Kesehatan: Pertolongan Pertama pada Kecelakaan (P3K) Lapangan', elemen: 'Memilih Hidup yang Menyehatkan', fokus: 'simulasi penanganan cedera olahraga ringan (RICE), luka lecet, dan pingsan' },
-              { id: 'pjok9-p4', title: 'Aktivitas Fisik dalam Pencegahan Penyakit Tidak Menular', elemen: 'Memilih Hidup yang Menyehatkan', fokus: 'menganalisis risiko gaya hidup sedenter dan kebiasaan aktif sepanjang hayat' }
+              { id: 'pjok9-p1', title: 'Kebugaran Jasmani: Tes Kebugaran Pelajar & Program Latihan Mandiri', elemen: 'Bergaya Hidup Aktif', fokus: 'mengukur daya tahan jantung-paru dan merancang jadwal latihan mingguan pribadi' },
+              { id: 'pjok9-p2', title: 'Senam Lantai: Rangkaian Gerak Keseimbangan, Putaran & Lompatan', elemen: 'Terampil Bergerak & Bergaya Hidup Aktif', fokus: 'menggabungkan minimal tiga elemen gerak senam lantai secara mulus dan aman' },
+              { id: 'pjok9-p3', title: 'Gerak Berirama: Kreasi Senam Kebugaran Pelajar Berkelompok', elemen: 'Terampil Bergerak & Bergaya Hidup Aktif', fokus: 'merancang rangkaian pemanasan, inti, dan pendinginan berirama secara kolaboratif' },
+              { id: 'pjok9-p4', title: 'Aktivitas Air: Renang Gaya Bebas & Penyelamatan Diri di Air', elemen: 'Terampil Bergerak & Memilih Hidup yang Menyehatkan', fokus: 'koordinasi kayuhan lengan, tendangan kaki, dan prinsip keselamatan air' },
+              { id: 'pjok9-p5', title: 'Kesehatan: Pertolongan Pertama pada Kecelakaan (P3K) Lapangan', elemen: 'Memilih Hidup yang Menyehatkan', fokus: 'simulasi penanganan cedera olahraga ringan (RICE), luka lecet, mimisan, dan pingsan' },
+              { id: 'pjok9-p6', title: 'Kesehatan: Peran Aktivitas Fisik dalam Pencegahan Penyakit & Bahaya NAPZA', elemen: 'Memilih Hidup yang Menyehatkan', fokus: 'menganalisis risiko gaya hidup sedenter serta dampak rokok, alkohol, dan NAPZA' }
             ]
           }
         }
       },
+
       matematika: {
         name: 'Matematika',
         short: 'Matematika',
@@ -534,46 +558,65 @@
         materi: {
           '7': {
             Ganjil: [
-              { id: 'mtk7-g1', title: 'Bilangan Bulat & Operasi Hitung Kontekstual', elemen: 'Bilangan', fokus: 'membandingkan dan mengoperasikan bilangan bulat dalam masalah suhu, keuangan, dan ketinggian' },
-              { id: 'mtk7-g2', title: 'Bilangan Rasional (Pecahan, Desimal & Persen)', elemen: 'Bilangan', fokus: 'mengubah bentuk bilangan rasional dan menyelesaikan masalah diskon/pembagian porsi' },
-              { id: 'mtk7-g3', title: 'Rasio, Skala & Perbandingan Senilai/Berbalik Nilai', elemen: 'Bilangan', fokus: 'menghitung skala peta, resep masakan, dan perbandingan kecepatan-waktu' },
-              { id: 'mtk7-g4', title: 'Bentuk Aljabar & Operasi Sederhana', elemen: 'Aljabar', fokus: 'menyatakan situasi sehari-hari ke bentuk aljabar dan menyederhanakan suku sejenis' }
+              { id: 'mtk7-g1', title: 'Bilangan Bulat: Membandingkan & Operasi Hitung Kontekstual', elemen: 'Bilangan', fokus: 'mengoperasikan penjumlahan, pengurangan, perkalian, dan pembagian bilangan bulat pada masalah suhu/ketinggian' },
+              { id: 'mtk7-g2', title: 'Faktor Bilangan Bulat (FPB dan KPK dalam Masalah Nyata)', elemen: 'Bilangan', fokus: 'menyelesaikan masalah penjadwalan dan pembagian barang menggunakan FPB dan KPK' },
+              { id: 'mtk7-g3', title: 'Bilangan Rasional: Membandingkan Pecahan, Desimal & Persen', elemen: 'Bilangan', fokus: 'mengubah berbagai bentuk bilangan rasional dan mengurutkannya pada garis bilangan' },
+              { id: 'mtk7-g4', title: 'Operasi Hitung Bilangan Rasional dalam Kehidupan Sehari-hari', elemen: 'Bilangan', fokus: 'menyelesaikan masalah pembagian porsi, pengukuran bahan, dan estimasi hasil operasi' },
+              { id: 'mtk7-g5', title: 'Rasio, Laju Perubahan Satuan & Skala Peta/Denah', elemen: 'Bilangan', fokus: 'menghitung jarak sebenarnya dari skala denah dan membandingkan harga satuan barang' },
+              { id: 'mtk7-g6', title: 'Proporsi: Perbandingan Senilai dan Perbandingan Berbalik Nilai', elemen: 'Bilangan', fokus: 'membedakan dan memecahkan masalah perbandingan senilai (resep) dan berbalik nilai (waktu kerja)' },
+              { id: 'mtk7-g7', title: 'Bentuk Aljabar: Unsur Aljabar, Sifat Operasi & Pemodelan', elemen: 'Aljabar', fokus: 'menyatakan situasi sehari-hari ke bentuk aljabar dan menyederhanakan suku sejenis' }
             ],
             Genap: [
-              { id: 'mtk7-p1', title: 'Persamaan & Pertidaksamaan Linear Satu Variabel (PLSV)', elemen: 'Aljabar', fokus: 'memodelkan masalah nyata menjadi persamaan linear dan menemukan solusinya' },
-              { id: 'mtk7-p2', title: 'Aritmetika Sosial (Untung, Rugi, Diskon, Pajak & Bunga)', elemen: 'Bilangan', fokus: 'literasi finansial sederhana dalam transaksi jual beli di kantin/pasar' },
-              { id: 'mtk7-p3', title: 'Garis, Sudut & Hubungan Antarsudut', elemen: 'Geometri', fokus: 'menentukan besar sudut berpelurus, berpenyiku, dan sudut pada garis sejajar' },
-              { id: 'mtk7-p4', title: 'Penyajian Data & Diagram Statistika', elemen: 'Analisis Data dan Peluang', fokus: 'mengumpulkan data kelas dan menyajikannya dalam diagram batang, garis, dan lingkaran' }
+              { id: 'mtk7-p1', title: 'Persamaan Linear Satu Variabel (PLSV)', elemen: 'Aljabar', fokus: 'memodelkan masalah kontekstual menjadi persamaan linear dan menemukan himpunan selesaiannya' },
+              { id: 'mtk7-p2', title: 'Pertidaksamaan Linear Satu Variabel (PtLSV)', elemen: 'Aljabar', fokus: 'menentukan batasan nilai (minimum/maksimum) pada persoalan anggaran dan kapasitas' },
+              { id: 'mtk7-p3', title: 'Aritmetika Sosial: Untung, Rugi, Diskon, Pajak & Bunga Tunggal', elemen: 'Bilangan', fokus: 'literasi finansial sederhana dalam transaksi jual beli, bruto-neto-tara, dan tabungan' },
+              { id: 'mtk7-p4', title: 'Garis dan Sudut: Hubungan Antarsudut pada Garis Sejajar', elemen: 'Geometri', fokus: 'menentukan besar sudut berpelurus, berpenyiku, bertolak belakang, sehadap, dan berseberangan' },
+              { id: 'mtk7-p5', title: 'Segi Empat dan Segitiga: Sifat, Keliling & Luas Kontekstual', elemen: 'Geometri & Pengukuran', fokus: 'menghitung luas dan keliling bangun datar serta penerapannya pada denah/lahan' },
+              { id: 'mtk7-p6', title: 'Kesebangunan pada Segitiga dan Segi Empat (Pengantar)', elemen: 'Geometri', fokus: 'menentukan panjang sisi bangun datar menggunakan sifat perbandingan sisi bersesuaian' },
+              { id: 'mtk7-p7', title: 'Data dan Diagram Statistika (Batang, Garis & Lingkaran)', elemen: 'Analisis Data dan Peluang', fokus: 'mengumpulkan data kelas dan memilih jenis diagram yang paling tepat untuk menyajikannya' }
             ]
           },
           '8': {
             Ganjil: [
-              { id: 'mtk8-g1', title: 'Bilangan Berpangkat (Eksponen) & Bentuk Akar', elemen: 'Bilangan', fokus: 'menyederhanakan bilangan berpangkat bulat dan notasi ilmiah' },
-              { id: 'mtk8-g2', title: 'Teorema Pythagoras & Penerapannya', elemen: 'Geometri', fokus: 'membuktikan teorema Pythagoras dan menghitung jarak pada bidang datar/tangga' },
-              { id: 'mtk8-g3', title: 'Persamaan Linear Satu Variabel & Koordinat Kartesius', elemen: 'Aljabar', fokus: 'menentukan posisi titik pada bidang koordinat dan pola garis' },
-              { id: 'mtk8-g4', title: 'Relasi, Fungsi & Persamaan Garis Lurus', elemen: 'Aljabar', fokus: 'menyajikan fungsi dalam diagram panah, grafik, dan menentukan gradien garis' }
+              { id: 'mtk8-g1', title: 'Bilangan Berpangkat (Eksponen) Bulat Positif, Nol & Negatif', elemen: 'Bilangan', fokus: 'menerapkan sifat operasi bilangan berpangkat bulat dalam penyederhanaan ekspresi' },
+              { id: 'mtk8-g2', title: 'Bentuk Akar & Operasi Penyederhanaannya', elemen: 'Bilangan', fokus: 'menyederhanakan bentuk akar dan merasionalkan penyebut pecahan sederhana' },
+              { id: 'mtk8-g3', title: 'Penulisan Bentuk Baku (Notasi Ilmiah)', elemen: 'Bilangan', fokus: 'menuliskan bilangan sangat besar (jarak planet) dan sangat kecil (ukuran sel) dalam notasi ilmiah' },
+              { id: 'mtk8-g4', title: 'Teorema Pythagoras & Kebalikannya (Jenis Segitiga)', elemen: 'Geometri', fokus: 'membuktikan teorema Pythagoras dan menentukan jenis segitiga siku-siku, lancip, atau tumpul' },
+              { id: 'mtk8-g5', title: 'Penerapan Teorema Pythagoras & Segitiga Siku-siku Khusus', elemen: 'Geometri', fokus: 'menghitung jarak dua titik pada bidang datar, tinggi tangga, dan diagonal bangun' },
+              { id: 'mtk8-g6', title: 'Sistem Koordinat Kartesius & Pola Konfigurasi Objek', elemen: 'Aljabar & Geometri', fokus: 'menentukan posisi titik terhadap sumbu koordinat dan merumuskan pola barisan' },
+              { id: 'mtk8-g7', title: 'Relasi dan Fungsi (Domain, Kodomain, Range & Nilai Fungsi)', elemen: 'Aljabar', fokus: 'membedakan relasi dan fungsi serta menyajikannya dalam diagram panah, tabel, dan grafik' }
             ],
             Genap: [
-              { id: 'mtk8-p1', title: 'Sistem Persamaan Linear Dua Variabel (SPLDV)', elemen: 'Aljabar', fokus: 'menyelesaikan masalah harga paket barang dengan metode grafik, substitusi, dan eliminasi' },
-              { id: 'mtk8-p2', title: 'Unsur Lingkaran, Keliling, Luas & Panjang Busur', elemen: 'Geometri & Pengukuran', fokus: 'menghitung luas juring dan penerapan keliling roda dalam kehidupan nyata' },
-              { id: 'mtk8-p3', title: 'Bangun Ruang Sisi Datar (Kubus, Balok, Prisma & Limas)', elemen: 'Geometri & Pengukuran', fokus: 'menghitung luas permukaan jaring-jaring kemasan dan volume bangun ruang' },
-              { id: 'mtk8-p4', title: 'Statistika (Mean, Median, Modus) & Peluang Empirik', elemen: 'Analisis Data dan Peluang', fokus: 'menganalisis ukuran pemusatan data dan percobaan peluang sederhana' }
+              { id: 'mtk8-p1', title: 'Persamaan Garis Lurus: Gradien (Kemiringan) & Grafik', elemen: 'Aljabar', fokus: 'menentukan gradien dan menyusun persamaan garis lurus dari grafik atau dua titik' },
+              { id: 'mtk8-p2', title: 'Sistem Persamaan Linear Dua Variabel (SPLDV) Metode Grafik & Substitusi', elemen: 'Aljabar', fokus: 'menemukan titik potong dua garis dan menyelesaikan model persamaan dua variabel' },
+              { id: 'mtk8-p3', title: 'SPLDV Metode Eliminasi & Campuran dalam Pemecahan Masalah', elemen: 'Aljabar', fokus: 'menyelesaikan masalah harga paket barang, tiket, dan campuran secara sistematis' },
+              { id: 'mtk8-p4', title: 'Lingkaran: Unsur, Keliling, Luas, Panjang Busur & Luas Juring', elemen: 'Geometri & Pengukuran', fokus: 'menghitung luas juring dan penerapan keliling roda dalam kehidupan nyata' },
+              { id: 'mtk8-p5', title: 'Bangun Ruang Sisi Datar: Kubus dan Balok (Jaring-jaring, Luas & Volume)', elemen: 'Geometri & Pengukuran', fokus: 'menghitung luas permukaan kemasan dan volume wadah berbentuk kubus/balok' },
+              { id: 'mtk8-p6', title: 'Bangun Ruang Sisi Datar: Prisma dan Limas', elemen: 'Geometri & Pengukuran', fokus: 'menghitung luas permukaan dan volume tenda/atap berbentuk prisma dan limas' },
+              { id: 'mtk8-p7', title: 'Statistika (Ukuran Pemusatan & Penyebaran Data) serta Peluang Empirik', elemen: 'Analisis Data dan Peluang', fokus: 'menghitung mean, median, modus, jangkauan, kuartil, dan melakukan percobaan peluang' }
             ]
           },
           '9': {
             Ganjil: [
-              { id: 'mtk9-g1', title: 'Sistem Persamaan Linear & Fungsi Kuadrat (Pengantar)', elemen: 'Aljabar', fokus: 'menganalisis grafik parabola lintasan benda dan menentukan titik puncak' },
-              { id: 'mtk9-g2', title: 'Bangun Ruang Sisi Lengkung (Tabung, Kerucut & Bola)', elemen: 'Geometri & Pengukuran', fokus: 'menghitung volume dan luas permukaan wadah berbentuk tabung, kerucut, dan bola' },
-              { id: 'mtk9-g3', title: 'Transformasi Geometri (Translasi, Refleksi, Rotasi, Dilatasi)', elemen: 'Geometri', fokus: 'menerapkan pergeseran, pencerminan, perputaran, dan pembesaran pada motif batik/koordinat' }
+              { id: 'mtk9-g1', title: 'Sistem Persamaan Linear Dua Variabel (Pendalaman Masalah Kompleks)', elemen: 'Aljabar', fokus: 'memecahkan soal cerita lintas konteks menggunakan pemodelan SPLDV' },
+              { id: 'mtk9-g2', title: 'Persamaan Kuadrat: Akar Persamaan & Pemfaktoran', elemen: 'Aljabar', fokus: 'menentukan akar-akar persamaan kuadrat dan menerapkannya pada masalah luas/lintasan' },
+              { id: 'mtk9-g3', title: 'Fungsi Kuadrat: Karakteristik Grafik Parabola & Nilai Optimum', elemen: 'Aljabar', fokus: 'menganalisis grafik parabola lintasan bola dan menentukan titik puncak serta sumbu simetri' },
+              { id: 'mtk9-g4', title: 'Tabung: Unsur, Jaring-jaring, Luas Permukaan & Volume', elemen: 'Geometri & Pengukuran', fokus: 'menghitung kebutuhan bahan kaleng dan kapasitas wadah berbentuk tabung' },
+              { id: 'mtk9-g5', title: 'Kerucut: Unsur, Garis Pelukis, Luas Permukaan & Volume', elemen: 'Geometri & Pengukuran', fokus: 'menghitung luas permukaan dan volume tumpeng/topi kerucut' },
+              { id: 'mtk9-g6', title: 'Bola & Gabungan Bangun Ruang Sisi Lengkung', elemen: 'Geometri & Pengukuran', fokus: 'menghitung luas kulit bola, volume kubah, dan dampak perubahan skala dimensi terhadap volume' }
             ],
             Genap: [
-              { id: 'mtk9-p1', title: 'Kesebangunan dan Kekongruenan Bangun Datar', elemen: 'Geometri', fokus: 'mengukur tinggi pohon/tiang bendera menggunakan konsep segitiga sebangun' },
-              { id: 'mtk9-p2', title: 'Peluang Teoretis & Frekuensi Harapan', elemen: 'Analisis Data dan Peluang', fokus: 'menentukan ruang sampel dan peluang kejadian majemuk dalam simulasi permainan' },
-              { id: 'mtk9-p3', title: 'Pemecahan Masalah Numerasi Lintas Konteks (Persiapan Asesmen)', elemen: 'Bilangan & Analisis Data', fokus: 'mengintegrasikan konsep aljabar, geometri, dan data untuk masalah dunia nyata' }
+              { id: 'mtk9-p1', title: 'Transformasi Geometri: Translasi (Pergeseran) & Refleksi (Pencerminan)', elemen: 'Geometri', fokus: 'menentukan koordinat bayangan hasil pergeseran dan pencerminan pada bidang Kartesius' },
+              { id: 'mtk9-p2', title: 'Transformasi Geometri: Rotasi (Perputaran) & Dilatasi (Pembesaran)', elemen: 'Geometri', fokus: 'menerapkan perputaran dan faktor skala pembesaran pada motif batik atau desain' },
+              { id: 'mtk9-p3', title: 'Kekongruenan Bangun Datar dan Segitiga', elemen: 'Geometri', fokus: 'membuktikan dua segitiga kongruen berdasarkan syarat sisi dan sudut' },
+              { id: 'mtk9-p4', title: 'Kesebangunan Bangun Datar dan Penerapannya', elemen: 'Geometri', fokus: 'mengukur tinggi pohon atau tiang bendera menggunakan konsep segitiga sebangun' },
+              { id: 'mtk9-p5', title: 'Peluang Teoretis, Ruang Sampel & Frekuensi Harapan', elemen: 'Analisis Data dan Peluang', fokus: 'menentukan ruang sampel dan peluang kejadian dalam simulasi permainan atau undian' },
+              { id: 'mtk9-p6', title: 'Pemecahan Masalah Numerasi Lintas Konteks (Asesmen Akhir Fase D)', elemen: 'Bilangan & Analisis Data', fokus: 'mengintegrasikan konsep bilangan, aljabar, geometri, dan data untuk masalah dunia nyata' }
             ]
           }
         }
       },
+
       ipa: {
         name: 'IPA (Ilmu Pengetahuan Alam)',
         short: 'IPA',
@@ -582,43 +625,64 @@
         materi: {
           '7': {
             Ganjil: [
-              { id: 'ipa7-g1', title: 'Hakikat Ilmu Sains, Pengukuran & Metode Ilmiah', elemen: 'Pemahaman IPA & Keterampilan Proses', fokus: 'menggunakan alat ukur panjang/massa/waktu secara teliti dan merancang percobaan sederhana' },
-              { id: 'ipa7-g2', title: 'Zat dan Perubahannya (Wujud Zat, Fisika & Kimia)', elemen: 'Pemahaman IPA & Keterampilan Proses', fokus: 'membedakan perubahan fisika dan kimia melalui pengamatan fenomena sehari-hari' },
-              { id: 'ipa7-g3', title: 'Suhu, Kalor dan Pemuaian', elemen: 'Pemahaman IPA & Keterampilan Proses', fokus: 'menyelidiki perpindahan kalor (konduksi, konveksi, radiasi) dan aplikasi pemuaian' },
-              { id: 'ipa7-g4', title: 'Gerak dan Gaya (Hukum Newton)', elemen: 'Pemahaman IPA & Keterampilan Proses', fokus: 'menghitung kecepatan benda dan membuktikan pengaruh gaya terhadap gerak' }
+              { id: 'ipa7-g1', title: 'Hakikat Ilmu Sains, Keselamatan Laboratorium & Metode Ilmiah', elemen: 'Pemahaman IPA & Keterampilan Proses', fokus: 'merancang percobaan sederhana dengan variabel bebas, terikat, dan kontrol' },
+              { id: 'ipa7-g2', title: 'Pengukuran Besaran Pokok, Turunan & Konversi Satuan', elemen: 'Pemahaman IPA & Keterampilan Proses', fokus: 'menggunakan mistar, jangka sorong, neraca, dan stopwatch secara teliti' },
+              { id: 'ipa7-g3', title: 'Wujud Zat, Model Partikel & Perubahan Wujud Zat', elemen: 'Pemahaman IPA & Keterampilan Proses', fokus: 'menjelaskan susunan partikel padat, cair, gas serta proses melebur, menguap, dan menyublim' },
+              { id: 'ipa7-g4', title: 'Perubahan Fisika, Perubahan Kimia & Massa Jenis Zat', elemen: 'Pemahaman IPA & Keterampilan Proses', fokus: 'membedakan ciri reaksi kimia dan menghitung massa jenis benda beraturan/tak beraturan' },
+              { id: 'ipa7-g5', title: 'Suhu, Termometer & Pemuaian Zat', elemen: 'Pemahaman IPA & Keterampilan Proses', fokus: 'mengonversi skala suhu dan menjelaskan aplikasi pemuaian rel kereta/kabel listrik' },
+              { id: 'ipa7-g6', title: 'Kalor dan Perpindahan Kalor (Konduksi, Konveksi & Radiasi)', elemen: 'Pemahaman IPA & Keterampilan Proses', fokus: 'menyelidiki bahan konduktor-isolator dan perpindahan kalor dalam kehidupan sehari-hari' },
+              { id: 'ipa7-g7', title: 'Gerak Lurus (Kelajuan & Percepatan) serta Gaya (Hukum Newton)', elemen: 'Pemahaman IPA & Keterampilan Proses', fokus: 'menghitung kelajuan benda dan membuktikan pengaruh gaya terhadap gerak (Hukum I–III Newton)' }
             ],
             Genap: [
-              { id: 'ipa7-p1', title: 'Klasifikasi Makhluk Hidup (Kunci Dikotomi)', elemen: 'Pemahaman IPA & Keterampilan Proses', fokus: 'mengelompokkan tumbuhan/hewan di lingkungan sekolah berdasarkan ciri morfologi' },
-              { id: 'ipa7-p2', title: 'Ekologi dan Keanekaragaman Hayati Indonesia', elemen: 'Pemahaman IPA & Keterampilan Proses', fokus: 'menganalisis interaksi komponen ekosistem, jaring makanan, dan dampak pencemaran' },
-              { id: 'ipa7-p3', title: 'Bumi dan Tata Surya', elemen: 'Pemahaman IPA', fokus: 'menjelaskan akibat rotasi/revolusi bumi, fase bulan, dan gerhana' }
+              { id: 'ipa7-p1', title: 'Karakteristik & Klasifikasi Makhluk Hidup (Kunci Dikotomi)', elemen: 'Pemahaman IPA & Keterampilan Proses', fokus: 'mengelompokkan tumbuhan dan hewan di lingkungan sekolah berdasarkan ciri morfologi' },
+              { id: 'ipa7-p2', title: 'Pengenalan Taksonomi Lima Kingdom Makhluk Hidup', elemen: 'Pemahaman IPA', fokus: 'membedakan ciri Monera, Protista, Fungi, Plantae, dan Animalia di sekitar kita' },
+              { id: 'ipa7-p3', title: 'Ekosistem, Rantai Makanan & Interaksi Antarkomponen', elemen: 'Pemahaman IPA & Keterampilan Proses', fokus: 'menganalisis jaring-jaring makanan, piramida ekologi, dan simbiosis' },
+              { id: 'ipa7-p4', title: 'Keanekaragaman Hayati Indonesia & Upaya Konservasi Lingkungan', elemen: 'Pemahaman IPA & Keterampilan Proses', fokus: 'menganalisis dampak pencemaran air/tanah/udara dan merancang aksi pelestarian' },
+              { id: 'ipa7-p5', title: 'Bumi dan Tata Surya (Karakteristik Planet, Rotasi & Revolusi Bumi)', elemen: 'Pemahaman IPA', fokus: 'menjelaskan akibat rotasi/revolusi bumi terhadap pergantian musim dan zona waktu' },
+              { id: 'ipa7-p6', title: 'Fase Bulan, Pasang Surut Air Laut & Gerhana Matahari/Bulan', elemen: 'Pemahaman IPA', fokus: 'memodelkan posisi Matahari-Bumi-Bulan saat terjadi gerhana dan pasang surut' }
             ]
           },
           '8': {
             Ganjil: [
-              { id: 'ipa8-g1', title: 'Pengenalan Sel & Mikroskop', elemen: 'Pemahaman IPA & Keterampilan Proses', fokus: 'membandingkan sel hewan dan tumbuhan serta memahami fungsi organel sel' },
-              { id: 'ipa8-g2', title: 'Struktur & Fungsi Tubuh Manusia (Pencernaan & Peredaran Darah)', elemen: 'Pemahaman IPA', fokus: 'uji kandungan nutrisi makanan dan menjaga kesehatan sistem peredaran darah' },
-              { id: 'ipa8-g3', title: 'Usaha, Energi dan Pesawat Sederhana', elemen: 'Pemahaman IPA & Keterampilan Proses', fokus: 'menganalisis tuas, katrol, dan bidang miring pada perkakas rumah tangga' }
+              { id: 'ipa8-g1', title: 'Pengenalan Sel, Penggunaan Mikroskop & Spesialisasi Sel', elemen: 'Pemahaman IPA & Keterampilan Proses', fokus: 'membandingkan struktur sel hewan dan tumbuhan serta fungsi organel sel' },
+              { id: 'ipa8-g2', title: 'Nutrisi Makanan & Sistem Pencernaan Manusia', elemen: 'Pemahaman IPA & Keterampilan Proses', fokus: 'menguji kandungan amilum/protein/lemak makanan dan menjaga kesehatan pencernaan' },
+              { id: 'ipa8-g3', title: 'Sistem Peredaran Darah Manusia & Pencegahannya', elemen: 'Pemahaman IPA', fokus: 'menganalisis fungsi jantung, pembuluh darah, dan pencegahan hipertensi/anemia' },
+              { id: 'ipa8-g4', title: 'Sistem Pernapasan Manusia & Dampak Bahaya Rokok', elemen: 'Pemahaman IPA', fokus: 'memahami mekanisme inspirasi-ekspirasi dan menjaga kesehatan paru-paru' },
+              { id: 'ipa8-g5', title: 'Sistem Ekskresi Manusia (Ginjal, Kulit, Paru-paru & Hati)', elemen: 'Pemahaman IPA', fokus: 'memahami proses penyaringan darah di ginjal dan pola hidup sehat' },
+              { id: 'ipa8-g6', title: 'Usaha, Energi Kinetik-Potensial & Hukum Kekekalan Energi', elemen: 'Pemahaman IPA & Keterampilan Proses', fokus: 'menghitung besar usaha dan perubahan bentuk energi pada peristiwa sehari-hari' },
+              { id: 'ipa8-g7', title: 'Pesawat Sederhana (Tuas, Katrol, Bidang Miring & Roda Berporos)', elemen: 'Pemahaman IPA & Keterampilan Proses', fokus: 'menganalisis keuntungan mekanis perkakas sehari-hari dan prinsip kerja otot-rangka' }
             ],
             Genap: [
-              { id: 'ipa8-p1', title: 'Getaran, Gelombang dan Cahaya (Alat Optik)', elemen: 'Pemahaman IPA & Keterampilan Proses', fokus: 'menyelidiki sifat pemantulan/pembiasan cahaya serta cara kerja mata dan lup' },
-              { id: 'ipa8-p2', title: 'Unsur, Senyawa dan Campuran (Pemisahan Campuran)', elemen: 'Pemahaman IPA & Keterampilan Proses', fokus: 'mempraktikkan penyaringan (filtrasi) dan pemisahan campuran sederhana' },
-              { id: 'ipa8-p3', title: 'Struktur Bumi dan Mitigasi Bencana Gempa/Gunung Api', elemen: 'Pemahaman IPA', fokus: 'memahami pergerakan lempeng tektonik dan langkah kesiapsiagaan bencana' }
+              { id: 'ipa8-p1', title: 'Getaran dan Gelombang (Transversal & Longitudinal)', elemen: 'Pemahaman IPA & Keterampilan Proses', fokus: 'menghitung frekuensi, periode, dan cepat rambat gelombang melalui percobaan bandul/slinki' },
+              { id: 'ipa8-p2', title: 'Bunyi, Resonansi & Sistem Pendengaran Manusia', elemen: 'Pemahaman IPA & Keterampilan Proses', fokus: 'memahami pemantulan bunyi (gaung/gema) dan pemanfaatan gelombang ultrasonik' },
+              { id: 'ipa8-p3', title: 'Cahaya, Cermin, Lensa & Alat Optik (Mata, Lup, Kamera)', elemen: 'Pemahaman IPA & Keterampilan Proses', fokus: 'menyelidiki sifat pemantulan/pembiasan cahaya serta cara kerja indra penglihatan' },
+              { id: 'ipa8-p4', title: 'Unsur, Senyawa dan Campuran (Tabel Periodik Sederhana)', elemen: 'Pemahaman IPA', fokus: 'membedakan unsur logam/nonlogam, senyawa kimia sehari-hari, dan jenis campuran' },
+              { id: 'ipa8-p5', title: 'Metode Pemisahan Campuran (Filtrasi, Destilasi & Kromatografi)', elemen: 'Pemahaman IPA & Keterampilan Proses', fokus: 'mempraktikkan penjernihan air sederhana dan pemisahan zat warna dengan kromatografi' },
+              { id: 'ipa8-p6', title: 'Struktur Lapisan Bumi, Lempeng Tektonik & Mitigasi Bencana', elemen: 'Pemahaman IPA', fokus: 'memahami penyebab gempa bumi/gunung api dan langkah kesiapsiagaan bencana di sekolah' }
             ]
           },
           '9': {
             Ganjil: [
-              { id: 'ipa9-g1', title: 'Pertumbuhan & Perkembangan serta Sistem Reproduksi', elemen: 'Pemahaman IPA', fokus: 'memahami siklus hidup, kesehatan reproduksi remaja, dan perkembangbiakan tumbuhan' },
-              { id: 'ipa9-g2', title: 'Tekanan Zat Padat, Cair (Hukum Pascal/Archimedes) & Gas', elemen: 'Pemahaman IPA & Keterampilan Proses', fokus: 'merancang percobaan gaya apung dan aplikasi dongkrak hidrolik' },
-              { id: 'ipa9-g3', title: 'Listrik Statis, Listrik Dinamis & Hemat Energi', elemen: 'Pemahaman IPA & Keterampilan Proses', fokus: 'merangkai rangkaian seri-paralel dan menghitung konsumsi energi listrik rumah tangga' }
+              { id: 'ipa9-g1', title: 'Pertumbuhan dan Perkembangan Tumbuhan, Hewan & Manusia', elemen: 'Pemahaman IPA & Keterampilan Proses', fokus: 'menyelidiki pengaruh cahaya/air/nutrisi terhadap perkecambahan biji' },
+              { id: 'ipa9-g2', title: 'Sistem Koordinasi (Saraf, Indra & Hormon) serta Homeostasis', elemen: 'Pemahaman IPA', fokus: 'memahami gerak sadar-refleks dan cara tubuh menjaga keseimbangan suhu/cairan' },
+              { id: 'ipa9-g3', title: 'Sistem Reproduksi Manusia & Kesehatan Reproduksi Remaja', elemen: 'Pemahaman IPA', fokus: 'memahami fungsi organ reproduksi dan cara mencegah penyakit menular' },
+              { id: 'ipa9-g4', title: 'Tekanan Zat Padat & Tekanan Hidrostatis', elemen: 'Pemahaman IPA & Keterampilan Proses', fokus: 'menganalisis pengaruh luas bidang tekan dan kedalaman zat cair dalam kehidupan' },
+              { id: 'ipa9-g5', title: 'Hukum Pascal, Hukum Archimedes & Tekanan Gas', elemen: 'Pemahaman IPA & Keterampilan Proses', fokus: 'merancang percobaan gaya apung (terapung-melayang-tenggelam) dan dongkrak hidrolik' },
+              { id: 'ipa9-g6', title: 'Listrik Statis (Muatan Listrik, Hukum Coulomb & Petir)', elemen: 'Pemahaman IPA & Keterampilan Proses', fokus: 'mengamati gejala elektrostatis dan cara melindungi bangunan dari sambaran petir' },
+              { id: 'ipa9-g7', title: 'Listrik Dinamis (Hukum Ohm, Rangkaian Seri-Paralel & Energi Listrik)', elemen: 'Pemahaman IPA & Keterampilan Proses', fokus: 'merangkai rangkaian listrik dan menghitung biaya pemakaian listrik rumah tangga' }
             ],
             Genap: [
-              { id: 'ipa9-p1', title: 'Kemagnetan dan Induksi Elektromagnetik', elemen: 'Pemahaman IPA & Keterampilan Proses', fokus: 'membuat elektromagnet sederhana dan memahami prinsip kerja generator' },
-              { id: 'ipa9-p2', title: 'Pewarisan Sifat (Genetika) & Bioteknologi Pangan', elemen: 'Pemahaman IPA & Keterampilan Proses', fokus: 'menghitung persilangan monohibrid dan membuat produk fermentasi sederhana (tempe/tapai)' },
-              { id: 'ipa9-p3', title: 'Isu Lingkungan: Pemanasan Global & Energi Terbarukan', elemen: 'Pemahaman IPA & Keterampilan Proses', fokus: 'menganalisis jejak karbon dan merancang solusi energi ramah lingkungan di sekolah' }
+              { id: 'ipa9-p1', title: 'Kemagnetan, Cara Membuat Magnet & Medan Magnet Bumi', elemen: 'Pemahaman IPA & Keterampilan Proses', fokus: 'membuat magnet sederhana dan memahami navigasi kompas serta migrasi hewan' },
+              { id: 'ipa9-p2', title: 'Induksi Elektromagnetik (Generator & Transformator)', elemen: 'Pemahaman IPA & Keterampilan Proses', fokus: 'membuat elektromagnet sederhana dan memahami prinsip kerja pembangkit listrik' },
+              { id: 'ipa9-p3', title: 'Reaksi-Reaksi Kimia Sederhana & Larutan Asam-Basa-Garam', elemen: 'Pemahaman IPA & Keterampilan Proses', fokus: 'menguji sifat asam-basa larutan menggunakan indikator alami (kunyit/kol ungu)' },
+              { id: 'ipa9-p4', title: 'Pewarisan Sifat (Genetika: Persilangan Monohibrid & Dihibrid)', elemen: 'Pemahaman IPA & Keterampilan Proses', fokus: 'menentukan rasio genotipe dan fenotipe pada pewarisan sifat tumbuhan/hewan' },
+              { id: 'ipa9-p5', title: 'Bioteknologi Konvensional & Modern dalam Bidang Pangan', elemen: 'Pemahaman IPA & Keterampilan Proses', fokus: 'membuat produk fermentasi sederhana (tempe/tapai/yoghurt) secara higienis' },
+              { id: 'ipa9-p6', title: 'Isu Lingkungan: Pemanasan Global, Krisis Energi & Energi Terbarukan', elemen: 'Pemahaman IPA & Keterampilan Proses', fokus: 'menganalisis efek rumah kaca, jejak karbon, dan merancang solusi energi ramah lingkungan' }
             ]
           }
         }
       },
+
       ips: {
         name: 'IPS (Ilmu Pengetahuan Sosial)',
         short: 'IPS',
@@ -627,36 +691,61 @@
         materi: {
           '7': {
             Ganjil: [
-              { id: 'ips7-g1', title: 'Keberadaan Diri, Keluarga & Lokasi Wilayah Indonesia', elemen: 'Pemahaman Konsep & Keterampilan Proses', fokus: 'membaca peta, silsilah keluarga, dan pengaruh letak geografis terhadap kehidupan' },
-              { id: 'ips7-g2', title: 'Interaksi Sosial, Sosialisasi & Kebutuhan Manusia', elemen: 'Pemahaman Konsep', fokus: 'menganalisis proses interaksi sosial dan menyusun skala prioritas kebutuhan' }
+              { id: 'ips7-g1', title: 'Keberadaan Diri, Keluarga & Sejarah Lisan Lokal', elemen: 'Pemahaman Konsep & Keterampilan Proses', fokus: 'menyusun silsilah keluarga dan menggali nilai sejarah lokal di lingkungan sekitar' },
+              { id: 'ips7-g2', title: 'Lokasi Wilayah Indonesia (Letak Astronomis, Geografis & Geologis)', elemen: 'Pemahaman Konsep & Keterampilan Proses', fokus: 'menganalisis pengaruh letak wilayah terhadap iklim, zona waktu, dan kerawanan bencana' },
+              { id: 'ips7-g3', title: 'Pemahaman Peta, Atlas & Keterampilan Membaca Skala/Simbol', elemen: 'Keterampilan Proses', fokus: 'membaca komponen peta dan menghitung jarak antarlokasi menggunakan skala peta' },
+              { id: 'ips7-g4', title: 'Sosialisasi, Agen Sosialisasi, Nilai dan Norma Sosial', elemen: 'Pemahaman Konsep', fokus: 'menganalisis peran keluarga, sekolah, dan media dalam membentuk karakter remaja' },
+              { id: 'ips7-g5', title: 'Interaksi Sosial (Asosiatif & Disosiatif) serta Dinamika Sosial', elemen: 'Pemahaman Konsep', fokus: 'menganalisis bentuk kerja sama dan penyelesaian perselisihan di lingkungan sekolah' },
+              { id: 'ips7-g6', title: 'Kebutuhan Manusia, Kelangkaan & Penyusunan Skala Prioritas', elemen: 'Pemahaman Konsep & Keterampilan Proses', fokus: 'menyusun skala prioritas kebutuhan pelajar dan memahami konsep biaya peluang' }
             ],
             Genap: [
-              { id: 'ips7-p1', title: 'Potensi Sumber Daya Alam & Aktivitas Ekonomi Masyarakat', elemen: 'Pemahaman Konsep & Keterampilan Proses', fokus: 'mengidentifikasi potensi ekonomi lokal dan peran pelaku ekonomi' },
-              { id: 'ips7-p2', title: 'Pemberdayaan Masyarakat & Literasi Keuangan Dasar', elemen: 'Pemahaman Konsep & Keterampilan Proses', fokus: 'merancang pengelolaan uang saku dan menumbuhkan jiwa wirausaha muda' }
+              { id: 'ips7-p1', title: 'Interaksi Manusia dengan Lingkungan Alam & Pelestarian Ekosistem', elemen: 'Pemahaman Konsep & Keterampilan Proses', fokus: 'mengidentifikasi adaptasi mata pencaharian masyarakat pesisir, dataran rendah, dan pegunungan' },
+              { id: 'ips7-p2', title: 'Potensi Sumber Daya Alam (Hutan, Tambang & Kemaritiman) Indonesia', elemen: 'Pemahaman Konsep & Keterampilan Proses', fokus: 'menganalisis pemanfaatan sumber daya alam secara bijak dan berkelanjutan' },
+              { id: 'ips7-p3', title: 'Kehidupan Masyarakat Masa Praaksara, Hindu-Buddha & Islam di Nusantara', elemen: 'Pemahaman Konsep', fokus: 'menelusuri peninggalan budaya dan nilai kearifan lokal dari masa lampau Nusantara' },
+              { id: 'ips7-p4', title: 'Aktivitas Ekonomi (Produksi, Distribusi, Konsumsi) & Pelaku Ekonomi', elemen: 'Pemahaman Konsep', fokus: 'menganalisis peran rumah tangga konsumen, produsen, pemerintah, dan permintaan-penawaran' },
+              { id: 'ips7-p5', title: 'Status, Peran Sosial, Diferensiasi & Stratifikasi Sosial', elemen: 'Pemahaman Konsep', fokus: 'menghargai keberagaman profesi dan peran sosial dalam masyarakat secara setara' },
+              { id: 'ips7-p6', title: 'Pemberdayaan Masyarakat & Literasi Keuangan Dasar Pelajar', elemen: 'Pemahaman Konsep & Keterampilan Proses', fokus: 'merancang pengelolaan uang saku, menabung, dan menumbuhkan jiwa wirausaha muda' }
             ]
           },
           '8': {
             Ganjil: [
-              { id: 'ips8-g1', title: 'Kondisi Geografis & Pelestarian Sumber Daya Alam', elemen: 'Pemahaman Konsep', fokus: 'keterkaitan keragaman alam Indonesia dengan mata pencaharian masyarakat' },
-              { id: 'ips8-g2', title: 'Kemajemukan Masyarakat Indonesia & Mobilitas Sosial', elemen: 'Pemahaman Konsep & Keterampilan Proses', fokus: 'menghargai keragaman budaya dan menganalisis saluran mobilitas sosial' }
+              { id: 'ips8-g1', title: 'Kondisi Geografis & Pengaruh Iklim terhadap Aktivitas Penduduk', elemen: 'Pemahaman Konsep', fokus: 'keterkaitan keragaman bentang alam dan musim dengan pertanian/perikanan masyarakat' },
+              { id: 'ips8-g2', title: 'Pemanfaatan Sumber Daya Alam & Peningkatan Kualitas SDM Indonesia', elemen: 'Pemahaman Konsep & Keterampilan Proses', fokus: 'menganalisis potensi bonus demografi dan peran pendidikan dalam meningkatkan kualitas SDM' },
+              { id: 'ips8-g3', title: 'Peran Lembaga Sosial dalam Pemanfaatan SDA dan SDM', elemen: 'Pemahaman Konsep', fokus: 'memahami fungsi lembaga keluarga, agama, ekonomi, pendidikan, dan politik' },
+              { id: 'ips8-g4', title: 'Kemajemukan Masyarakat Indonesia & Integrasi Sosial', elemen: 'Pemahaman Konsep', fokus: 'menghargai keragaman budaya, suku, dan agama sebagai modal persatuan bangsa' },
+              { id: 'ips8-g5', title: 'Mobilitas Sosial & Saluran Peningkatan Kesejahteraan Masyarakat', elemen: 'Pemahaman Konsep', fokus: 'menganalisis faktor pendorong dan penghambat mobilitas sosial melalui pendidikan dan usaha' },
+              { id: 'ips8-g6', title: 'Konflik Sosial & Resolusi Konflik Damai di Masyarakat', elemen: 'Pemahaman Konsep & Keterampilan Proses', fokus: 'merancang cara penyelesaian perselisihan melalui mediasi, musyawarah, dan empati' }
             ],
             Genap: [
-              { id: 'ips8-p1', title: 'Nasionalisme, Kolonialisme & Pergerakan Kebangsaan', elemen: 'Pemahaman Konsep', fokus: 'meneladani semangat persatuan tokoh pergerakan nasional menuju kemerdekaan' },
-              { id: 'ips8-p2', title: 'Pembangunan Perekonomian & Perdagangan Antarpulau', elemen: 'Pemahaman Konsep & Keterampilan Proses', fokus: 'menganalisis faktor pendorong perdagangan antarpulau dan ekspor-impor' }
+              { id: 'ips8-p1', title: 'Kedatangan Bangsa Barat & Sistem Tanam Paksa/Kolonialisme', elemen: 'Pemahaman Konsep', fokus: 'menganalisis daya tarik rempah Nusantara serta dampak kebijakan kolonial bagi rakyat' },
+              { id: 'ips8-p2', title: 'Perlawanan Rakyat Nusantara di Berbagai Daerah', elemen: 'Pemahaman Konsep', fokus: 'meneladani semangat juang pahlawan daerah (termasuk Sultan Hasanuddin dan tokoh lokal)' },
+              { id: 'ips8-p3', title: 'Pergerakan Kebangsaan Indonesia & Sumpah Pemuda 1928', elemen: 'Pemahaman Konsep', fokus: 'menganalisis peran organisasi pergerakan nasional dalam membangun persatuan bangsa' },
+              { id: 'ips8-p4', title: 'Pemerataan Pembangunan Perekonomian & Pemberdayaan UMKM', elemen: 'Pemahaman Konsep & Keterampilan Proses', fokus: 'menganalisis peran koperasi dan UMKM dalam menggerakkan ekonomi daerah' },
+              { id: 'ips8-p5', title: 'Perdagangan Antarpulau dan Perdagangan Internasional', elemen: 'Pemahaman Konsep & Keterampilan Proses', fokus: 'menganalisis faktor pendorong perdagangan antardaerah serta manfaat ekspor-impor' },
+              { id: 'ips8-p6', title: 'Dinamika Kependudukan Indonesia & Dampaknya terhadap Pembangunan', elemen: 'Pemahaman Konsep & Keterampilan Proses', fokus: 'membaca piramida penduduk dan menganalisis dampak migrasi/urbanisasi' }
             ]
           },
           '9': {
             Ganjil: [
-              { id: 'ips9-g1', title: 'Perubahan Sosial Masyarakat di Era Digital', elemen: 'Pemahaman Konsep & Keterampilan Proses', fokus: 'menganalisis dampak positif-negatif modernisasi dan globalisasi di sekitar siswa' },
-              { id: 'ips9-g2', title: 'Perkembangan Ekonomi Digital & Uang Elektronik', elemen: 'Pemahaman Konsep', fokus: 'memahami peran dompet digital, e-commerce, dan keamanan transaksi online' }
+              { id: 'ips9-g1', title: 'Perubahan Sosial Masyarakat di Era Modernisasi', elemen: 'Pemahaman Konsep & Keterampilan Proses', fokus: 'menganalisis faktor pendorong dan penghambat perubahan sosial di lingkungan siswa' },
+              { id: 'ips9-g2', title: 'Globalisasi & Pelestarian Kearifan Lokal Nusantara', elemen: 'Pemahaman Konsep', fokus: 'menyikapi dampak positif-negatif globalisasi sambil menjaga identitas budaya lokal' },
+              { id: 'ips9-g3', title: 'Perkembangan Ekonomi Digital, Uang Elektronik & E-Commerce', elemen: 'Pemahaman Konsep & Keterampilan Proses', fokus: 'memahami peran dompet digital, marketplace, literasi finansial, dan keamanan transaksi' },
+              { id: 'ips9-g4', title: 'Sistem Pembayaran & Peran Lembaga Keuangan (Bank & OJK)', elemen: 'Pemahaman Konsep', fokus: 'mengenal fungsi bank sentral, bank umum, dan perlindungan konsumen dari pinjol ilegal' },
+              { id: 'ips9-g5', title: 'Peran Masyarakat dalam Rantai Ekonomi & Inovasi Kewirausahaan', elemen: 'Keterampilan Proses', fokus: 'merancang ide usaha kreatif berbasis potensi sumber daya lokal daerah' },
+              { id: 'ips9-g6', title: 'Interaksi Antarruang & Dinamika Kawasan Dunia', elemen: 'Pemahaman Konsep', fokus: 'menganalisis keterkaitan kondisi geografis benua-benua dengan kerja sama global' }
             ],
             Genap: [
-              { id: 'ips9-p1', title: 'Tantangan Pembangunan Indonesia & Kerja Sama Internasional', elemen: 'Pemahaman Konsep', fokus: 'menganalisis peran Indonesia dalam ASEAN dan kerja sama ekonomi global' },
-              { id: 'ips9-p2', title: 'Proyek Pembangunan Berkelanjutan (SDGs) di Lingkungan Lokal', elemen: 'Keterampilan Proses', fokus: 'merancang aksi nyata siswa terhadap isu sosial-ekonomi di daerahnya' }
+              { id: 'ips9-p1', title: 'Perjuangan Mempertahankan Kemerdekaan Indonesia (Fisik & Diplomasi)', elemen: 'Pemahaman Konsep', fokus: 'meneladani semangat persatuan mempertahankan kedaulatan NKRI pasca-Proklamasi' },
+              { id: 'ips9-p2', title: 'Tantangan Pembangunan Indonesia dari Masa Orde Lama hingga Reformasi', elemen: 'Pemahaman Konsep', fokus: 'menganalisis dinamika pembangunan ekonomi dan sosial Indonesia dari masa ke masa' },
+              { id: 'ips9-p3', title: 'Potensi Indonesia Menjadi Negara Maju (Visi Indonesia Emas)', elemen: 'Pemahaman Konsep & Keterampilan Proses', fokus: 'mengevaluasi keunggulan geografis, sumber daya, dan inovasi menuju negara maju' },
+              { id: 'ips9-p4', title: 'Kerja Sama Indonesia dalam ASEAN & Organisasi Internasional', elemen: 'Pemahaman Konsep', fokus: 'menganalisis peran aktif Indonesia dalam kerja sama ekonomi, pendidikan, dan perdamaian dunia' },
+              { id: 'ips9-p5', title: 'Mitigasi Bencana & Adaptasi Perubahan Iklim di Indonesia', elemen: 'Pemahaman Konsep & Keterampilan Proses', fokus: 'merancang langkah kesiapsiagaan masyarakat terhadap bencana hidrometeorologi dan geologi' },
+              { id: 'ips9-p6', title: 'Proyek Pembangunan Berkelanjutan (SDGs) di Lingkungan Lokal', elemen: 'Keterampilan Proses', fokus: 'merancang aksi nyata siswa terhadap isu sosial-ekonomi atau lingkungan di daerahnya' }
             ]
           }
         }
       },
+
       bindo: {
         name: 'Bahasa Indonesia',
         short: 'B. Indonesia',
@@ -665,40 +754,61 @@
         materi: {
           '7': {
             Ganjil: [
-              { id: 'bi7-g1', title: 'Teks Deskripsi (Menjelajah Keindahan Alam & Budaya Lokal)', elemen: 'Membaca, Memirsa & Menulis', fokus: 'menggunakan majas, kata konkret, dan citraan pancaindra dalam menulis teks deskripsi' },
-              { id: 'bi7-g2', title: 'Puisi Rakyat (Pantun, Gurindam) & Cerita Fantasi', elemen: 'Menyimak & Menulis', fokus: 'mengidentifikasi rima puisi rakyat dan menciptakan cerita imajinasi bermuatan nilai moral' },
-              { id: 'bi7-g3', title: 'Teks Prosedur (Tips Hidup Sehat & Kerajinan)', elemen: 'Membaca & Menulis', fokus: 'menyusun kalimat imperatif dan langkah-langkah runtut beserta infografis' }
+              { id: 'bi7-g1', title: 'Teks Deskripsi: Menjelajah Keindahan Alam & Budaya Lokal', elemen: 'Membaca & Memirsa', fokus: 'mengidentifikasi objek, majas personifikasi, kata konkret, dan citraan pancaindra' },
+              { id: 'bi7-g2', title: 'Menulis & Menyajikan Teks Deskripsi Bertema Wisata Daerah', elemen: 'Menulis & Berbicara', fokus: 'menyusun kerangka dan menulis teks deskripsi yang hidup sesuai kaidah EYD V' },
+              { id: 'bi7-g3', title: 'Puisi Rakyat: Pantun, Gurindam & Syair Nusantara', elemen: 'Menyimak & Menulis', fokus: 'mengidentifikasi rima, sampiran-isi, dan menciptakan puisi rakyat bermuatan nasihat' },
+              { id: 'bi7-g4', title: 'Cerita Fantasi: Menganalisis Unsur Intrinsik & Alur Imajinasi', elemen: 'Membaca & Memirsa', fokus: 'menelaah tokoh, latar, konflik, dan nilai moral dalam cerita fantasi' },
+              { id: 'bi7-g5', title: 'Menulis Cerita Fantasi Kreatif Berlatar Kearifan Lokal', elemen: 'Menulis', fokus: 'mengembangkan kerangka cerita imajinatif dengan majas dan dialog yang menarik' },
+              { id: 'bi7-g6', title: 'Teks Prosedur: Tips Hidup Sehat & Kerajinan Tangan', elemen: 'Membaca & Menulis', fokus: 'menyusun kalimat imperatif, kata keterangan cara/alat, dan langkah runtut beserta infografis' }
             ],
             Genap: [
-              { id: 'bi7-p1', title: 'Teks Berita (Membedakan Fakta, Opini & Cek Hoaks)', elemen: 'Membaca, Memirsa & Berbicara', fokus: 'menganalisis unsur ADIKSIMBA dan menyajikan berita secara lisan' },
-              { id: 'bi7-p2', title: 'Buku Fiksi & Nonfiksi (Resensi Sederhana)', elemen: 'Membaca & Menulis', fokus: 'membandingkan bagian buku serta menulis tanggapan isi buku' },
-              { id: 'bi7-p3', title: 'Surat Pribadi dan Surat Dinas (Komunikasi Santun)', elemen: 'Menulis', fokus: 'menulis surat resmi dan surat pribadi sesuai struktur dan ejaan yang benar' }
+              { id: 'bi7-p1', title: 'Teks Berita: Unsur ADIKSIMBA & Membedakan Fakta-Opini', elemen: 'Membaca & Memirsa', fokus: 'menganalisis struktur piramida terbalik dan menguji kredibilitas berita (cek hoaks)' },
+              { id: 'bi7-p2', title: 'Menulis & Membacakan Berita Kegiatan Sekolah', elemen: 'Berbicara & Menulis', fokus: 'menyusun teks berita singkat dan membacakannya dengan lafal, intonasi, dan ekspresi tepat' },
+              { id: 'bi7-p3', title: 'Buku Fiksi dan Nonfiksi: Anatomi Buku & Peta Pikiran', elemen: 'Membaca & Memirsa', fokus: 'membandingkan bagian-bagian buku fiksi dan nonfiksi serta merangkum isinya' },
+              { id: 'bi7-p4', title: 'Menulis Tanggapan / Resensi Sederhana Buku Bacaan', elemen: 'Menulis', fokus: 'menyampaikan kelebihan, kekurangan, dan rekomendasi buku secara objektif dan santun' },
+              { id: 'bi7-p5', title: 'Surat Pribadi dan Surat Dinas: Komunikasi Santun & Baku', elemen: 'Membaca & Menulis', fokus: 'menulis surat resmi dan surat pribadi sesuai struktur, ragam bahasa, dan EYD V' },
+              { id: 'bi7-p6', title: 'Teks Tanggapan Lisan dan Tulis terhadap Isu Lingkungan Sekolah', elemen: 'Berbicara & Menulis', fokus: 'menyampaikan pujian dan kritik membangun berdasarkan pengamatan langsung' }
             ]
           },
           '8': {
             Ganjil: [
-              { id: 'bi8-g1', title: 'Teks Laporan Hasil Observasi (LHO)', elemen: 'Membaca & Menulis', fokus: 'menyajikan fakta objektif hasil pengamatan lingkungan sekitar secara sistematis' },
-              { id: 'bi8-g2', title: 'Teks Iklan, Slogan dan Poster Layanan Masyarakat', elemen: 'Memirsa & Menulis', fokus: 'merancang pesan persuasif visual yang efektif dan jujur' },
-              { id: 'bi8-g3', title: 'Artikel Ilmiah Populer', elemen: 'Membaca & Menulis', fokus: 'membedakan fakta dan opini ilmiah serta menulis artikel populer remaja' }
+              { id: 'bi8-g1', title: 'Teks Laporan Hasil Observasi (LHO): Struktur & Kebahasaan', elemen: 'Membaca & Memirsa', fokus: 'membedakan kalimat definisi, deskripsi, dan data objektif dalam teks LHO' },
+              { id: 'bi8-g2', title: 'Menulis & Mempresentasikan Teks LHO Lingkungan Sekitar', elemen: 'Menulis & Berbicara', fokus: 'melakukan pengamatan langsung dan menyusun laporan observasi sistematis' },
+              { id: 'bi8-g3', title: 'Teks Iklan, Slogan dan Poster Layanan Masyarakat', elemen: 'Memirsa & Menulis', fokus: 'merancang pesan persuasif visual yang efektif, kreatif, dan jujur' },
+              { id: 'bi8-g4', title: 'Artikel Ilmiah Populer: Menganalisis Fakta & Opini Ilmiah', elemen: 'Membaca & Memirsa', fokus: 'mengidentifikasi bukti pendukung, analogi, dan perbandingan dalam artikel populer' },
+              { id: 'bi8-g5', title: 'Menulis Artikel Ilmiah Populer Bertema Remaja & Kesehatan', elemen: 'Menulis', fokus: 'melakukan wawancara/survei kecil dan menuliskannya menjadi artikel populer yang menarik' },
+              { id: 'bi8-g6', title: 'Teks Eksplanasi Fenomena Alam dan Sosial', elemen: 'Membaca & Menulis', fokus: 'menjelaskan hubungan sebab-akibat suatu fenomena dengan konjungsi kausalitas dan kronologis' }
             ],
             Genap: [
-              { id: 'bi8-p1', title: 'Mengulas Karya Fiksi (Cerpen & Novel Remaja)', elemen: 'Membaca & Berbicara', fokus: 'menganalisis unsur intrinsik dan mempresentasikan ulasan karya' },
-              { id: 'bi8-p2', title: 'Puisi Modern (Majas, Makna & Deklamasi)', elemen: 'Menyimak & Berbicara', fokus: 'menafsirkan makna kias dan membacakan puisi dengan ekspresi tepat' },
-              { id: 'bi8-p3', title: 'Teks Pidato Persuasif', elemen: 'Berbicara & Menulis', fokus: 'menyusun argumen logis dan berpidato percaya diri di depan kelas' }
+              { id: 'bi8-p1', title: 'Mengulas Karya Fiksi (Cerpen & Novel Remaja)', elemen: 'Membaca & Berbicara', fokus: 'menganalisis penokohan, latar, amanat, dan mempresentasikan ulasan karya' },
+              { id: 'bi8-p2', title: 'Puisi Modern: Majas, Citraan & Makna Konotatif', elemen: 'Membaca & Menulis', fokus: 'menafsirkan makna kias dan menciptakan puisi bertema alam atau kemanusiaan' },
+              { id: 'bi8-p3', title: 'Musikalisasi dan Deklamasi Puisi Ekspresif', elemen: 'Menyimak & Berbicara', fokus: 'membacakan atau memusikalisasikan puisi dengan penghayatan, jeda, dan intonasi tepat' },
+              { id: 'bi8-p4', title: 'Teks Pidato Persuasif: Struktur & Teknik Persuasi', elemen: 'Menyimak & Menulis', fokus: 'menyusun argumen logis, etis, dan emosional untuk pidato bertema karakter pelajar' },
+              { id: 'bi8-p5', title: 'Praktik Berpidato Persuasif di Depan Forum Kelas', elemen: 'Berbicara & Mempresentasikan', fokus: 'menyampaikan pidato dengan kontak mata, gestur percaya diri, dan bahasa santun' },
+              { id: 'bi8-p6', title: 'Teks Drama Sederhana (Penulisan Naskah & Pementasan)', elemen: 'Berbicara & Menulis', fokus: 'menulis dialog drama bermuatan karakter positif dan memerankannya secara berkelompok' }
             ]
           },
           '9': {
             Ganjil: [
-              { id: 'bi9-g1', title: 'Teks Laporan Percobaan & Teks Deskripsi Bertema Kemanusiaan', elemen: 'Membaca & Menulis', fokus: 'menyusun laporan eksperimen ilmiah dengan bahasa baku dan kohesif' },
-              { id: 'bi9-g2', title: 'Teks Tanggapan Kritis & Resensi Karya', elemen: 'Membaca & Berbicara', fokus: 'memberikan kritik membangun secara santun berbasis data' }
+              { id: 'bi9-g1', title: 'Teks Deskripsi Bertema Kekeluargaan & Kemanusiaan', elemen: 'Membaca & Menulis', fokus: 'menggambarkan peristiwa bermakna dengan sudut pandang empatik dan kohesif' },
+              { id: 'bi9-g2', title: 'Teks Prosedur Kompleks & Transformasi ke Infografis', elemen: 'Memirsa & Menulis', fokus: 'mengubah informasi prosedural panjang menjadi panduan visual yang mudah dipahami' },
+              { id: 'bi9-g3', title: 'Teks Rekon (Cerita Pengalaman Nyata, Biografi & Sejarah)', elemen: 'Membaca & Menulis', fokus: 'menceritakan kembali peristiwa faktual secara kronologis dengan bahasa baku' },
+              { id: 'bi9-g4', title: 'Teks Laporan Percobaan Ilmiah Sederhana', elemen: 'Membaca & Menulis', fokus: 'menyusun laporan hasil uji coba lengkap dengan tujuan, alat-bahan, data, dan simpulan' },
+              { id: 'bi9-g5', title: 'Menulis Teks Eksplanasi Fenomena Teknologi & Sosial', elemen: 'Membaca & Menulis', fokus: 'menyajikan penjelasan proses terjadinya fenomena digital/sosial secara runtut' },
+              { id: 'bi9-g6', title: 'Presentasi Proposal & Gagasan Kewirausahaan Muda', elemen: 'Berbicara & Menulis', fokus: 'merancang proposal ide usaha sederhana dan mempresentasikannya secara meyakinkan' }
             ],
             Genap: [
-              { id: 'bi9-p1', title: 'Teks Diskusi (Menyampaikan Argumen Pro-Kontra)', elemen: 'Berbicara & Menulis', fokus: 'merumuskan argumen berimbang dan simpulan dalam forum diskusi kelas' },
-              { id: 'bi9-p2', title: 'Teks Cerita Inspiratif & Biografi Tokoh', elemen: 'Membaca & Menulis', fokus: 'menggali nilai empati dan menulis kisah inspiratif dari pengalaman nyata' }
+              { id: 'bi9-p1', title: 'Teks Diskusi: Struktur & Kaidah Kebahasaan Argumen', elemen: 'Membaca & Memirsa', fokus: 'mengidentifikasi isu, argumen mendukung, argumen menentang, dan simpulan moderat' },
+              { id: 'bi9-p2', title: 'Forum Diskusi & Debat Santun Isu Remaja/Lingkungan', elemen: 'Berbicara & Menulis', fokus: 'merumuskan argumen berimbang berbasis data dan menyampaikannya secara santun' },
+              { id: 'bi9-p3', title: 'Teks Tanggapan Kritis terhadap Karya Sastra, Film & Media', elemen: 'Membaca & Berbicara', fokus: 'mengevaluasi kelebihan dan kekurangan karya dengan bukti tekstual yang objektif' },
+              { id: 'bi9-p4', title: 'Teks Cerita Inspiratif: Menggali Nilai Empati & Keteladanan', elemen: 'Membaca & Menulis', fokus: 'menulis kisah inspiratif dengan struktur orientasi, perumitan, komplikasi, resolusi, dan koda' },
+              { id: 'bi9-p5', title: 'Literasi Digital & Etika Komunikasi di Ruang Publik', elemen: 'Memirsa & Menulis', fokus: 'menyunting teks informasi agar bebas misinformasi, plagiarisme, dan ujaran kebencian' },
+              { id: 'bi9-p6', title: 'Antologi Karya Akhir Fase D (Portofolio Menulis & Presentasi)', elemen: 'Menulis & Mempresentasikan', fokus: 'mengkurasi, menyunting, dan mempresentasikan karya tulis terbaik siswa selama di SMP' }
             ]
           }
         }
       },
+
       binggris: {
         name: 'Bahasa Inggris',
         short: 'B. Inggris',
@@ -707,36 +817,61 @@
         materi: {
           '7': {
             Ganjil: [
-              { id: 'en7-g1', title: 'About Me (Greetings, Introduction & Hobbies)', elemen: 'Menyimak - Berbicara', fokus: 'memperkenalkan diri, asal daerah, dan hobi dalam percakapan alami' },
-              { id: 'en7-g2', title: 'Culinary and Me (Describing Favorite Food & Procedure)', elemen: 'Membaca - Menulis', fokus: 'mendeskripsikan rasa/tekstur makanan dan menulis resep sederhana' }
+              { id: 'en7-g1', title: 'About Me: Greetings, Leave-Taking & Self-Introduction', elemen: 'Menyimak - Berbicara', fokus: 'menyapa, berpamitan, dan memperkenalkan identitas diri menggunakan to be dan pronouns' },
+              { id: 'en7-g2', title: 'Introducing Others & Describing Personal Identities', elemen: 'Menyimak - Berbicara', fokus: 'memperkenalkan teman/anggota keluarga serta menyebutkan usia, asal, dan hobi' },
+              { id: 'en7-g3', title: 'My Hobbies and Daily Habits (Simple Present Tense)', elemen: 'Membaca - Menulis', fokus: 'menceritakan hobi dan rutinitas harian menggunakan adverbs of frequency' },
+              { id: 'en7-g4', title: 'Culinary and Me: Describing Favorite Food, Drinks & Taste', elemen: 'Membaca - Memirsa', fokus: 'mendeskripsikan rasa, tekstur, dan bahan makanan khas daerah menggunakan adjectives' },
+              { id: 'en7-g5', title: 'Procedure Text: Writing Simple Recipes & Cooking Steps', elemen: 'Menulis - Mempresentasikan', fokus: 'menggunakan imperative verbs, action verbs, dan sequence connectors dalam menulis resep' },
+              { id: 'en7-g6', title: 'Shopping List & Quantifiers (Countable/Uncountable Nouns)', elemen: 'Membaca - Menulis', fokus: 'menyebutkan takaran bahan makanan dan berbelanja keperluan sederhana' }
             ],
             Genap: [
-              { id: 'en7-p1', title: 'Home Sweet Home (Rooms, Things & Prepositions)', elemen: 'Menulis - Mempresentasikan', fokus: 'mendeskripsikan ruangan dan kegiatan menjaga kebersihan rumah' },
-              { id: 'en7-p2', title: 'My School Activities (Schedules & Simple Present Tense)', elemen: 'Menyimak - Berbicara', fokus: 'menceritakan jadwal pelajaran dan kebiasaan belajar efektif' }
+              { id: 'en7-p1', title: 'Home Sweet Home: Rooms, Furniture & Prepositions of Place', elemen: 'Membaca - Menulis', fokus: 'mendeskripsikan ruangan rumah dan letak benda menggunakan prepositions of place' },
+              { id: 'en7-p2', title: 'Cleaning Up & Household Chores (Imperative & Stickers)', elemen: 'Menulis - Mempresentasikan', fokus: 'membuat poster/stiker ajakan menjaga kebersihan rumah dan kelas' },
+              { id: 'en7-p3', title: 'My School Activities: Class Schedules & Telling Time', elemen: 'Menyimak - Berbicara', fokus: 'menanyakan dan menyebutkan jam pelajaran serta jadwal kegiatan sekolah' },
+              { id: 'en7-p4', title: 'My Study Habits: Descriptive Text & Adverbs of Frequency', elemen: 'Membaca - Menulis', fokus: 'menulis paragraf pendek tentang kebiasaan belajar efektif di rumah dan sekolah' },
+              { id: 'en7-p5', title: 'This is My School: School Buildings & Giving Directions', elemen: 'Menyimak - Berbicara', fokus: 'mendeskripsikan fasilitas sekolah dan memberi petunjuk arah sederhana' },
+              { id: 'en7-p6', title: 'Extracurricular Activities: Describing Talents & School Clubs', elemen: 'Menulis - Mempresentasikan', fokus: 'membuat brosur atau presentasi singkat mengenai kegiatan ekstrakurikuler sekolah' }
             ]
           },
           '8': {
             Ganjil: [
-              { id: 'en8-g1', title: 'Celebrating Independence Day (Recount Text)', elemen: 'Membaca - Menulis', fokus: 'menggunakan past tense untuk menceritakan pengalaman lomba 17 Agustus' },
-              { id: 'en8-g2', title: 'Kindness Begins with Me (Narrative Text / Fable)', elemen: 'Membaca - Memirsa', fokus: 'menganalisis alur cerita, karakter, dan pesan moral dalam narasi' }
+              { id: 'en8-g1', title: 'Celebrating Independence Day: Personal Recount Text (Past Tense)', elemen: 'Membaca - Menulis', fokus: 'menggunakan regular/irregular verbs (simple past tense) untuk menceritakan lomba 17 Agustus' },
+              { id: 'en8-g2', title: 'School Parade & Memorable Events: Time Connectives in Recount', elemen: 'Menulis - Mempresentasikan', fokus: 'menyusun paragraf pengalaman berurutan dengan first, then, after that, dan finally' },
+              { id: 'en8-g3', title: 'Kindness Begins with Me: Narrative Text (Fable & Folktale)', elemen: 'Membaca - Memirsa', fokus: 'menganalisis orientasi, komplikasi, resolusi, dan pesan moral dalam fabel/dongeng' },
+              { id: 'en8-g4', title: 'Retelling & Writing Short Moral Stories (Past Continuous & Past Simple)', elemen: 'Menulis - Mempresentasikan', fokus: 'menceritakan kembali kisah teladan dengan ekspresi dan tata bahasa lampau yang tepat' },
+              { id: 'en8-g5', title: 'Classroom Interaction: Asking Attention, Checking Understanding & Appreciation', elemen: 'Menyimak - Berbicara', fokus: 'mempraktikkan ungkapan interaksi kelas dalam percakapan berpasangan' },
+              { id: 'en8-g6', title: 'Greeting Cards & Short Messages for Special Moments', elemen: 'Menulis - Mempresentasikan', fokus: 'menulis kartu ucapan selamat, simpati, dan terima kasih secara kreatif' }
             ],
             Genap: [
-              { id: 'en8-p1', title: 'Love Our World (Saving Environment & Imperative)', elemen: 'Menulis - Mempresentasikan', fokus: 'membuat poster kampanye hemat air/plastik dalam bahasa Inggris' },
-              { id: 'en8-p2', title: 'No Littering & Giving Opinions', elemen: 'Menyimak - Berbicara', fokus: 'menyatakan pendapat dan persetujuan secara sopan dalam diskusi' }
+              { id: 'en8-p1', title: 'Love Our World: Saving Water, Electricity & Imperative Posters', elemen: 'Menulis - Mempresentasikan', fokus: 'membuat poster kampanye hemat air dan energi dalam bahasa Inggris' },
+              { id: 'en8-p2', title: 'No Littering: Asking and Giving Opinions (Environmental Issues)', elemen: 'Menyimak - Berbicara', fokus: 'menyatakan pendapat, persetujuan, dan ketidaksetujuan secara sopan' },
+              { id: 'en8-p3', title: 'Embrace Yourself: Descriptive Text & Positive Self-Image', elemen: 'Membaca - Menulis', fokus: 'mendeskripsikan keunikan karakter diri dan menumbuhkan empati antarteman' },
+              { id: 'en8-p4', title: 'Degrees of Comparison: Comparing People, Places & Objects', elemen: 'Membaca - Menulis', fokus: 'menggunakan positive, comparative, dan superlative adjectives secara kontekstual' },
+              { id: 'en8-p5', title: 'Public Notices, Cautions & Warnings in School/Public Places', elemen: 'Membaca - Memirsa', fokus: 'memahami makna simbol, larangan, dan peringatan singkat di tempat umum' },
+              { id: 'en8-p6', title: 'Short Announcements & School Event Invitations', elemen: 'Menulis - Mempresentasikan', fokus: 'menulis pengumuman singkat kegiatan sekolah secara jelas dan komunikatif' }
             ]
           },
           '9': {
             Ganjil: [
-              { id: 'en9-g1', title: 'Exploring Fauna of Indonesia (Report Text)', elemen: 'Membaca - Menulis', fokus: 'menyajikan fakta ilmiah hewan endemik Indonesia menggunakan passive voice/present tense' },
-              { id: 'en9-g2', title: 'Taking Trips (Extended Recount Text)', elemen: 'Menulis - Mempresentasikan', fokus: 'menceritakan pengalaman wisata edukasi secara kronologis dan menarik' }
+              { id: 'en9-g1', title: 'Exploring Fauna of Indonesia: Information Report Text', elemen: 'Membaca - Memirsa', fokus: 'mengidentifikasi klasifikasi umum dan deskripsi fakta ilmiah hewan endemik Indonesia' },
+              { id: 'en9-g2', title: 'Writing Information Report Text (Present Tense & Passive Voice)', elemen: 'Menulis - Mempresentasikan', fokus: 'menyusun laporan faktual tentang flora/fauna atau fenomena alam Indonesia' },
+              { id: 'en9-g3', title: 'Taking Trips: Extended Recount Text & Holiday Experiences', elemen: 'Menulis - Mempresentasikan', fokus: 'menceritakan pengalaman wisata edukasi secara kronologis dan menarik' },
+              { id: 'en9-g4', title: 'Product Labels: Reading Food, Drink & Medicine Information', elemen: 'Membaca - Memirsa', fokus: 'membaca informasi gizi, dosis, komposisi, dan tanggal kedaluwarsa secara cermat' },
+              { id: 'en9-g5', title: 'Agreement, Disagreement & Giving Suggestions (Should / Must)', elemen: 'Menyimak - Berbicara', fokus: 'berdiskusi memberikan saran solusi atas permasalahan kesehatan dan belajar remaja' },
+              { id: 'en9-g6', title: 'Expressing Hopes, Wishes & Congratulations', elemen: 'Menyimak - Berbicara', fokus: 'mengungkapkan doa, harapan, dan ucapan selamat atas pencapaian teman' }
             ],
             Genap: [
-              { id: 'en9-p1', title: 'Journey to Fantasy Worlds (Narrative & Indirect Speech)', elemen: 'Membaca - Memirsa', fokus: 'memahami struktur orientasi-komplikasi-resolusi cerita imajinatif' },
-              { id: 'en9-p2', title: 'Digital Literacy & Procedure Text (Tips Menggunakan Media Sosial)', elemen: 'Menulis - Mempresentasikan', fokus: 'menulis panduan aman berinternet dalam bahasa Inggris' }
+              { id: 'en9-p1', title: 'Journey to Fantasy Worlds: Narrative Text & Indirect Speech', elemen: 'Membaca - Memirsa', fokus: 'memahami struktur alur cerita imajinatif dan kalimat tidak langsung' },
+              { id: 'en9-p2', title: 'Upcycling Used Materials: Procedure Text & Product Pitch', elemen: 'Menulis - Mempresentasikan', fokus: 'menulis langkah daur ulang barang bekas dan mempresentasikan produknya' },
+              { id: 'en9-p3', title: 'Digital Life: Tips Using Social Media Safely (Procedure/Tips)', elemen: 'Menulis - Mempresentasikan', fokus: 'menulis panduan aman berinternet dan mencegah hoaks dalam bahasa Inggris' },
+              { id: 'en9-p4', title: 'Advertisements: Analyzing Persuasive Language in Products/Services', elemen: 'Membaca - Memirsa', fokus: 'menganalisis informasi persuasif iklan dan membandingkan penawaran secara kritis' },
+              { id: 'en9-p5', title: 'Song Lyrics Appreciation: Finding Moral Values & Figurative Meaning', elemen: 'Menyimak - Memirsa', fokus: 'menafsirkan pesan motivasi dan kosakata ekspresif dalam lagu berbahasa Inggris' },
+              { id: 'en9-p6', title: 'Integrated English Project: Mini Magazine / School Showcase', elemen: 'Menulis - Mempresentasikan', fokus: 'mengintegrasikan keterampilan menyimak, membaca, menulis, dan berbicara dalam proyek akhir' }
             ]
           }
         }
       },
+
       pancasila: {
         name: 'Pendidikan Pancasila',
         short: 'Pend. Pancasila',
@@ -745,36 +880,61 @@
         materi: {
           '7': {
             Ganjil: [
-              { id: 'pp7-g1', title: 'Sejarah Kelahiran & Perumusan Pancasila', elemen: 'Pancasila', fokus: 'meneladani semangat musyawarah dan kompromi para pendiri bangsa' },
-              { id: 'pp7-g2', title: 'Norma dan UUD NRI Tahun 1945 dalam Kehidupan', elemen: 'UUD NRI Tahun 1945', fokus: 'membedakan norma kesopanan, kesusilaan, agama, dan hukum di sekolah' }
+              { id: 'pp7-g1', title: 'Latar Sejarah & Kelahiran Pancasila (BPUPK)', elemen: 'Pancasila', fokus: 'meneladani semangat musyawarah dan gagasan para tokoh perumus dasar negara' },
+              { id: 'pp7-g2', title: 'Perumusan Piagam Jakarta & Penetapan Pancasila oleh PPKI', elemen: 'Pancasila', fokus: 'menghargai sikap toleransi dan kompromi demi persatuan bangsa' },
+              { id: 'pp7-g3', title: 'Penerapan Nilai-Nilai Pancasila dalam Kehidupan Sehari-hari', elemen: 'Pancasila', fokus: 'menerapkan nilai ketuhanan, kemanusiaan, persatuan, kerakyatan, dan keadilan di sekolah' },
+              { id: 'pp7-g4', title: 'Norma dalam Kehidupan Bermasyarakat (Kesusilaan, Kesopanan, Agama & Hukum)', elemen: 'UUD NRI Tahun 1945', fokus: 'membedakan macam-macam norma beserta sanksinya dalam pergaulan remaja' },
+              { id: 'pp7-g5', title: 'Hak dan Kewajiban dalam Penerapan Norma di Sekolah & Rumah', elemen: 'UUD NRI Tahun 1945', fokus: 'menyeimbangkan pelaksanaan kewajiban dan pemenuhan hak secara bertanggung jawab' },
+              { id: 'pp7-g6', title: 'Perumusan dan Pengesahan UUD NRI Tahun 1945 sebagai Konstitusi', elemen: 'UUD NRI Tahun 1945', fokus: 'memahami makna konstitusi dan menaati tata tertib sekolah sebagai wujud taat hukum' }
             ],
             Genap: [
-              { id: 'pp7-p1', title: 'Kebinekaan Indonesia (Suku, Agama, Ras & Budaya)', elemen: 'Bhinneka Tunggal Ika', fokus: 'menumbuhkan sikap toleransi dan antikekerasan di lingkungan sekolah' },
-              { id: 'pp7-p2', title: 'Wilayah Negara Kesatuan Republik Indonesia', elemen: 'NKRI', fokus: 'memahami batas wilayah NKRI dan pentingnya menjaga persatuan dari daerah' }
+              { id: 'pp7-p1', title: 'Keberagaman Gender, Suku dan Budaya di Indonesia', elemen: 'Bhinneka Tunggal Ika', fokus: 'menumbuhkan sikap saling menghormati dan antikekerasan/antiperundungan di sekolah' },
+              { id: 'pp7-p2', title: 'Keberagaman Agama, Ras dan Antargolongan dalam Bingkai Toleransi', elemen: 'Bhinneka Tunggal Ika', fokus: 'mempraktikkan toleransi dan empati terhadap perbedaan keyakinan dan latar belakang' },
+              { id: 'pp7-p3', title: 'Pelestarian Budaya Lokal & Apresiasi Budaya Nusantara', elemen: 'Bhinneka Tunggal Ika', fokus: 'mengenali kearifan lokal daerah dan menghargai tradisi daerah lain' },
+              { id: 'pp7-p4', title: 'Wilayah Negara Kesatuan Republik Indonesia (Darat, Laut & Udara)', elemen: 'NKRI', fokus: 'memahami batas wilayah NKRI serta pentingnya menjaga keutuhan dan kelestarian wilayah' },
+              { id: 'pp7-p5', title: 'Karakteristik Daerah dalam Kerangka NKRI', elemen: 'NKRI', fokus: 'mengapresiasi kontribusi setiap daerah bagi pembangunan dan persatuan nasional' },
+              { id: 'pp7-p6', title: 'Kerja Sama dan Gotong Royong dalam Berbagai Bidang Kehidupan', elemen: 'NKRI', fokus: 'mempraktikkan budaya gotong royong di lingkungan kelas dan masyarakat sekitar' }
             ]
           },
           '8': {
             Ganjil: [
-              { id: 'pp8-g1', title: 'Kedudukan dan Fungsi Pancasila sebagai Dasar Negara', elemen: 'Pancasila', fokus: 'menerapkan nilai sila Pancasila dalam pengambilan keputusan OSIS/kelas' },
-              { id: 'pp8-g2', title: 'Tata Urutan Peraturan Perundang-undangan di Indonesia', elemen: 'UUD NRI Tahun 1945', fokus: 'memahami hierarki hukum dan budaya taat aturan lalu lintas/sekolah' }
+              { id: 'pp8-g1', title: 'Kedudukan dan Fungsi Pancasila sebagai Dasar Negara', elemen: 'Pancasila', fokus: 'memahami Pancasila sebagai landasan penyelenggaraan kehidupan bernegara' },
+              { id: 'pp8-g2', title: 'Pancasila sebagai Pandangan Hidup Bangsa & Kepribadian Bangsa', elemen: 'Pancasila', fokus: 'menerapkan nilai sila Pancasila dalam pengambilan keputusan OSIS dan musyawarah kelas' },
+              { id: 'pp8-g3', title: 'Pancasila sebagai Sumber dari Segala Sumber Hukum Negara', elemen: 'Pancasila', fokus: 'menganalisis kesesuaian tata tertib dan aturan sekolah dengan nilai Pancasila' },
+              { id: 'pp8-g4', title: 'Makna & Kedudukan Pembukaan UUD NRI Tahun 1945', elemen: 'UUD NRI Tahun 1945', fokus: 'memahami pokok pikiran dalam Pembukaan UUD 1945 dan cita-cita kemerdekaan' },
+              { id: 'pp8-g5', title: 'Bentuk Negara, Kedaulatan Rakyat & Lembaga Negara menurut UUD 1945', elemen: 'UUD NRI Tahun 1945', fokus: 'memahami prinsip negara hukum dan demokrasi Pancasila' },
+              { id: 'pp8-g6', title: 'Tata Urutan Peraturan Perundang-undangan di Indonesia', elemen: 'UUD NRI Tahun 1945', fokus: 'memahami hierarki peraturan dari UUD 1945 hingga Perda dan budaya tertib aturan' }
             ],
             Genap: [
-              { id: 'pp8-p1', title: 'Kebangkitan Nasional dan Sumpah Pemuda 1928', elemen: 'Bhinneka Tunggal Ika & NKRI', fokus: 'merefleksikan peran pemuda masa kini dalam mengisi kemerdekaan' },
-              { id: 'pp8-p2', title: 'Merawat Keutuhan NKRI & Jati Diri Bangsa', elemen: 'NKRI', fokus: 'mengembangkan literasi budaya dan menolak ujaran kebencian di media sosial' }
+              { id: 'pp8-p1', title: 'Melestarikan Budaya Bangsaku & Literasi Budaya Digital', elemen: 'Bhinneka Tunggal Ika', fokus: 'mempromosikan budaya daerah secara bijak dan menolak ujaran kebencian di medsos' },
+              { id: 'pp8-p2', title: 'Kebangkitan Nasional Tahun 1908 & Peran Budi Utomo', elemen: 'Bhinneka Tunggal Ika & NKRI', fokus: 'meneladani peran pendidikan dan organisasi modern dalam membangkitkan kesadaran berbangsa' },
+              { id: 'pp8-p3', title: 'Sumpah Pemuda Tahun 1928 & Bahasa Indonesia sebagai Pemersatu', elemen: 'Bhinneka Tunggal Ika & NKRI', fokus: 'merefleksikan kontribusi pelajar masa kini dalam menjaga persatuan bangsa' },
+              { id: 'pp8-p4', title: 'Nilai-Nilai Semangat Kebangsaan & Keteladanan Tokoh Pemuda', elemen: 'NKRI', fokus: 'menerapkan disiplin, kerja keras, dan cinta tanah air di lingkungan sekolah' },
+              { id: 'pp8-p5', title: 'Merawat Keutuhan NKRI & Wawasan Nusantara', elemen: 'NKRI', fokus: 'memahami Indonesia sebagai satu kesatuan politik, ekonomi, sosial budaya, dan pertahanan' },
+              { id: 'pp8-p6', title: 'Partisipasi Aktif Pelajar dalam Menjaga Persatuan di Lingkungan Sekolah', elemen: 'NKRI', fokus: 'merancang kampanye anti-hoaks dan perdamaian antarpelajar' }
             ]
           },
           '9': {
             Ganjil: [
-              { id: 'pp9-g1', title: 'Dinamika Penerapan Pancasila dari Masa ke Masa', elemen: 'Pancasila', fokus: 'menganalisis tantangan ideologi di era keterbukaan informasi' },
-              { id: 'pp9-g2', title: 'Hak dan Kewajiban Warga Negara dalam UUD 1945', elemen: 'UUD NRI Tahun 1945', fokus: 'menyeimbangkan tuntutan hak dan pelaksanaan kewajiban di masyarakat' }
+              { id: 'pp9-g1', title: 'Hubungan Pancasila dengan UUD NRI Tahun 1945', elemen: 'Pancasila', fokus: 'menganalisis penjabaran nilai-nilai sila Pancasila ke dalam pasal-pasal UUD 1945' },
+              { id: 'pp9-g2', title: 'Hubungan Pancasila dengan Bhinneka Tunggal Ika & NKRI', elemen: 'Pancasila', fokus: 'menganalisis keterkaitan empat pilar kebangsaan dalam menjaga stabilitas bangsa' },
+              { id: 'pp9-g3', title: 'Dinamika Penerapan Pancasila dari Masa ke Masa & Tantangan Digital', elemen: 'Pancasila', fokus: 'menganalisis tantangan ideologi di era keterbukaan informasi dan media sosial' },
+              { id: 'pp9-g4', title: 'Hak dan Kewajiban Warga Negara dalam UUD NRI Tahun 1945', elemen: 'UUD NRI Tahun 1945', fokus: 'menyeimbangkan tuntutan hak dengan pelaksanaan kewajiban di sekolah dan masyarakat' },
+              { id: 'pp9-g5', title: 'Kemerdekaan Berpendapat Warga Negara pada Era Keterbukaan Informasi', elemen: 'UUD NRI Tahun 1945', fokus: 'menyampaikan aspirasi secara demokratis, santun, dan bertanggung jawab hukum' },
+              { id: 'pp9-g6', title: 'Perlindungan Hukum & Kepatuhan Warga Negara terhadap Hukum', elemen: 'UUD NRI Tahun 1945', fokus: 'memahami pentingnya penegakan hukum yang adil dalam mencegah kenakalan remaja' }
             ],
             Genap: [
-              { id: 'pp9-p1', title: 'Harmoni dalam Keberagaman & Keadilan Sosial', elemen: 'Bhinneka Tunggal Ika', fokus: 'merancang proyek sosial inklusif untuk membantu sesama di lingkungan sekitar' },
-              { id: 'pp9-p2', title: 'Menjaga Kedaulatan NKRI & Bela Negara Era Modern', elemen: 'NKRI', fokus: 'memahami bentuk bela negara non-fisik melalui prestasi dan etika digital' }
+              { id: 'pp9-p1', title: 'Menjaga dan Melestarikan Tradisi, Kearifan Lokal & Budaya Masyarakat', elemen: 'Bhinneka Tunggal Ika', fokus: 'merancang aksi pelestarian warisan budaya daerah bersama komunitas sekolah' },
+              { id: 'pp9-p2', title: 'Harmoni dalam Keberagaman Sosial, Budaya, Ekonomi & Gender', elemen: 'Bhinneka Tunggal Ika', fokus: 'menganalisis penyelesaian masalah keberagaman secara adil dan inklusif' },
+              { id: 'pp9-p3', title: 'Keadilan Sosial & Kepedulian terhadap Sesama di Lingkungan Sekitar', elemen: 'Bhinneka Tunggal Ika', fokus: 'merancang proyek bakti sosial atau solidaritas sederhana bersama teman kelas' },
+              { id: 'pp9-p4', title: 'Menjaga Keutuhan Wilayah NKRI & Komitmen Kebangsaan', elemen: 'NKRI', fokus: 'memahami tantangan keutuhan wilayah darat, maritim, dan ruang siber Indonesia' },
+              { id: 'pp9-p5', title: 'Kesadaran Bela Negara Pelajar di Era Modern', elemen: 'NKRI', fokus: 'mewujudkan bela negara non-fisik melalui prestasi, literasi digital, dan cinta produk lokal' },
+              { id: 'pp9-p6', title: 'Praktik Demokrasi & Kepemimpinan Pelajar (Simulasi Pemilihan OSIS)', elemen: 'NKRI', fokus: 'mempraktikkan prinsip jujur, adil, dan demokratis dalam pengambilan keputusan bersama' }
             ]
           }
         }
       },
+
       informatika: {
         name: 'Informatika',
         short: 'Informatika',
@@ -783,36 +943,61 @@
         materi: {
           '7': {
             Ganjil: [
-              { id: 'inf7-g1', title: 'Berpikir Komputasional (Dekomposisi, Pola & Abstraksi)', elemen: 'Berpikir Komputasional', fokus: 'memecahkan masalah sehari-hari secara terstruktur bahkan tanpa komputer (unplugged)' },
-              { id: 'inf7-g2', title: 'Teknologi Informasi & Komunikasi (Pengolah Kata & Presentasi)', elemen: 'Literasi Digital', fokus: 'mengintegrasikan konten dokumen dan membuat presentasi informatif' }
+              { id: 'inf7-g1', title: 'Informatika & Keterampilan Generik (Kolaborasi & Komunikasi)', elemen: 'Literasi Digital', fokus: 'memahami peran informatika di era digital dan bekerja efektif dalam tim' },
+              { id: 'inf7-g2', title: 'Berpikir Komputasional: Dekomposisi & Pengenalan Pola', elemen: 'Berpikir Komputasional', fokus: 'memecah masalah kompleks menjadi bagian kecil dan menemukan pola berulang' },
+              { id: 'inf7-g3', title: 'Berpikir Komputasional: Abstraksi, Algoritma & Optimasi Penjadwalan', elemen: 'Berpikir Komputasional', fokus: 'menyusun langkah penyelesaian masalah sehari-hari secara terstruktur (unplugged)' },
+              { id: 'inf7-g4', title: 'Teknologi Informasi & Komunikasi: Pengelolaan File, Surel & Peramban', elemen: 'Literasi Digital', fokus: 'mengorganisasi folder secara rapi, mencari informasi kredibel, dan berkomunikasi via surel' },
+              { id: 'inf7-g5', title: 'Teknologi Informasi & Komunikasi: Pengolah Kata & Presentasi', elemen: 'Literasi Digital', fokus: 'membuat dokumen terstruktur dan salindia presentasi visual yang komunikatif' },
+              { id: 'inf7-g6', title: 'Sistem Komputer (Perangkat Keras, Perangkat Lunak & Interaksi)', elemen: 'Literasi Digital', fokus: 'mengenali komponen utama komputer, sistem operasi, dan pemecahan masalah dasar' }
             ],
             Genap: [
-              { id: 'inf7-p1', title: 'Sistem Komputer & Jaringan Internet Aman', elemen: 'Literasi Digital', fokus: 'mengenal perangkat keras/lunak dan menjaga keamanan kata sandi pribadi' },
-              { id: 'inf7-p2', title: 'Algoritma & Pemrograman Visual Dasar (Scratch/Blockly)', elemen: 'Algoritma & Pemrograman', fokus: 'menyusun blok logika percabangan dan perulangan untuk animasi sederhana' }
+              { id: 'inf7-p1', title: 'Jaringan Komputer dan Internet (Konektivitas Lokal & Nirkabel)', elemen: 'Literasi Digital', fokus: 'memahami cara kerja koneksi internet, tethering, dan kecepatan transfer data' },
+              { id: 'inf7-p2', title: 'Keamanan Akun, Kata Sandi Kuat & Proteksi Data Dasar', elemen: 'Literasi Digital', fokus: 'menerapkan kata sandi aman dan mengenali tautan mencurigakan saat berselancar' },
+              { id: 'inf7-p3', title: 'Analisis Data Dasar: Pengenalan Lembar Kerja & Format Data', elemen: 'Analisis Data', fokus: 'memasukkan, memformat sel, dan menggunakan rumus aritmetika dasar pada spreadsheet' },
+              { id: 'inf7-p4', title: 'Analisis Data Dasar: Pengurutan (Sorting) & Penyaringan (Filtering)', elemen: 'Analisis Data', fokus: 'mengurutkan dan menyaring data tabel sederhana untuk menjawab pertanyaan' },
+              { id: 'inf7-p5', title: 'Algoritma & Pemrograman Visual Dasar (Scratch / Blockly)', elemen: 'Algoritma & Pemrograman', fokus: 'menyusun blok logika urutan, percabangan, dan perulangan untuk animasi sederhana' },
+              { id: 'inf7-p6', title: 'Dampak Sosial Informatika & Etika Berinternet', elemen: 'Literasi Digital', fokus: 'menerapkan etika berkomunikasi daring dan memilah informasi yang kredibel' }
             ]
           },
           '8': {
             Ganjil: [
-              { id: 'inf8-g1', title: 'Fungsi Logika & Himpunan dalam Berpikir Komputasional', elemen: 'Berpikir Komputasional', fokus: 'menyelesaikan teka-teki logika dan representasi data biner/desimal' },
-              { id: 'inf8-g2', title: 'Analisis Data dengan Lembar Kerja (Spreadsheet)', elemen: 'Analisis Data', fokus: 'menggunakan rumus SUM, AVERAGE, IF, serta membuat grafik data kelas' }
+              { id: 'inf8-g1', title: 'Berpikir Komputasional: Fungsi Logika & Himpunan', elemen: 'Berpikir Komputasional', fokus: 'menyelesaikan teka-teki logika dan pemetaan input-output fungsi sederhana' },
+              { id: 'inf8-g2', title: 'Sistem Bilangan (Desimal, Biner & Oktal) dalam Komputasi', elemen: 'Berpikir Komputasional', fokus: 'mengonversi representasi bilangan desimal ke biner dan sebaliknya' },
+              { id: 'inf8-g3', title: 'Integrasi Aplikasi Perkantoran (Pengolah Kata, Angka & Presentasi)', elemen: 'Literasi Digital', fokus: 'menautkan tabel dan grafik dari lembar kerja ke laporan dokumen secara otomatis' },
+              { id: 'inf8-g4', title: 'Komponen Internal Komputer, CPU & Gerbang Logika Dasar', elemen: 'Literasi Digital', fokus: 'memahami alur pemrosesan data pada CPU dan penyimpanan memori' },
+              { id: 'inf8-g5', title: 'Pengalamatan Jaringan Komputer (IP Address & Routing Sederhana)', elemen: 'Literasi Digital', fokus: 'memahami cara paket data dikirim antarkomputer melalui alamat jaringan' },
+              { id: 'inf8-g6', title: 'Analisis Data dengan Fungsi Lembar Kerja (SUM, AVERAGE, IF, COUNTIF)', elemen: 'Analisis Data', fokus: 'mengolah data nilai atau survei kelas menjadi ringkasan statistik dan grafik' }
             ],
             Genap: [
-              { id: 'inf8-p1', title: 'Dampak Sosial Informatika & Etika Media Sosial', elemen: 'Literasi Digital', fokus: 'mengenali jejak digital, perundungan siber, dan verifikasi informasi' },
-              { id: 'inf8-p2', title: 'Pemrograman Visual Lanjutan (Variabel & Interaksi)', elemen: 'Algoritma & Pemrograman', fokus: 'membuat mini-game edukasi interaktif berbasis blok kode' }
+              { id: 'inf8-p1', title: 'Keamanan Jaringan, Enkripsi Sederhana & Perlindungan Privasi', elemen: 'Literasi Digital', fokus: 'memahami teknik pengamanan data (sandi Caesar/MFA) dan mengenali ancaman phishing' },
+              { id: 'inf8-p2', title: 'Dampak Sosial Informatika: Jejak Digital & Pencegahan Cyberbullying', elemen: 'Literasi Digital', fokus: 'mengelola rekam jejak digital positif dan menyikapi perundungan siber secara bijak' },
+              { id: 'inf8-p3', title: 'Pemrograman Visual Lanjutan: Variabel, Operator & Input Pengguna', elemen: 'Algoritma & Pemrograman', fokus: 'menyimpan dan mengolah data dinamis menggunakan variabel pada blok kode' },
+              { id: 'inf8-p4', title: 'Pemrograman Visual Lanjutan: Percabangan Bersarang & Perulangan', elemen: 'Algoritma & Pemrograman', fokus: 'membuat simulasi atau mini-game edukasi interaktif berbasis blok kode' },
+              { id: 'inf8-p5', title: 'Pengenalan Robotika / Otomasi Sederhana (Simulasi Sensor)', elemen: 'Algoritma & Pemrograman', fokus: 'merancang logika kendali berbasis kondisi input sensor secara simulasi/unplugged' },
+              { id: 'inf8-p6', title: 'Praktik Lintas Bidang (Merancang Artefak Komputasional Sederhana)', elemen: 'Algoritma & Pemrograman', fokus: 'bekerja dalam tim merancang solusi digital sederhana untuk kebutuhan kelas' }
             ]
           },
           '9': {
             Ganjil: [
-              { id: 'inf9-g1', title: 'Struktur Data Graf/Pohon & Masalah Optimasi', elemen: 'Berpikir Komputasional', fokus: 'mencari rute terpendek dan penjadwalan efisien' },
-              { id: 'inf9-g2', title: 'Keamanan Informasi, Privasi & Literasi AI', elemen: 'Literasi Digital', fokus: 'memahami cara kerja kecerdasan buatan secara bijak dan etis' }
+              { id: 'inf9-g1', title: 'Struktur Data Graf dan Pohon (Tree) dalam Pemecahan Masalah', elemen: 'Berpikir Komputasional', fokus: 'memodelkan jaringan rute, silsilah, atau hierarki folder menggunakan graf/pohon' },
+              { id: 'inf9-g2', title: 'Ekspresi Logika & Masalah Optimasi Penjadwalan Kompleks', elemen: 'Berpikir Komputasional', fokus: 'mencari rute terpendek dan menyusun penjadwalan efisien dari studi kasus' },
+              { id: 'inf9-g3', title: 'Pembuatan Blog / Situs Web Statis & Pengelolaan Konten Digital', elemen: 'Literasi Digital', fokus: 'merancang struktur informasi web/blog edukatif yang rapi dan mudah dinavigasi' },
+              { id: 'inf9-g4', title: 'Keamanan Informasi, Hukum Siber & Hak Cipta Digital', elemen: 'Literasi Digital', fokus: 'memahami perlindungan data pribadi, lisensi Creative Commons, dan etika digital' },
+              { id: 'inf9-g5', title: 'Algoritma Modular (Fungsi/Prosedur) pada Pemrograman Visual', elemen: 'Algoritma & Pemrograman', fokus: 'memecah program menjadi sub-program modular yang dapat digunakan ulang' },
+              { id: 'inf9-g6', title: 'Transisi Pemrograman Blok ke Pemrograman Teks Sederhana', elemen: 'Algoritma & Pemrograman', fokus: 'mengenal sintaks dasar input-output, variabel, dan percabangan berbasis teks' }
             ],
             Genap: [
-              { id: 'inf9-p1', title: 'Pengolahan Data Lanjutan & Visualisasi', elemen: 'Analisis Data', fokus: 'mengolah data survei sekolah menjadi laporan visual yang mudah dibaca' },
-              { id: 'inf9-p2', title: 'Proyek Praktik Lintas Bidang (Solusi Masalah Sekolah)', elemen: 'Algoritma & Pemrograman', fokus: 'merancang prototipe aplikasi/artefak komputasional secara berkelompok' }
+              { id: 'inf9-p1', title: 'Pengolahan Data Lanjutan (VLOOKUP/INDEX-MATCH) & Validasi Data', elemen: 'Analisis Data', fokus: 'menggabungkan dua tabel data sekolah secara akurat menggunakan fungsi referensi' },
+              { id: 'inf9-p2', title: 'Visualisasi Data & Pembuatan Dashboard Laporan Sederhana', elemen: 'Analisis Data', fokus: 'menyajikan ringkasan data menjadi grafik interaktif yang mudah dipahami' },
+              { id: 'inf9-p3', title: 'Pengujian Program (Debugging) & Dokumentasi Pengguna', elemen: 'Algoritma & Pemrograman', fokus: 'menemukan dan memperbaiki kesalahan logika pada algoritma serta menulis panduan' },
+              { id: 'inf9-p4', title: 'Pemanfaatan Kecerdasan Artifisial & Literasi Media Digital', elemen: 'Literasi Digital', fokus: 'mengevaluasi keakuratan informasi digital dan menggunakan perangkat AI secara etis' },
+              { id: 'inf9-p5', title: 'Proyek Praktik Lintas Bidang: Solusi Permasalahan Lingkungan Sekolah', elemen: 'Algoritma & Pemrograman', fokus: 'merancang, menguji, dan mempresentasikan prototipe artefak komputasional kelompok' },
+              { id: 'inf9-p6', title: 'Pameran Karya & Eksplorasi Profesi Bidang Informatika', elemen: 'Literasi Digital', fokus: 'mempresentasikan hasil proyek kelompok dan mengenal peran komputasi di berbagai profesi' }
             ]
           }
         }
       },
+
       seni: {
         name: 'Seni Budaya (Rupa, Musik, Tari, Teater)',
         short: 'Seni Budaya',
@@ -821,36 +1006,61 @@
         materi: {
           '7': {
             Ganjil: [
-              { id: 'sb7-g1', title: 'Menggambar Flora, Fauna & Alam Benda (Komposisi & Proporsi)', elemen: 'Mengalami & Menciptakan', fokus: 'mengamati proporsi objek nyata dan menerapkan teknik arsir/gradasi' },
-              { id: 'sb7-g2', title: 'Bernyanyi Unisono & Lagu Daerah Nusantara', elemen: 'Mengalami & Berdampak', fokus: 'teknik pernapasan diafragma, artikulasi, dan penghayatan makna lagu daerah' }
+              { id: 'sb7-g1', title: 'Seni Rupa: Menggambar Flora, Fauna & Alam Benda (Komposisi & Proporsi)', elemen: 'Mengalami & Menciptakan', fokus: 'mengamati proporsi objek nyata dan menerapkan teknik arsir/gradasi warna' },
+              { id: 'sb7-g2', title: 'Seni Rupa: Unsur & Prinsip Desain pada Tipografi & Logo Sederhana', elemen: 'Berpikir Artistik & Menciptakan', fokus: 'mengatur keseimbangan, kontras, dan keterbacaan huruf pada karya visual' },
+              { id: 'sb7-g3', title: 'Seni Musik: Bernyanyi Unisono (Teknik Pernapasan, Intonasi & Artikulasi)', elemen: 'Mengalami & Menciptakan', fokus: 'melatih pernapasan diafragma, ketepatan nada, dan kejelasan pengucapan lirik' },
+              { id: 'sb7-g4', title: 'Seni Musik: Apresiasi & Menyanyikan Lagu Daerah Nusantara', elemen: 'Mengalami & Berdampak', fokus: 'menghayati makna budaya dan menyanyikan lagu daerah dengan ekspresi yang tepat' },
+              { id: 'sb7-g5', title: 'Seni Tari: Unsur Gerak Tari Tradisional (Ruang, Waktu & Tenaga)', elemen: 'Mengalami & Menciptakan', fokus: 'mengeksplorasi gerak dasar kepala, tangan, dan kaki dalam tari tradisi daerah' },
+              { id: 'sb7-g6', title: 'Seni Teater: Olah Tubuh, Olah Suara & Olah Rasa Dasar', elemen: 'Mengalami & Merefleksikan', fokus: 'melatih konsentrasi, kelenturan ekspresi wajah, dan kejelasan vokal' }
             ],
             Genap: [
-              { id: 'sb7-p1', title: 'Ragam Hias Nusantara pada Media Kertas/Kayu', elemen: 'Berpikir Artistik & Menciptakan', fokus: 'mengadaptasi motif geometris dan flora lokal menjadi karya dekoratif' },
-              { id: 'sb7-p2', title: 'Gerak Tari Tradisional (Ruang, Waktu & Tenaga)', elemen: 'Mengalami & Menciptakan', fokus: 'mengeksplorasi level gerak tari daerah secara berkelompok' }
+              { id: 'sb7-p1', title: 'Seni Rupa: Ragam Hias Nusantara pada Media Kertas, Kayu atau Tekstil', elemen: 'Berpikir Artistik & Menciptakan', fokus: 'mengadaptasi motif geometris dan flora lokal menjadi karya dekoratif' },
+              { id: 'sb7-p2', title: 'Seni Rupa: Membuat Karya Daur Ulang & Desain Poster Lingkungan', elemen: 'Menciptakan & Berdampak', fokus: 'mengolah bahan sekitar menjadi karya rupa fungsional dan komunikatif' },
+              { id: 'sb7-p3', title: 'Seni Musik: Memainkan Alat Musik Ritmis & Melodis Sederhana', elemen: 'Mengalami & Menciptakan', fokus: 'membaca pola ritme dasar dan memainkan melodi lagu daerah secara berkelompok' },
+              { id: 'sb7-p4', title: 'Seni Tari: Pola Lantai & Iringan pada Tari Tradisional Kelompok', elemen: 'Berpikir Artistik & Menciptakan', fokus: 'menyusun formasi garis lurus dan lengkung yang selaras dengan ketukan musik' },
+              { id: 'sb7-p5', title: 'Seni Teater: Pantomim & Ekspresi Gerak Tanpa Kata', elemen: 'Menciptakan & Merefleksikan', fokus: 'menyampaikan alur cerita dan emosi karakter melalui mimik serta gestur tubuh' },
+              { id: 'sb7-p6', title: 'Seni Teater: Menyusun & Memerankan Fragmen Cerita Rakyat Nusantara', elemen: 'Menciptakan & Berdampak', fokus: 'mengadaptasi cerita rakyat daerah menjadi adegan dialog singkat berkelompok' }
             ]
           },
           '8': {
             Ganjil: [
-              { id: 'sb8-g1', title: 'Menggambar Perspektif & Ilustrasi Digital/Manual', elemen: 'Berpikir Artistik & Menciptakan', fokus: 'menerapkan titik hilang satu/dua dan menggambar cerita visual' },
-              { id: 'sb8-g2', title: 'Ansambel Musik Campuran Sederhana', elemen: 'Menciptakan & Berdampak', fokus: 'memainkan pola ritmis dan melodis bersama menggunakan alat musik daerah/modern' }
+              { id: 'sb8-g1', title: 'Seni Rupa: Menggambar Perspektif (Satu & Dua Titik Hilang)', elemen: 'Berpikir Artistik & Menciptakan', fokus: 'menggambar ruang interior/eksterior sekolah dengan hukum perspektif yang tepat' },
+              { id: 'sb8-g2', title: 'Seni Rupa: Menggambar Ilustrasi & Komik Edukatif', elemen: 'Menciptakan & Berdampak', fokus: 'menerjemahkan pesan cerita atau edukasi remaja menjadi ilustrasi visual' },
+              { id: 'sb8-g3', title: 'Seni Musik: Menyanyikan Lagu Daerah dengan Gaya & Teknik Vokal', elemen: 'Mengalami & Merefleksikan', fokus: 'mengenal keunikan gaya bernyanyi lokal/tradisional dari berbagai daerah' },
+              { id: 'sb8-g4', title: 'Seni Musik: Mengenal & Memainkan Alat Musik Tradisional Daerah', elemen: 'Mengalami & Menciptakan', fokus: 'mempelajari teknik dasar permainan instrumen perkusi/petik/tiup tradisional' },
+              { id: 'sb8-g5', title: 'Seni Tari: Keunikan Gerak & Tata Rias-Busana Tari Tradisional', elemen: 'Mengalami & Merefleksikan', fokus: 'menganalisis makna simbolis gerak dan busana tari tradisional daerah' },
+              { id: 'sb8-g6', title: 'Seni Teater: Teknik Dasar Pemeranan & Improvisasi Situasi', elemen: 'Berpikir Artistik & Menciptakan', fokus: 'membangun karakter tokoh dan merespons lawan main secara spontan' }
             ],
             Genap: [
-              { id: 'sb8-p1', title: 'Tari Kreasi Berbasis Tradisi Lokal', elemen: 'Menciptakan & Merefleksikan', fokus: 'merangkai pola lantai dan iringan tari kreasi bertema kehidupan remaja' },
-              { id: 'sb8-p2', title: 'Dasar Seni Peran & Pantomim', elemen: 'Mengalami & Berdampak', fokus: 'olah tubuh, olah suara, dan ekspresi mimik tanpa dialog' }
+              { id: 'sb8-p1', title: 'Seni Rupa: Desain Kemasan Produk & Kriya Bahan Alam/Daur Ulang', elemen: 'Menciptakan & Berdampak', fokus: 'merancang kemasan produk lokal yang fungsional, estetis, dan ramah lingkungan' },
+              { id: 'sb8-p2', title: 'Seni Rupa: Membuat Ragam Hias pada Media Tekstil (Tapestry / Tie-Dye / Batik)', elemen: 'Berpikir Artistik & Menciptakan', fokus: 'menerapkan teknik pewarnaan dan motif hias pada media kain sederhana' },
+              { id: 'sb8-p3', title: 'Seni Musik: Ansambel Musik Campuran Sederhana', elemen: 'Menciptakan & Berdampak', fokus: 'memainkan pola ritmis dan melodis bersama menggunakan alat musik daerah/modern' },
+              { id: 'sb8-p4', title: 'Seni Tari: Merangkai Tari Kreasi Berbasis Tradisi Lokal', elemen: 'Menciptakan & Merefleksikan', fokus: 'merangkai gerak baru yang berpijak pada gerak tradisi bertema kehidupan remaja' },
+              { id: 'sb8-p5', title: 'Seni Teater: Penulisan Naskah Drama Pendek Bertema Kehidupan Remaja', elemen: 'Berpikir Artistik & Menciptakan', fokus: 'menyusun alur, konflik dramatik singkat, dan dialog yang alami' },
+              { id: 'sb8-p6', title: 'Seni Teater: Tata Artistik Panggung & Pementasan Fragmen', elemen: 'Menciptakan & Berdampak', fokus: 'merancang properti panggung sederhana dan mementaskan naskah kelompok' }
             ]
           },
           '9': {
             Ganjil: [
-              { id: 'sb9-g1', title: 'Seni Lukis & Eksplorasi Gaya/Aliran Seni Rupa', elemen: 'Mengalami & Menciptakan', fokus: 'mengekspresikan gagasan personal melalui karya lukis kanvas/kertas tebal' },
-              { id: 'sb9-g2', title: 'Aransemen Vokal Grup & Musik Modern', elemen: 'Berpikir Artistik & Menciptakan', fokus: 'mengaransemen ulang lagu populer atau daerah secara harmoni' }
+              { id: 'sb9-g1', title: 'Seni Rupa: Seni Lukis & Eksplorasi Gaya/Aliran Seni Rupa', elemen: 'Mengalami & Menciptakan', fokus: 'mengekspresikan gagasan personal melalui karya lukis dengan teknik basah/kering' },
+              { id: 'sb9-g2', title: 'Seni Rupa: Seni Patung & Karya Tiga Dimensi dari Bahan Lunak/Bekas', elemen: 'Berpikir Artistik & Menciptakan', fokus: 'membentuk karya tiga dimensi dengan teknik butsir, konstruksi, atau merakit' },
+              { id: 'sb9-g3', title: 'Seni Musik: Menyanyikan Lagu Populer dengan Gaya Vokal Solo', elemen: 'Mengalami & Merefleksikan', fokus: 'mengolah improvisasi melodi, frasering, dan ekspresi vokal solo' },
+              { id: 'sb9-g4', title: 'Seni Musik: Aransemen Vokal Grup & Harmoni Dua/Tiga Suara', elemen: 'Berpikir Artistik & Menciptakan', fokus: 'mengaransemen ulang lagu daerah atau populer dengan pembagian suara harmonis' },
+              { id: 'sb9-g5', title: 'Seni Tari: Komposisi Tari Kreasi Kontemporer Bertema Sosial', elemen: 'Menciptakan & Berdampak', fokus: 'mengeksplorasi gerak simbolik untuk menyampaikan pesan kepedulian lingkungan/sosial' },
+              { id: 'sb9-g6', title: 'Seni Teater: Penyutradaraan & Latihan Bloking Teater Modern', elemen: 'Berpikir Artistik & Menciptakan', fokus: 'mengatur komposisi panggung, tempo dialog, dan kerja sama tim produksi' }
             ],
             Genap: [
-              { id: 'sb9-p1', title: 'Pementasan Teater Pendek Bertema Sosial', elemen: 'Menciptakan & Berdampak', fokus: 'menulis naskah singkat, latihan bloking, dan pementasan kelas' },
-              { id: 'sb9-p2', title: 'Manajemen Pameran & Pergelaran Seni Sekolah', elemen: 'Merefleksikan & Berdampak', fokus: 'mengkurasi karya teman dan mengelola acara apresiasi seni' }
+              { id: 'sb9-p1', title: 'Seni Rupa: Seni Grafis Cetak Tinggi / Stensil Sederhana', elemen: 'Berpikir Artistik & Menciptakan', fokus: 'membuat cetakan klise sederhana dan mencetak karya berulang dengan rapi' },
+              { id: 'sb9-p2', title: 'Seni Musik: Pergelaran Musik Ansambel & Apresiasi Karya', elemen: 'Menciptakan & Berdampak', fokus: 'menampilkan sajian musik kelompok dan mengulas unsur musikalitas penampilan teman' },
+              { id: 'sb9-p3', title: 'Seni Tari: Pertunjukan Tari Kreasi & Evaluasi Koreografi', elemen: 'Menciptakan & Merefleksikan', fokus: 'menampilkan karya tari kreasi lengkap dengan pola lantai, iringan, dan tata busana' },
+              { id: 'sb9-p4', title: 'Seni Teater: Pementasan Teater Pendek Bertema Kehidupan Remaja', elemen: 'Menciptakan & Berdampak', fokus: 'mementaskan lakon singkat hasil karya kelompok di depan penonton kelas' },
+              { id: 'sb9-p5', title: 'Kurasi Karya & Perencanaan Pameran/Pergelaran Seni Kelas', elemen: 'Berpikir Artistik & Merefleksikan', fokus: 'menyeleksi karya, menyusun kepanitiaan, dan menata ruang pamer/pentas' },
+              { id: 'sb9-p6', title: 'Pelaksanaan & Evaluasi Pameran/Pergelaran Seni Akhir Tahun', elemen: 'Merefleksikan & Berdampak', fokus: 'menyelenggarakan apresiasi seni kelas dan menulis refleksi pengalaman berkarya' }
             ]
           }
         }
       },
+
       kka: {
         name: 'Koding dan Kecerdasan Artifisial (KKA)',
         short: 'Koding & KA',
@@ -864,38 +1074,61 @@
         materi: {
           '7': {
             Ganjil: [
-              { id: 'kka7-g1', title: 'Berpikir Komputasional: Pengelolaan Data & Pemecahan Masalah Sistematis', elemen: 'Berpikir Komputasional', fokus: 'menerapkan dekomposisi, pengenalan pola, dan menuliskan instruksi logis untuk masalah sehari-hari' },
-              { id: 'kka7-g2', title: 'Algoritma & Pemrograman Dasar (Plugged / Unplugged)', elemen: 'Berpikir Komputasional', fokus: 'menyusun urutan langkah terstruktur dan percabangan sederhana dalam bentuk instruksi atau blok kode' },
-              { id: 'kka7-g3', title: 'Produksi Konten Digital Kreatif (Infografis & Slide)', elemen: 'Literasi Digital', fokus: 'merancang dan mendiseminasi konten digital informatif dengan memperhatikan etika sumber' }
+              { id: 'kka7-g1', title: 'Berpikir Komputasional: Dekomposisi & Pengenalan Pola dalam Masalah Sehari-hari', elemen: 'Berpikir Komputasional', fokus: 'memecah persoalan kompleks menjadi langkah kecil dan menemukan pola berulang' },
+              { id: 'kka7-g2', title: 'Abstraksi & Perancangan Algoritma Sehari-hari (Unplugged)', elemen: 'Berpikir Komputasional', fokus: 'menyaring informasi penting dan menyusun diagram alir (flowchart) solusi' },
+              { id: 'kka7-g3', title: 'Pengelolaan Data Sederhana & Pemodelan Keputusan', elemen: 'Berpikir Komputasional', fokus: 'mengelompokkan data lingkungan sekolah menjadi tabel terstruktur untuk dasar keputusan' },
+              { id: 'kka7-g4', title: 'Pemrograman Visual Dasar: Urutan & Perulangan (Scratch / Blockly)', elemen: 'Berpikir Komputasional', fokus: 'menyusun blok instruksi berurutan dan perulangan untuk animasi atau pola geometris' },
+              { id: 'kka7-g5', title: 'Pemrograman Visual Dasar: Percabangan Logika (If-Then-Else)', elemen: 'Berpikir Komputasional', fokus: 'membuat program kuis atau simulasi keputusan sederhana berbasis kondisi logika' },
+              { id: 'kka7-g6', title: 'Produksi Konten Digital Kreatif (Infografis & Slide Interaktif)', elemen: 'Literasi Digital', fokus: 'merancang konten digital informatif dengan memperhatikan etika kutipan sumber' }
             ],
             Genap: [
-              { id: 'kka7-p1', title: 'Konsep & Cara Kerja Kecerdasan Artifisial (Sensor & Data)', elemen: 'Literasi dan Etika Kecerdasan Artifisial', fokus: 'membedakan cara kerja manusia dan mesin KA dalam memaknai input dari sensor atau data' },
-              { id: 'kka7-p2', title: 'Kualitas Data & Dampak KA pada Masyarakat', elemen: 'Literasi dan Etika Kecerdasan Artifisial', fokus: 'memahami pengaruh kualitas data terhadap hasil KA serta manfaat dan risikonya di lingkungan sekitar' },
-              { id: 'kka7-p3', title: 'Diseminasi Konten Audio & Video Edukatif', elemen: 'Literasi Digital', fokus: 'memproduksi media audio/video pendek yang aman, santun, dan bermanfaat' }
+              { id: 'kka7-p1', title: 'Mengenal Kecerdasan Artifisial (KA) di Kehidupan Sehari-hari', elemen: 'Literasi dan Etika Kecerdasan Artifisial', fokus: 'mengidentifikasi sistem berbasis KA (rekomendasi, pengenalan suara/wajah) di sekitar kita' },
+              { id: 'kka7-p2', title: 'Perbedaan Kecerdasan Manusia, Program Biasa & Mesin KA', elemen: 'Literasi dan Etika Kecerdasan Artifisial', fokus: 'membandingkan program berbasis aturan tetap dengan mesin yang belajar dari pola data' },
+              { id: 'kka7-p3', title: 'Cara Kerja Mesin KA: Sensor, Input Data, Pola & Prediksi', elemen: 'Literasi dan Etika Kecerdasan Artifisial', fokus: 'menjelaskan alur input data latih hingga mesin menghasilkan prediksi atau klasifikasi' },
+              { id: 'kka7-p4', title: 'Pengaruh Kualitas Data terhadap Hasil Kecerdasan Artifisial', elemen: 'Literasi dan Etika Kecerdasan Artifisial', fokus: 'membuktikan bahwa data latih yang tidak lengkap/bias menghasilkan prediksi KA yang keliru' },
+              { id: 'kka7-p5', title: 'Etika Dasar & Kejujuran Akademik Saat Menggunakan Perangkat Digital', elemen: 'Literasi dan Etika Kecerdasan Artifisial', fokus: 'memahami batas penggunaan teknologi agar tetap melatih kemampuan berpikir mandiri' },
+              { id: 'kka7-p6', title: 'Diseminasi Konten Audio & Video Edukatif yang Santun', elemen: 'Literasi Digital', fokus: 'memproduksi dan membagikan media audio/video pendek yang aman dan bermanfaat' }
             ]
           },
           '8': {
             Ganjil: [
-              { id: 'kka8-g1', title: 'Pengolahan Data & Pemecahan Masalah Masyarakat', elemen: 'Berpikir Komputasional', fokus: 'mengelola data sederhana dari persoalan lingkungan sekolah dan merancang alur solusinya' },
-              { id: 'kka8-g2', title: 'Etika Penggunaan KA & Perlindungan Data Pribadi', elemen: 'Literasi dan Etika Kecerdasan Artifisial', fokus: 'menjaga privasi data pribadi saat berinteraksi dengan sistem KA dan tidak bergantung penuh pada output KA' }
+              { id: 'kka8-g1', title: 'Pengolahan Data & Perancangan Alur Solusi Masalah Masyarakat', elemen: 'Berpikir Komputasional', fokus: 'mengolah data dari persoalan sekitar sekolah dan merancang diagram alir solusinya' },
+              { id: 'kka8-g2', title: 'Pemrograman Visual dengan Variabel & Operator Logika', elemen: 'Berpikir Komputasional', fokus: 'menggunakan variabel skor, penghitung waktu, dan operasi matematika dalam program' },
+              { id: 'kka8-g3', title: 'Pemrograman Visual dengan Kondisi Majemuk & Fungsi Sederhana', elemen: 'Berpikir Komputasional', fokus: 'membangun aplikasi interaktif sederhana yang merespons berbagai input pengguna' },
+              { id: 'kka8-g4', title: 'Etika Penggunaan KA & Perlindungan Data Pribadi', elemen: 'Literasi dan Etika Kecerdasan Artifisial', fokus: 'menjaga privasi identitas pribadi saat berinteraksi dengan chatbot/perangkat KA' },
+              { id: 'kka8-g5', title: 'Kemandirian Belajar & Batasan Ketergantungan pada Perangkat KA', elemen: 'Literasi dan Etika Kecerdasan Artifisial', fokus: 'menggunakan KA sebagai teman diskusi tanpa melakukan plagiarisme tugas sekolah' },
+              { id: 'kka8-g6', title: 'Literasi Sumber Digital & Verifikasi Fakta Daring', elemen: 'Literasi Digital', fokus: 'membandingkan informasi dari berbagai sumber tepercaya sebelum menarik kesimpulan' }
             ],
             Genap: [
-              { id: 'kka8-p1', title: 'Bias, Halusinasi KA & Analisis Konten Deepfake', elemen: 'Literasi dan Etika Kecerdasan Artifisial', fokus: 'mengidentifikasi output KA yang salah/bias serta mengecek keaslian gambar, audio, atau video (deepfake)' },
-              { id: 'kka8-p2', title: 'Penulisan Input Bermakna (Prompting) pada Perangkat KA', elemen: 'Pemanfaatan dan Pengembangan Kecerdasan Artifisial', fokus: 'merancang instruksi/input yang jelas, kontekstual, dan kritis untuk menghasilkan bantuan belajar yang tepat' }
+              { id: 'kka8-p1', title: 'Bias Algoritma & Keadilan pada Sistem Kecerdasan Artifisial', elemen: 'Literasi dan Etika Kecerdasan Artifisial', fokus: 'menganalisis bagaimana data latih yang tidak beragam memicu ketidakadilan keputusan KA' },
+              { id: 'kka8-p2', title: 'Halusinasi pada KA Generatif & Cara Memeriksa Kebenaran Output', elemen: 'Literasi dan Etika Kecerdasan Artifisial', fokus: 'menguji dan menemukan kesalahan fakta (halusinasi) pada jawaban model KA generatif' },
+              { id: 'kka8-p3', title: 'Verifikasi Konten Sintetis & Deteksi Deepfake (Gambar, Audio & Video)', elemen: 'Literasi dan Etika Kecerdasan Artifisial', fokus: 'mengenali ciri rekayasa media berbasis KA untuk mencegah penyebaran misinformasi' },
+              { id: 'kka8-p4', title: 'Teknik Penulisan Input Bermakna (Prompt Engineering Dasar)', elemen: 'Pemanfaatan dan Pengembangan Kecerdasan Artifisial', fokus: 'merancang prompt yang jelas (peran, konteks, batasan) untuk menghasilkan bantuan belajar tepat' },
+              { id: 'kka8-p5', title: 'Latihan Klasifikasi Sederhana Menggunakan Teachable Machine', elemen: 'Pemanfaatan dan Pengembangan Kecerdasan Artifisial', fokus: 'melatih model pengenalan gambar/suara sederhana dan menguji akurasinya' },
+              { id: 'kka8-p6', title: 'Evaluasi Akurasi Model Klasifikasi & Perbaikan Data Latih', elemen: 'Pemanfaatan dan Pengembangan Kecerdasan Artifisial', fokus: 'memperbaiki kesalahan prediksi model dengan menambah variasi sampel data latih' }
             ]
           },
           '9': {
             Ganjil: [
-              { id: 'kka9-g1', title: 'Perancangan Instruksi Algoritmik & Solusi Masalah Nyata', elemen: 'Berpikir Komputasional', fokus: 'merumuskan instruksi sistematis untuk menyelesaikan masalah komunitas secara terukur' },
-              { id: 'kka9-g2', title: 'Pemanfaatan Perangkat KA Sederhana Secara Kritis', elemen: 'Pemanfaatan dan Pengembangan Kecerdasan Artifisial', fokus: 'menguji perangkat KA sederhana untuk menyelesaikan tugas nyata sambil memverifikasi akurasi hasilnya' }
+              { id: 'kka9-g1', title: 'Perancangan Instruksi Algoritmik & Struktur Data Daftar (List)', elemen: 'Berpikir Komputasional', fokus: 'merumuskan instruksi sistematis menggunakan daftar (list) untuk mengelola sekumpulan data' },
+              { id: 'kka9-g2', title: 'Pemrograman Modular & Pengujian Logika (Debugging)', elemen: 'Berpikir Komputasional', fokus: 'memecah program menjadi fungsi terpisah dan memperbaiki kesalahan logika kode' },
+              { id: 'kka9-g3', title: 'Integrasi Koding & Model Klasifikasi Sederhana', elemen: 'Pemanfaatan dan Pengembangan Kecerdasan Artifisial', fokus: 'menghubungkan model pengenalan gambar/suara dengan program blok untuk aksi otomatis' },
+              { id: 'kka9-g4', title: 'Pemanfaatan Perangkat KA secara Kritis untuk Riset & Ideasi', elemen: 'Pemanfaatan dan Pengembangan Kecerdasan Artifisial', fokus: 'menggunakan perangkat KA untuk mengolah ide sambil memverifikasi sumber rujukan asli' },
+              { id: 'kka9-g5', title: 'Hak Cipta, Plagiarisme & Atribusi Karya di Era KA Generatif', elemen: 'Literasi Digital', fokus: 'memahami aturan penggunaan karya digital, lisensi, dan pencantuman sumber yang jujur' },
+              { id: 'kka9-g6', title: 'Keamanan Siber & Perlindungan Identitas dari Penipuan Berbasis KA', elemen: 'Literasi Digital', fokus: 'mengenali modus rekayasa sosial dan kloning suara/wajah di ruang digital' }
             ],
             Genap: [
-              { id: 'kka9-p1', title: 'Audit Etika, Bias Data & Keamanan Digital', elemen: 'Literasi dan Etika Kecerdasan Artifisial', fokus: 'mengevaluasi dampak sosial teknologi KA dan merumuskan panduan penggunaan teknologi yang beretika' },
-              { id: 'kka9-p2', title: 'Proyek Mini Koding & KA untuk Solusi Lingkungan Sekolah', elemen: 'Pemanfaatan dan Pengembangan Kecerdasan Artifisial', fokus: 'mengintegrasikan berpikir komputasional, konten digital, dan pemanfaatan KA dalam proyek kelompok' }
+              { id: 'kka9-p1', title: 'Audit Etika, Keadilan & Dampak Sosial Teknologi KA', elemen: 'Literasi dan Etika Kecerdasan Artifisial', fokus: 'mengevaluasi manfaat serta risiko otomasi KA terhadap pekerjaan dan kehidupan sosial' },
+              { id: 'kka9-p2', title: 'Dampak Lingkungan Pusat Data & Penggunaan Teknologi Berkelanjutan', elemen: 'Literasi dan Etika Kecerdasan Artifisial', fokus: 'memahami konsumsi energi komputasi dan menerapkan kebiasaan digital hemat energi' },
+              { id: 'kka9-p3', title: 'Menyusun Pedoman Penggunaan KA yang Bertanggung Jawab di Sekolah', elemen: 'Literasi dan Etika Kecerdasan Artifisial', fokus: 'merumuskan kesepakatan etika pemanfaatan teknologi digital bagi pelajar SMP' },
+              { id: 'kka9-p4', title: 'Perancangan Proyek Mini Koding & KA (Identifikasi Masalah & Desain)', elemen: 'Pemanfaatan dan Pengembangan Kecerdasan Artifisial', fokus: 'merancang konsep solusi cerdas berbasis masalah nyata di lingkungan sekolah' },
+              { id: 'kka9-p5', title: 'Pengembangan & Uji Coba Prototipe Proyek Koding dan KA', elemen: 'Pemanfaatan dan Pengembangan Kecerdasan Artifisial', fokus: 'membangun, menguji keterbatasan sistem, dan menyempurnakan prototipe kelompok' },
+              { id: 'kka9-p6', title: 'Pameran & Presentasi Prototipe Proyek Koding dan KA', elemen: 'Literasi Digital & Pemanfaatan KA', fokus: 'mendemonstrasikan cara kerja prototipe, menjelaskan batasan sistem, dan menerima umpan balik' }
             ]
           }
         }
       },
+
       makassar: {
         name: 'Muatan Lokal: Bahasa Makassar (Basa Mangkasara)',
         short: 'Bahasa Makassar',
@@ -904,38 +1137,61 @@
         materi: {
           '7': {
             Ganjil: [
-              { id: 'mks7-g1', title: 'Ungkapan Sopan Santun & Kosakata Dasar (Sipakatau, Sipakainge, Sipakalebbi)', elemen: 'Menyimak & Berbicara', fokus: 'menggunakan sapaan, kosakata sehari-hari, dan tata krama bertutur Bahasa Makassar dengan santun' },
-              { id: 'mks7-g2', title: "Pengenalan & Penulisan Aksara Lontara' Makassar", elemen: 'Membaca & Menulis', fokus: "mengenal bentuk huruf dasar (ina lontara') serta menulis kata sederhana dalam aksara Lontara'" },
-              { id: 'mks7-g3', title: 'Kelong (Puisi/Nyanyian Tradisional Makassar)', elemen: 'Menyimak & Memirsa', fokus: 'memahami pesan moral, irama, dan makna tersirat dalam kelong Makassar' }
+              { id: 'mks7-g1', title: 'Ungkapan Sopan Santun & Sapaan (Sipakatau, Sipakainge, Sipakalebbi)', elemen: 'Menyimak & Berbicara', fokus: 'menggunakan sapaan, kata ganti orang, dan tata krama bertutur Bahasa Makassar dengan santun' },
+              { id: 'mks7-g2', title: 'Kosakata Sehari-hari: Keluarga, Angka & Lingkungan Sekolah', elemen: 'Menyimak & Berbicara', fokus: 'memperkenalkan diri, anggota keluarga, dan benda sekitar dalam Bahasa Makassar' },
+              { id: 'mks7-g3', title: "Pengenalan & Penulisan Aksara Lontara' Makassar (Ina Lontara')", elemen: 'Membaca & Menulis', fokus: "mengenal 19 huruf dasar (ina lontara') serta menulis kata dasar dalam aksara Lontara'" },
+              { id: 'mks7-g4', title: "Tanda Baca Vokal (Ana' Lontara') & Penulisan Kata Berimbuhan", elemen: 'Membaca & Menulis', fokus: "menerapkan tanda baca tetti' ri rate', tetti' ri rawa, ana' ri olo, dan ana' ri boko" },
+              { id: 'mks7-g5', title: 'Kelong (Puisi / Nyanyian Tradisional Makassar)', elemen: 'Menyimak & Memirsa', fokus: 'memahami pesan moral, irama, dan makna tersirat dalam kelong Makassar' },
+              { id: 'mks7-g6', title: 'Menyalin & Membaca Kelong Sederhana dalam Aksara Lontara\'', elemen: 'Membaca & Menulis', fokus: 'membaca bait kelong beraksara Lontara\' dengan pelafalan dialek Makassar yang tepat' }
             ],
             Genap: [
               { id: 'mks7-p1', title: 'Rupama (Cerita Rakyat / Dongeng Makassar)', elemen: 'Menyimak & Berbicara', fokus: 'mengidentifikasi tokoh, alur, dan nilai keteladanan dalam cerita rakyat Makassar' },
-              { id: 'mks7-p2', title: 'Paruntuk Kana (Peribahasa & Ungkapan Adat Makassar)', elemen: 'Membaca & Menulis', fokus: 'memaknai ungkapan paruntuk kana dan menggunakannya dalam kalimat sederhana' },
-              { id: 'mks7-p3', title: 'Teks Deskripsi Budaya & Kuliner Lokal Makassar', elemen: 'Menulis & Mempresentasikan', fokus: 'mendeskripsikan warisan budaya lokal (Baju Bodo, Phinisi, atau kuliner khas) dalam Bahasa Makassar' }
+              { id: 'mks7-p2', title: 'Menceritakan Kembali Rupama Lokal dengan Bahasa Santun', elemen: 'Berbicara & Mempresentasikan', fokus: 'menyampaikan cerita rakyat daerah secara lisan di depan kelas dengan ekspresi tepat' },
+              { id: 'mks7-p3', title: 'Paruntuk Kana (Peribahasa & Ungkapan Adat Makassar)', elemen: 'Membaca & Menulis', fokus: 'memaknai ungkapan paruntuk kana dan menggunakannya dalam kalimat sederhana' },
+              { id: 'mks7-p4', title: 'Teks Deskripsi Pakaian Adat & Warisan Budaya Makassar (Baju Bodo & Phinisi)', elemen: 'Menulis & Mempresentasikan', fokus: 'mendeskripsikan warisan budaya lokal dalam Bahasa Makassar yang runtut' },
+              { id: 'mks7-p5', title: 'Teks Deskripsi Kuliner Khas Makassar (Coto, Pallubasa & Konro)', elemen: 'Membaca & Menulis', fokus: 'menjelaskan ciri khas dan nilai kebersamaan kuliner lokal dalam Bahasa Makassar' },
+              { id: 'mks7-p6', title: 'Permainan Tradisional Makassar (Ma\'gasing, Longga-longga & Dende-dende)', elemen: 'Menyimak & Berbicara', fokus: 'menjelaskan aturan permainan tradisional daerah menggunakan kosakata Bahasa Makassar' }
             ]
           },
           '8': {
             Ganjil: [
-              { id: 'mks8-g1', title: 'Pappasang (Petuah & Nasihat Luhur Leluhur Makassar)', elemen: 'Menyimak & Membaca', fokus: 'menggali nilai kejujuran, kerja keras, dan harga diri (siri na pacce) dalam pappasang' },
-              { id: 'mks8-g2', title: "Membaca & Menyalin Teks Beraksara Lontara' (Tanda Baca)", elemen: 'Membaca & Menulis', fokus: "membaca kalimat pendek beraksara Lontara' lengkap dengan tanda baca vokal (ana' lontara')" }
+              { id: 'mks8-g1', title: 'Pappasang (Petuah & Nasihat Luhur Leluhur Makassar)', elemen: 'Menyimak & Membaca', fokus: 'menggali nilai kejujuran, kerja keras, dan harga diri (siri\' na pacce) dalam pappasang' },
+              { id: 'mks8-g2', title: 'Penerapan Nilai Siri\' na Pacce dalam Pergaulan Remaja', elemen: 'Berbicara & Menulis', fokus: 'merefleksikan makna solidaritas, empati, dan menjaga martabat diri di lingkungan sekolah' },
+              { id: 'mks8-g3', title: "Membaca Paragraf Pendek Beraksara Lontara'", elemen: 'Membaca & Memirsa', fokus: "membaca teks pendek beraksara Lontara' dan memahami isi pokok bacaannya" },
+              { id: 'mks8-g4', title: "Menyalin & Menulis Kalimat Sederhana ke Aksara Lontara'", elemen: 'Menulis', fokus: "mengalihaksarakan kalimat nasihat dari aksara Latin ke aksara Lontara' dengan tepat" },
+              { id: 'mks8-g5', title: 'Teks Laporan Hasil Pengamatan Lingkungan Sekitar Berbahasa Makassar', elemen: 'Membaca & Menulis', fokus: 'menyusun laporan pengamatan alam atau kegiatan kampung/desa dalam Bahasa Makassar' },
+              { id: 'mks8-g6', title: 'Aru (Ikrar Kesetiaan & Semangat Kepahlawanan Makassar)', elemen: 'Menyimak & Berbicara', fokus: 'memahami makna historis dan nilai keberanian dalam tradisi sastra lisan Aru' }
             ],
             Genap: [
               { id: 'mks8-p1', title: 'Doangang & Syair Adat dalam Tradisi Masyarakat Makassar', elemen: 'Menyimak & Memirsa', fokus: 'memahami fungsi sosial dan pesan kebaikan dalam tradisi lisan doangang' },
-              { id: 'mks8-p2', title: 'Dialog Situasional & Etika Berkomunikasi dengan Orang Tua/Guru', elemen: 'Berbicara & Mempresentasikan', fokus: 'mempraktikkan percakapan Bahasa Makassar sesuai konteks lawan bicara' }
+              { id: 'mks8-p2', title: 'Dialog Situasional & Tingkatan Tutur kepada Orang Tua/Guru', elemen: 'Berbicara & Mempresentasikan', fokus: 'mempraktikkan percakapan Bahasa Makassar sesuai konteks dan lawan bicara' },
+              { id: 'mks8-p3', title: 'Teks Prosedur Kuliner Tradisional (Barongko & Cucuru\' Bayao)', elemen: 'Membaca & Menulis', fokus: 'menulis langkah pembuatan kue tradisional Sulawesi Selatan dalam Bahasa Makassar' },
+              { id: 'mks8-p4', title: 'Teks Prosedur Kerajinan & Anyaman Lokal Daerah', elemen: 'Membaca & Menulis', fokus: 'menjelaskan tahapan pembuatan kerajinan tangan daerah secara runtut' },
+              { id: 'mks8-p5', title: 'Biografi Singkat Tokoh Pahlawan & Budayawan Makassar', elemen: 'Membaca & Mempresentasikan', fokus: 'meneladani perjuangan Sultan Hasanuddin, Karaeng Pattingalloang, atau tokoh daerah' },
+              { id: 'mks8-p6', title: 'Menulis Surat Pribadi & Undangan Kegiatan Adat/Sekolah Berbahasa Makassar', elemen: 'Menulis', fokus: 'menyusun surat sederhana dengan sapaan dan penutup Bahasa Makassar yang santun' }
             ]
           },
           '9': {
             Ganjil: [
-              { id: 'mks9-g1', title: 'Pedato (Pidato Persuasif Berbahasa Makassar)', elemen: 'Berbicara & Menulis', fokus: 'menyusun kerangka pidato bertema pelestarian budaya dan menyampaikannya secara percaya diri' },
-              { id: 'mks9-g2', title: 'Carita Ponco (Cerpen) & Sastra Lisan Royong / Sinrili', elemen: 'Membaca & Memirsa', fokus: 'menganalisis nilai karakter dan kearifan lokal dalam karya sastra Makassar' }
+              { id: 'mks9-g1', title: 'Pedato (Pidato Persuasif Berbahasa Makassar): Struktur & Kebahasaan', elemen: 'Menyimak & Menulis', fokus: 'menyusun kerangka pidato bertema pelestarian budaya dan karakter pelajar' },
+              { id: 'mks9-g2', title: 'Praktik Menyampaikan Pedato di Depan Kelas', elemen: 'Berbicara & Mempresentasikan', fokus: 'berpidato dalam Bahasa Makassar dengan intonasi, pelafalan, dan sikap percaya diri' },
+              { id: 'mks9-g3', title: 'Carita Ponco (Cerita Pendek Berbahasa Makassar): Analisis Unsur Cerita', elemen: 'Membaca & Memirsa', fokus: 'menganalisis konflik, watak tokoh, dan nilai kearifan lokal dalam cerpen Makassar' },
+              { id: 'mks9-g4', title: 'Menulis Carita Ponco Bertema Kehidupan Remaja & Kearifan Lokal', elemen: 'Menulis', fokus: 'mengembangkan cerpen sederhana dengan kosakata Bahasa Makassar yang kaya' },
+              { id: 'mks9-g5', title: 'Sastra Lisan Royong & Sinrili\'', elemen: 'Menyimak & Memirsa', fokus: 'mengapresiasi seni bertutur Sinrili\' dan nilai sejarah yang terkandung di dalamnya' },
+              { id: 'mks9-g6', title: "Transliterasi Naskah Pendek Aksara Lontara' ke Latin & Sebaliknya", elemen: 'Membaca & Menulis', fokus: "mengalihaksarakan kutipan pappasang atau kelong dari aksara Lontara' dengan teliti" }
             ],
             Genap: [
-              { id: 'mks9-p1', title: 'Teks Diskusi Pelestarian Bahasa & Aksara Lontara di Era Digital', elemen: 'Berbicara & Menulis', fokus: 'menyampaikan argumen santun tentang pentingnya generasi muda menjaga bahasa ibu' },
-              { id: 'mks9-p2', title: "Proyek Kreatif Konten Digital Berbahasa Makassar & Aksara Lontara'", elemen: 'Menulis & Mempresentasikan', fokus: 'membuat karya poster, video pendek, atau cerita bergambar dwibahasa (Makassar-Indonesia)' }
+              { id: 'mks9-p1', title: 'Teks Diskusi Pelestarian Bahasa & Aksara Lontara\' di Era Digital', elemen: 'Berbicara & Menulis', fokus: 'menyampaikan argumen santun tentang pentingnya generasi muda menjaga bahasa ibu' },
+              { id: 'mks9-p2', title: 'Upacara Adat & Tradisi Daur Hidup Masyarakat Makassar', elemen: 'Membaca & Mempresentasikan', fokus: 'menjelaskan makna simbolik tradisi adat masyarakat Makassar secara santun' },
+              { id: 'mks9-p3', title: 'Sistem Kekerabatan & Nilai Passamaturukang (Gotong Royong)', elemen: 'Membaca & Berbicara', fokus: 'menganalisis istilah kekerabatan dan praktik kebersamaan dalam masyarakat Makassar' },
+              { id: 'mks9-p4', title: 'Pewawancaraan Tokoh Masyarakat/Adat Berbahasa Makassar', elemen: 'Berbicara & Menulis', fokus: 'menyusun daftar pertanyaan dan mewawancarai narasumber lokal secara santun' },
+              { id: 'mks9-p5', title: 'Teks Berita Kegiatan Sekolah & Daerah Berbahasa Makassar', elemen: 'Membaca & Menulis', fokus: 'menyusun laporan berita singkat berdasarkan hasil pengamatan atau wawancara' },
+              { id: 'mks9-p6', title: "Proyek Kreatif Konten Digital Dwibahasa (Makassar-Indonesia) & Lontara'", elemen: 'Menulis & Mempresentasikan', fokus: 'membuat karya poster edukatif, video pendek, atau komik bermuatan aksara Lontara\'' }
             ]
           }
         }
       },
+
       pai: {
         name: 'PAI & Budi Pekerti',
         short: 'PAI & BP',
@@ -944,32 +1200,56 @@
         materi: {
           '7': {
             Ganjil: [
-              { id: 'pai7-g1', title: "Al-Qur'an & Sunnah sebagai Pedoman Hidup (Q.S. An-Nisa/4:59)", elemen: "Al-Qur'an dan Hadis", fokus: 'membaca tartil, memahami pesan taat aturan, dan mengamalkan sikap disiplin' },
-              { id: 'pai7-g2', title: 'Menghadirkan Salat dan Zikir untuk Mencegah Perbuatan Keji', elemen: 'Fikih & Akhlak', fokus: 'memahami kekhusyukan salat dan dampaknya pada ketenangan jiwa remaja' }
+              { id: 'pai7-g1', title: "Al-Qur'an & Sunnah sebagai Pedoman Hidup (Q.S. An-Nisa/4:59 & An-Nahl/16:64)", elemen: "Al-Qur'an dan Hadis", fokus: 'membaca tartil hukum bacaan Alif Lam, memahami pesan taat aturan, dan sikap disiplin' },
+              { id: 'pai7-g2', title: 'Menghafal & Mengamalkan Kandungan Q.S. An-Nisa/4:59 dan Hadis Terkait', elemen: "Al-Qur'an dan Hadis", fokus: 'menunjukkan hafalan ayat/hadis dan merancang perilaku patuh terhadap aturan di sekolah' },
+              { id: 'pai7-g3', title: 'Meneladani Nama dan Sifat Allah untuk Kebaikan Hidup (Asmaul Husna)', elemen: 'Akidah', fokus: 'memahami makna Al-\'Alim, Al-Khabir, As-Sami\', dan Al-Bashir dalam perilaku jujur dan teliti' },
+              { id: 'pai7-g4', title: 'Menghadirkan Salat dan Zikir dalam Kehidupan', elemen: 'Fikih & Akhlak', fokus: 'memahami hikmah kekhusyukan salat untuk mencegah perbuatan keji dan mungkar' },
+              { id: 'pai7-g5', title: 'Mengagungkan Allah Swt. dengan Tunduk pada Perintah-Nya (Sujud Sahwi, Tilawah & Syukur)', elemen: 'Fikih', fokus: 'mempraktikkan tata cara sujud syukur, sujud sahwi, dan sujud tilawah dengan benar' },
+              { id: 'pai7-g6', title: 'Damaskus: Pusat Peradaban Timur Islam (Daulah Umayyah)', elemen: 'Sejarah Peradaban Islam', fokus: 'meneladani kemajuan ilmu pengetahuan dan tata kelola pemerintahan masa Daulah Umayyah' }
             ],
             Genap: [
-              { id: 'pai7-p1', title: 'Mawas Diri dan Intropeksi (Iman kepada Malaikat)', elemen: 'Akidah & Akhlak', fokus: 'membiasakan kejujuran dan tanggung jawab meski tidak diawasi orang lain' },
-              { id: 'pai7-p2', title: 'Rukhsah dalam Ibadah & Kejayaan Daulah Umayyah', elemen: 'Fikih & Sejarah Peradaban Islam', fokus: 'memahami kemudahan beribadah saat safar/sakit dan meneladani kemajuan ilmu' }
+              { id: 'pai7-p1', title: 'Alam Semesta sebagai Tanda Kekuasaan Allah Swt. (Q.S. Al-Anbiya/21:30 & Al-A\'raf/7:54)', elemen: "Al-Qur'an dan Hadis", fokus: 'membaca tartil hukum Gunnah dan menumbuhkan kepedulian merawat alam' },
+              { id: 'pai7-p2', title: 'Mawas Diri dan Intropeksi dalam Menjalani Kehidupan (Iman kepada Malaikat)', elemen: 'Akidah & Akhlak', fokus: 'membiasakan kejujuran dan tanggung jawab meski tidak diawasi orang lain' },
+              { id: 'pai7-p3', title: 'Menghindari Gibah dan Melaksanakan Tabayyun', elemen: 'Akhlak', fokus: 'menyaring informasi sebelum berbicara/membagikan pesan agar terhindar dari fitnah' },
+              { id: 'pai7-p4', title: 'Rukhsah: Kemudahan dari Allah Swt. dalam Beribadah kepada-Nya', elemen: 'Fikih', fokus: 'memahami ketentuan keringanan salat (jamak/qasar), puasa, dan bersuci saat safar/sakit' },
+              { id: 'pai7-p5', title: 'Praktik Tata Cara Salat Jamak dan Qasar saat Perjalanan', elemen: 'Fikih', fokus: 'mensimulasikan niat dan urutan pelaksanaan salat jamak takdim, takhir, dan qasar' },
+              { id: 'pai7-p6', title: 'Andalusia: Kota Peradaban Islam di Barat', elemen: 'Sejarah Peradaban Islam', fokus: 'mengapresiasi kontribusi ilmuwan muslim Andalusia dan toleransi antarumat' }
             ]
           },
           '8': {
             Ganjil: [
-              { id: 'pai8-g1', title: 'Melestarikan Alam & Menjaga Lingkungan (Q.S. Ar-Rum/30:41)', elemen: "Al-Qur'an dan Hadis", fokus: 'merefleksikan tanggung jawab manusia sebagai khalifah dalam menjaga kelestarian alam' },
-              { id: 'pai8-g2', title: 'Meyakini Kitab-Kitab Allah & Menjadi Pribadi Amanah', elemen: 'Akidah & Akhlak', fokus: 'menghargai perbedaan dan menjaga kepercayaan dalam pergaulan' }
+              { id: 'pai8-g1', title: 'Inspirasi Al-Qur\'an: Melestarikan Alam, Menjaga Kehidupan (Q.S. Ar-Rum/30:41-42)', elemen: "Al-Qur'an dan Hadis", fokus: 'membaca tartil hukum bacaan Ra dan merefleksikan tanggung jawab menjaga lingkungan' },
+              { id: 'pai8-g2', title: 'Aksi Nyata Pelestarian Lingkungan Berdasarkan Q.S. Ibrahim/14:32 & Az-Zukhruf/43:13', elemen: "Al-Qur'an dan Hadis", fokus: 'merancang gerakan hemat air, pengelolaan sampah, dan penghijauan di sekolah' },
+              { id: 'pai8-g3', title: 'Meyakini Kitab-Kitab Allah: Menjadi Generasi Pencinta Al-Qur\'an yang Toleran', elemen: 'Akidah', fokus: 'memahami fungsi kitab-kitab Allah dan bersikap toleran terhadap perbedaan' },
+              { id: 'pai8-g4', title: 'Menjadi Pribadi Berintegritas dengan Sifat Amanah dan Jujur', elemen: 'Akhlak', fokus: 'menerapkan perilaku dapat dipercaya dalam pergaulan di sekolah dan dunia digital' },
+              { id: 'pai8-g5', title: 'Ibadah dengan Disiplin dan Penuh Harap (Salat Gerhana, Istisqa & Jenazah)', elemen: 'Fikih', fokus: 'memahami tata cara ibadah kemasyarakatan dan menumbuhkan empati sosial' },
+              { id: 'pai8-g6', title: 'Meneladani Produktivitas Berpikir dan Semangat Literasi Masa Daulah Abbasiyah', elemen: 'Sejarah Peradaban Islam', fokus: 'meneladani semangat riset dan literasi para ilmuwan pada masa keemasan Abbasiyah' }
             ],
             Genap: [
-              { id: 'pai8-p1', title: 'Ibadah Salat Gerhana, Istisqa & Jenazah (Kepedulian Sosial)', elemen: 'Fikih', fokus: 'memahami tata cara ibadah kemasyarakatan dan empati kepada sesama' },
-              { id: 'pai8-p2', title: 'Keemasan Ilmu Pengetahuan Masa Daulah Abbasiyah', elemen: 'Sejarah Peradaban Islam', fokus: 'meneladani semangat literasi, riset, dan inovasi ilmuwan muslim klasik' }
+              { id: 'pai8-p1', title: 'Inspirasi Al-Qur\'an: Indahnya Beragama Secara Moderat (Q.S. Al-Baqarah/2:143)', elemen: "Al-Qur'an dan Hadis", fokus: 'membaca tartil hukum Nun Sukun/Tanwin dan menerapkan sikap wasathiyah (moderat)' },
+              { id: 'pai8-p2', title: 'Meneladani Rasul Allah Swt. sebagai Generasi Muda yang Tangguh', elemen: 'Akidah', fokus: 'meneladani sifat wajib Rasul (siddiq, amanah, tabligh, fathanah) dalam kehidupan remaja' },
+              { id: 'pai8-p3', title: 'Menjadi Generasi Toleran Membangun Harmoni Intern dan Antarumat Beragama', elemen: 'Akhlak', fokus: 'mempraktikkan sikap saling menghormati dalam keberagaman di masyarakat' },
+              { id: 'pai8-p4', title: 'Menjadi Pribadi yang Dapat Dipercaya serta Terhindar dari Riba dalam Jual Beli', elemen: 'Fikih', fokus: 'memahami syarat sah transaksi jual beli syariah yang jujur, transparan, dan adil' },
+              { id: 'pai8-p5', title: 'Ketentuan Utang Piutang dan Penghindaran Praktik Riba dalam Muamalah', elemen: 'Fikih', fokus: 'membedakan transaksi pinjam-meminjam yang saling menolong dengan praktik riba' },
+              { id: 'pai8-p6', title: 'Meneladani Inspirasi dan Kontribusi Ilmuwan Muslim pada Masa Abbasiyah untuk Kemanusiaan', elemen: 'Sejarah Peradaban Islam', fokus: 'mengaitkan karya ilmuwan klasik dengan pengembangan sains modern saat ini' }
             ]
           },
           '9': {
             Ganjil: [
-              { id: 'pai9-g1', title: 'Semangat Menuntut Ilmu & Etika Bermedia Sosial', elemen: "Al-Qur'an dan Hadis & Akhlak", fokus: 'tabayyun (verifikasi berita) sebelum menyebarkan informasi di grup/medsos' },
-              { id: 'pai9-g2', title: 'Meyakini Hari Akhir & Mengelola Hawa Nafsu', elemen: 'Akidah & Akhlak', fokus: 'membangun kesadaran makna amal perbuatan dan pengendalian diri' }
+              { id: 'pai9-g1', title: 'Al-Qur\'an Menginspirasi: Meraih Kesuksesan dengan Semangat Mencari Ilmu (Q.S. Al-Mujadilah/58:11)', elemen: "Al-Qur'an dan Hadis", fokus: 'membaca tartil hukum Waqaf dan menumbuhkan etos belajar sepanjang hayat' },
+              { id: 'pai9-g2', title: 'Mengamalkan Etos Keilmuan Berdasarkan Q.S. Az-Zumar/39:9 dan Hadis Menuntut Ilmu', elemen: "Al-Qur'an dan Hadis", fokus: 'membandingkan kedudukan orang berilmu dan merancang target belajar bermakna' },
+              { id: 'pai9-g3', title: 'Meyakini Hari Akhir dengan Mawas Diri', elemen: 'Akidah', fokus: 'membangun kesadaran tanggung jawab atas setiap amal perbuatan di dunia' },
+              { id: 'pai9-g4', title: 'Indahnya Etika Pergaulan dan Komunikasi Islami (Termasuk di Media Sosial)', elemen: 'Akhlak', fokus: 'menerapkan adab berbicara kepada orang tua, guru, teman sebaya, dan santun bermedsos' },
+              { id: 'pai9-g5', title: 'Bersyukur dengan Akikah, Peduli Sesama dengan Berkurban', elemen: 'Fikih', fokus: 'memahami ketentuan penyembelihan hewan secara ihsan serta hikmah berbagi' },
+              { id: 'pai9-g6', title: 'Mengapresiasi Peradaban Daulah Usmani', elemen: 'Sejarah Peradaban Islam', fokus: 'meneladani kemajuan arsitektur, diplomasi, dan nilai kepemimpinan masa Daulah Usmani' }
             ],
             Genap: [
-              { id: 'pai9-p1', title: 'Ketentuan Penyembelihan Hewan, Kurban & Akikah', elemen: 'Fikih', fokus: 'memahami nilai berbagi dan adab memperlakukan hewan secara ihsan' },
-              { id: 'pai9-p2', title: 'Iman kepada Qada dan Qadar & Peradaban Islam Nusantara', elemen: 'Akidah & Sejarah Peradaban Islam', fokus: 'menyeimbangkan ikhtiar, doa, tawakal, serta dakwah damai di Nusantara' }
+              { id: 'pai9-p1', title: 'Al-Qur\'an Menginspirasi: Menjadi Khalifatullah Fil \'Ard Penebar Kasih Sayang (Q.S. Al-Baqarah/2:30)', elemen: "Al-Qur'an dan Hadis", fokus: 'membaca tartil hukum Mad dan berperan aktif menjaga kedamaian serta kelestarian bumi' },
+              { id: 'pai9-p2', title: 'Meraih Ketenangan Jiwa dengan Meyakini Qada dan Qadar', elemen: 'Akidah', fokus: 'menyeimbangkan ikhtiar maksimal, doa, dan sikap tawakal dalam menghadapi ujian hidup' },
+              { id: 'pai9-p3', title: 'Dengan Seni Islami, Kehidupan Semakin Harmoni', elemen: 'Akhlak', fokus: 'mengapresiasi ekspresi seni budaya yang santun, beretika, dan mendekatkan diri kepada Allah' },
+              { id: 'pai9-p4', title: 'Mengenal Imam Mazhab: Ibadah Semakin Mantap', elemen: 'Fikih', fokus: 'menghargai perbedaan pendapat fikih di masyarakat dengan sikap dewasa dan toleran' },
+              { id: 'pai9-p5', title: 'Praktik Toleransi dalam Perbedaan Furu\'iyah Ibadah Sehari-hari', elemen: 'Fikih & Akhlak', fokus: 'menjaga ukhuwah Islamiyah di tengah keragaman praktik ibadah masyarakat' },
+              { id: 'pai9-p6', title: 'Mengapresiasi Peradaban pada Masa Syafawi dan India Mughal', elemen: 'Sejarah Peradaban Islam', fokus: 'mengambil hikmah kemajuan ilmu, seni, dan harmoni sosial peradaban Islam klasik' }
             ]
           }
         }
@@ -1009,6 +1289,7 @@
       kelas: document.getElementById('inputKelas'),
       semester: document.getElementById('inputSemester'),
       materi: document.getElementById('inputMateri'),
+      materiCountBadge: document.getElementById('materiCountBadge'),
       customWrap: document.getElementById('customMateriWrap'),
       customMateri: document.getElementById('inputCustomMateri'),
       model: document.getElementById('inputModel'),
@@ -1120,8 +1401,12 @@
       const semester = el.semester.value;
       const list = CURRICULUM_DB[mapelKey]?.materi?.[kelas]?.[semester] || [];
 
-      let options = list.map(item =>
-        `<option value="${item.id}">${escapeHtml(item.title)}</option>`
+      if (el.materiCountBadge) {
+        el.materiCountBadge.textContent = `${list.length} topik`;
+      }
+
+      let options = list.map((item, idx) =>
+        `<option value="${item.id}">${idx + 1}. ${escapeHtml(item.title)}</option>`
       ).join('');
       options += `<option value="__custom__">+ Tulis Topik Kustom Sendiri...</option>`;
       el.materi.innerHTML = options;
@@ -1198,7 +1483,6 @@
       };
     }
 
-    // Membaca "2 x 40 Menit" -> jumlah JP, menit per JP, lalu membagi durasi 20% / 60% / 20%
     function parseJp(text) {
       const m = String(text || '').match(/(\d+)\s*[xX\u00d7*]\s*(\d+)/);
       let count = 2, per = 40;
@@ -1233,7 +1517,6 @@
       const kelompokSize = siswa >= 28 ? 4 : 3;
       const perKelompok = Math.ceil(siswa / kelompokSize);
 
-      // Adaptasi kondisi alat/fasilitas
       let adaptasiAlat = '';
       let skenarioMengaplikasi = '';
       if (alat === 'Terbatas') {
@@ -1259,7 +1542,6 @@
           : `Menggunakan sarana lengkap dengan sintaks <strong>${escapeHtml(model)}</strong>, siswa mengeksplorasi sumber belajar, menguji hipotesis/karya terkait <strong>${escapeHtml(materiObj.title)}</strong>, dan mempresentasikan hasilnya dengan media visual.`;
       }
 
-      // Pemahaman Bermakna & Pertanyaan Pemantik kontekstual
       const pemahamanBermakna = isPJOK
         ? `Menguasai ${materiObj.title} bukan hanya soal mencetak poin atau teknik sempurna, melainkan melatih tubuh tetap bugar, mengambil keputusan cepat dalam tim, dan menghargai sesama melalui sportivitas.`
         : `Memahami ${materiObj.title} membantu siswa memecahkan persoalan nyata di lingkungan sekitar secara logis, kolaboratif, dan bertanggung jawab.`;
@@ -1321,10 +1603,6 @@
       };
     }
 
-    // =========================================================
-    // PEDOMAN PENYUSUNAN MODUL (rujukan: komponen modul ajar Kurikulum Merdeka,
-    // kerangka Pembelajaran Mendalam, dan 8 Dimensi Profil Lulusan - Permendikdasmen No. 10/2025)
-    // =========================================================
     const MAPEL_PROFIL = {
       pjok: {
         stimulus: 'demonstrasi guru atau video singkat gerakan yang benar',
@@ -1513,7 +1791,6 @@
       }
     };
 
-    // Sintaks model pembelajaran, disebar ke seluruh pertemuan
     const MODEL_SINTAKS = {
       'Problem-Based Learning (PBL)': [
         { nama: 'Orientasi pada masalah', uraian: t => `Guru menyajikan masalah kontekstual terkait ${t}; peserta didik mengidentifikasi apa yang sudah diketahui dan apa yang perlu dicari tahu.` },
@@ -1907,11 +2184,6 @@
       `;
     }
 
-    function skenarioMengaplikasiHtml(d) {
-      return d.skenarioMengaplikasi;
-    }
-
-    // Data default Perhitungan Hari Efektif per Semester
     const HARI_EFEKTIF_DATA = {
       Ganjil: [
         { bulan: 'Juli', mingguTotal: 4, tidakEfektif: 2, ket: 'Libur Akhir Tahun & MPLS', hariPerMinggu: 5 },
@@ -2203,22 +2475,17 @@ INSTRUKSI PENYUSUNAN:
     }
 
     // =========================================================
-    // 6. CROSS-DEVICE HISTORY (CLOUD SUPABASE + SHARE LINK + JSON)
+    // 6. CROSS-DEVICE HISTORY (LOCAL STORAGE + SHARE LINK + JSON)
     // =========================================================
-    // Konfigurasi Supabase hanya untuk LOGIN (SSO). Riwayat modul TIDAK dikirim ke server.
     const cloudConfig = {
       url: 'https://nzxjrvtmfulpafuabwgm.supabase.co',
       key: 'sb_publishable_PeKzehl-gecaXoyoCG_g5w_q9t0gimc'
     };
 
-    // Klien Supabase dengan pengaturan bawaan: sesi login disimpan di localStorage
-    // (kunci sb-<proyek>-auth-token) sehingga SAMA dengan Roster & SILIMA -> single sign-on.
     const sb = (window.supabase && window.supabase.createClient)
       ? window.supabase.createClient(cloudConfig.url, cloudConfig.key)
       : null;
 
-    // Riwayat modul disimpan per perangkat (localStorage), jadi guru yang memakai akun
-    // bersama tidak bisa saling melihat riwayat. Pindah perangkat: pakai Ekspor/Impor .json.
     const HISTORY_KEY = 'modul_ajar_riwayat_v1';
     const HISTORY_MAX = 10;
 
@@ -2266,7 +2533,7 @@ INSTRUKSI PENYUSUNAN:
         el.semester.value = mini.s || 'Ganjil';
         updateMateriSelect();
         const opts = Array.from(el.materi.options);
-        const match = opts.find(o => o.text === mini.t);
+        const match = opts.find(o => o.text.replace(/^\d+\.\s*/, '') === mini.t || o.text === mini.t);
         if (match) {
           el.materi.value = match.value;
         } else if (mini.t) {
@@ -2303,7 +2570,7 @@ INSTRUKSI PENYUSUNAN:
       el.kelas.value = it.kelas || '7';
       el.semester.value = it.semester || 'Ganjil';
       updateMateriSelect();
-      const match = Array.from(el.materi.options).find(o => o.text === it.materiTitle);
+      const match = Array.from(el.materi.options).find(o => o.text.replace(/^\d+\.\s*/, '') === it.materiTitle || o.text === it.materiTitle);
       if (match) {
         el.materi.value = match.value;
       } else {
@@ -2667,7 +2934,6 @@ INSTRUKSI PENYUSUNAN:
       }
     });
 
-    // Masuk ke portal dari sesi yang sudah ada (login baru ATAU sesi dari Roster/SILIMA)
     async function startSession(session, fallbackName) {
       const user = session.user || {};
       state.userEmail = user.email || fallbackName || '';
@@ -2702,13 +2968,10 @@ INSTRUKSI PENYUSUNAN:
     }
 
     el.btnLogout.addEventListener('click', async () => {
-      // scope 'local': hanya perangkat ini yang keluar. Tanpa ini, akun guru bersama
-      // akan keluar di SEMUA perangkat guru lain.
       try { if (sb) await sb.auth.signOut({ scope: 'local' }); } catch (e) {}
       showLoginScreen();
     });
 
-    // Jika keluar dari aplikasi lain (Roster/SILIMA) di browser yang sama
     if (sb) {
       sb.auth.onAuthStateChange((event) => {
         if (event === 'SIGNED_OUT' && state.userRole) showLoginScreen();
@@ -2759,7 +3022,6 @@ INSTRUKSI PENYUSUNAN:
     loadHistory();
     generateAndRender(false);
 
-    // SSO: kalau sudah login di Roster/SILIMA, langsung masuk tanpa mengetik lagi
     (async function restoreSession() {
       if (!sb) return;
       setLoginLoading(true);

@@ -1321,77 +1321,431 @@
       };
     }
 
+    // =========================================================
+    // PEDOMAN PENYUSUNAN MODUL (rujukan: komponen modul ajar Kurikulum Merdeka,
+    // kerangka Pembelajaran Mendalam, dan 8 Dimensi Profil Lulusan - Permendikdasmen No. 10/2025)
+    // =========================================================
+    const MAPEL_PROFIL = {
+      pjok: {
+        stimulus: 'demonstrasi guru atau video singkat gerakan yang benar',
+        memahami: 'mencoba gerakan dasar secara terbimbing, mengenali unsur teknik utama, dan menyebutkan aturan keselamatan',
+        lingkungan: 'lapangan atau halaman sekolah yang aman, dengan area latihan yang ditandai jelas dan bebas benda berbahaya',
+        kemitraan: 'teman sebaya sebagai pengamat gerak, petugas UKS untuk kesiapan fisik, serta orang tua yang mendukung kebugaran di rumah',
+        digital: 'video gerakan atau rekaman slow-motion dari gawai guru (bila tersedia) untuk umpan balik teknik; tanpa gawai pembelajaran tetap berjalan',
+        produk: 'unjuk kerja gerak (penampilan teknik dan permainan)',
+        teknik: 'tes praktik (unjuk kerja) dengan rubrik, dilengkapi kuis lisan singkat',
+        kompetensiAwal: 'sudah mengenal gerak dasar lokomotor, nonlokomotor, dan manipulatif dari Fase C serta aturan keselamatan dasar saat berolahraga',
+        sumber: 'Buku Teks PJOK SMP (Kemendikdasmen) dan video tutorial teknik dari sumber tepercaya'
+      },
+      matematika: {
+        stimulus: 'masalah kontekstual dari kehidupan sehari-hari (misalnya belanja, ukuran bangun, atau data sekolah)',
+        memahami: 'menggali pengetahuan awal lewat soal kontekstual, menemukan pola, dan merumuskan konsep bersama teman',
+        lingkungan: 'ruang kelas dengan tata letak kelompok dan sudut sumber belajar; bila memungkinkan, pengukuran langsung di halaman sekolah',
+        kemitraan: 'tutor sebaya serta orang tua atau warga sekitar (pedagang, tukang, petani) sebagai sumber konteks masalah',
+        digital: 'kalkulator atau aplikasi grafik/geometri (misalnya GeoGebra) bila tersedia',
+        produk: 'penyelesaian masalah tertulis, model atau representasi, dan penjelasan solusi',
+        teknik: 'tes tertulis uraian pemecahan masalah dan penilaian proses penalaran',
+        kompetensiAwal: 'menguasai operasi hitung dan konsep dasar dari Fase C yang menjadi prasyarat materi ini',
+        sumber: 'Buku Teks Matematika SMP (Kemendikdasmen) dan LKPD'
+      },
+      ipa: {
+        stimulus: 'fenomena alam atau demonstrasi/percobaan sederhana',
+        memahami: 'mengamati fenomena, mengajukan pertanyaan, dan merumuskan dugaan awal',
+        lingkungan: 'laboratorium, sudut praktik, atau halaman sekolah sebagai laboratorium alam, dengan aturan keselamatan kerja yang disepakati',
+        kemitraan: 'laboran atau guru IPA lain, serta petani atau petugas kesehatan setempat sebagai narasumber',
+        digital: 'simulasi atau video percobaan (misalnya PhET) bila tersedia',
+        produk: 'laporan percobaan, tabel data, dan kesimpulan berbasis bukti',
+        teknik: 'penilaian kinerja praktikum dan tes tertulis',
+        kompetensiAwal: 'memahami konsep dasar IPA serta terampil mengamati dan mencatat data dari Fase C',
+        sumber: 'Buku Teks IPA SMP (Kemendikdasmen), LKPD praktikum, dan sumber daring tepercaya'
+      },
+      ips: {
+        stimulus: 'peta, data, gambar, atau kisah lokal',
+        memahami: 'membaca sumber (peta, data, teks), mengidentifikasi fakta, dan menelusuri hubungan sebab-akibat',
+        lingkungan: 'kelas yang fleksibel dengan sudut sumber belajar, serta lingkungan desa atau sekitar sekolah sebagai sumber belajar',
+        kemitraan: 'tokoh masyarakat, perangkat desa, atau pelaku usaha lokal sebagai narasumber',
+        digital: 'peta digital atau data statistik daring bila tersedia',
+        produk: 'peta konsep, laporan observasi sosial, dan presentasi',
+        teknik: 'tes tertulis, penilaian proyek atau produk, dan observasi diskusi',
+        kompetensiAwal: 'mengenal lingkungan sekitar, membaca peta sederhana, dan memahami interaksi sosial dasar dari Fase C',
+        sumber: 'Buku Teks IPS SMP (Kemendikdasmen), peta, dan data dari instansi setempat'
+      },
+      bindo: {
+        stimulus: 'teks model (tulis, audio, atau video) yang kontekstual',
+        memahami: 'membaca atau menyimak teks model, mengidentifikasi struktur dan kebahasaan, serta mendiskusikan isinya',
+        lingkungan: 'kelas literasi dengan pojok baca, perpustakaan sekolah, dan lingkungan sekitar sebagai sumber data',
+        kemitraan: 'pustakawan, orang tua, atau narasumber lokal untuk wawancara',
+        digital: 'artikel atau video daring dan aplikasi pengolah kata bila tersedia',
+        produk: 'teks tulis atau lisan, presentasi, dan portofolio tulisan',
+        teknik: 'penilaian produk teks, unjuk kerja berbicara, dan observasi',
+        kompetensiAwal: 'terampil membaca lancar, menulis paragraf sederhana, dan menyampaikan gagasan lisan dari Fase C',
+        sumber: 'Buku Teks Bahasa Indonesia SMP (Kemendikdasmen), teks model, dan KBBI'
+      },
+      binggris: {
+        stimulus: 'teks atau audio berbahasa Inggris yang sederhana dan kontekstual',
+        memahami: 'menyimak atau membaca teks model, memahami kosakata kunci, dan mengenali struktur kebahasaan',
+        lingkungan: 'kelas bernuansa bahasa (word wall, label benda) dan pojok bahasa Inggris',
+        kemitraan: 'teman sebaya sebagai partner berbicara, guru bahasa Inggris lain, atau penutur lain bila tersedia',
+        digital: 'audio, video, dan kamus daring bila tersedia',
+        produk: 'dialog, teks tulis, dan presentasi lisan sederhana',
+        teknik: 'penilaian unjuk kerja berbicara, produk tulis, dan kuis kosakata',
+        kompetensiAwal: 'menguasai kosakata dasar dan kalimat sederhana bahasa Inggris dari Fase C',
+        sumber: 'Buku Teks Bahasa Inggris SMP (Kemendikdasmen), kamus, dan audio pendukung'
+      },
+      pancasila: {
+        stimulus: 'kasus atau situasi nyata di lingkungan sekolah dan masyarakat',
+        memahami: 'membaca kasus, mengidentifikasi nilai Pancasila yang terkait, dan mendiskusikan berbagai sudut pandang',
+        lingkungan: 'kelas demokratis yang aman untuk berpendapat, serta kegiatan OSIS dan lingkungan sekolah sebagai laboratorium kewargaan',
+        kemitraan: 'OSIS, wali kelas, perangkat desa, atau tokoh masyarakat',
+        digital: 'berita dan sumber resmi daring bila tersedia, disertai literasi digital',
+        produk: 'analisis kasus, rencana aksi, dan presentasi',
+        teknik: 'penilaian proyek aksi, observasi sikap, dan tes tertulis',
+        kompetensiAwal: 'mengenal simbol dan nilai dasar Pancasila serta aturan kehidupan bersama dari Fase C',
+        sumber: 'Buku Teks Pendidikan Pancasila SMP (Kemendikdasmen) dan teks UUD NRI Tahun 1945'
+      },
+      informatika: {
+        stimulus: 'persoalan sehari-hari yang dapat diselesaikan secara komputasional atau lewat aktivitas tanpa komputer (unplugged)',
+        memahami: 'mengurai masalah menjadi bagian kecil (dekomposisi), mengenali pola, dan merumuskan langkah awal',
+        lingkungan: 'laboratorium komputer, atau kelas dengan aktivitas unplugged jika perangkat terbatas',
+        kemitraan: 'tutor sebaya yang mahir, guru TIK lain, atau praktisi digital setempat bila ada',
+        digital: 'perangkat dan aplikasi sesuai materi; alternatif unplugged bila perangkat tidak tersedia',
+        produk: 'algoritma atau diagram alir, program, dan dokumen digital',
+        teknik: 'penilaian unjuk kerja atau produk dan tes tertulis',
+        kompetensiAwal: 'mengenal perangkat digital dan berpikir runtut dalam menyelesaikan masalah dari Fase C',
+        sumber: 'Buku Teks Informatika SMP (Kemendikdasmen) dan materi daring tepercaya'
+      },
+      seni: {
+        stimulus: 'karya, pertunjukan, atau tradisi seni lokal',
+        memahami: 'mengalami dan mengapresiasi karya, mengenali unsur seni, dan mendiskusikan maknanya',
+        lingkungan: 'ruang kelas atau studio sederhana, halaman, atau panggung sekolah yang aman',
+        kemitraan: 'seniman atau pegiat budaya lokal dan sanggar seni setempat',
+        digital: 'rekaman karya atau pertunjukan, serta aplikasi kreatif bila tersedia',
+        produk: 'karya seni atau pertunjukan beserta catatan proses berkarya',
+        teknik: 'penilaian unjuk kerja atau produk dengan rubrik dan portofolio',
+        kompetensiAwal: 'pernah mengalami dan mengeksplorasi unsur seni dasar dari Fase C',
+        sumber: 'Buku Teks Seni Budaya SMP (Kemendikdasmen) dan dokumentasi karya seni lokal'
+      },
+      kka: {
+        stimulus: 'persoalan di lingkungan sekolah yang dapat dibantu dengan data atau program',
+        memahami: 'mengidentifikasi masalah, data yang dibutuhkan, serta konsep koding atau kecerdasan artifisial yang relevan',
+        lingkungan: 'laboratorium komputer, atau kelas dengan aktivitas tanpa perangkat bila terbatas',
+        kemitraan: 'tutor sebaya, guru Informatika, atau praktisi teknologi bila tersedia',
+        digital: 'platform koding dan alat kecerdasan artifisial yang aman dan sesuai usia, disertai panduan etika penggunaan',
+        produk: 'program atau alur solusi, dokumentasi proyek, dan refleksi etika',
+        teknik: 'penilaian proyek dan unjuk kerja, serta tes tertulis',
+        kompetensiAwal: 'memahami berpikir komputasional dasar dan menggunakan perangkat digital dengan aman',
+        sumber: 'Buku Teks Koding dan Kecerdasan Artifisial SMP (Kemendikdasmen) dan materi daring tepercaya'
+      },
+      makassar: {
+        stimulus: 'teks, tuturan, lagu, atau cerita rakyat berbahasa Makassar',
+        memahami: 'menyimak atau membaca teks model, memahami kosakata dan maknanya, serta mengaitkannya dengan budaya setempat',
+        lingkungan: 'kelas bernuansa budaya lokal dan lingkungan masyarakat Makassar sebagai sumber belajar',
+        kemitraan: 'orang tua serta tokoh adat atau budayawan setempat sebagai narasumber',
+        digital: 'rekaman audio atau video berbahasa Makassar bila tersedia',
+        produk: 'tuturan atau tulisan berbahasa Makassar dan presentasi',
+        teknik: 'penilaian unjuk kerja tutur, produk tulis, dan observasi',
+        kompetensiAwal: 'sudah mengenal kosakata dan tuturan sehari-hari berbahasa Makassar dari lingkungan',
+        sumber: 'Buku muatan lokal Bahasa Makassar, bahan ajar sekolah, dan tuturan narasumber setempat'
+      },
+      pai: {
+        stimulus: 'ayat atau hadis, kisah teladan, atau kasus kehidupan sehari-hari',
+        memahami: 'menyimak atau membaca sumber, memahami pesan pokok, dan mengaitkannya dengan kehidupan sehari-hari',
+        lingkungan: 'kelas atau mushala yang tenang dan nyaman, serta lingkungan sekolah sebagai ruang praktik akhlak',
+        kemitraan: 'orang tua, tokoh agama, dan pengurus masjid atau mushala',
+        digital: 'rekaman bacaan atau kajian dari sumber tepercaya bila tersedia',
+        produk: 'rencana aksi akhlak, jurnal refleksi, dan penampilan bacaan atau hafalan',
+        teknik: 'penilaian unjuk kerja, observasi sikap, jurnal refleksi, dan tes tertulis',
+        kompetensiAwal: 'sudah mengenal dasar ajaran agama dan adab sehari-hari dari Fase C',
+        sumber: 'Buku Teks PAI dan Budi Pekerti SMP (Kemendikdasmen), Al-Qur\'an, dan kitab hadis'
+      }
+    };
+
+    const DEFAULT_PROFIL = MAPEL_PROFIL.ipa;
+
+    const DIMENSI_DETAIL = {
+      'Keimanan & Ketakwaan': {
+        penguatan: 'Berdoa sebelum dan sesudah belajar, bersyukur atas proses belajar, serta bersikap jujur dalam mengerjakan tugas.',
+        mb: 'Perlu diingatkan untuk berdoa, bersikap jujur, dan menjaga adab selama belajar.',
+        b: 'Berdoa, jujur, dan beradab dalam belajar serta menghormati teman secara konsisten.',
+        m: 'Menjadi teladan akhlak mulia, mengajak teman bersikap jujur dan bersyukur, serta menjaga lingkungan belajar.'
+      },
+      'Kewargaan': {
+        penguatan: 'Menaati kesepakatan kelas, menghargai perbedaan pendapat antarkelompok, dan peduli pada lingkungan belajar.',
+        mb: 'Perlu diingatkan untuk menaati aturan kelas dan menghargai perbedaan pendapat.',
+        b: 'Menaati aturan, menghargai perbedaan, dan peduli pada kepentingan bersama.',
+        m: 'Mengajak teman menghargai keberagaman serta berinisiatif menjaga kepentingan bersama dan lingkungan.'
+      },
+      'Penalaran Kritis': {
+        penguatan: 'Menjawab pertanyaan pemantik, menganalisis data atau kasus, dan memberi alasan atas pilihan solusi.',
+        mb: 'Menjawab dengan bimbingan; alasan belum jelas atau belum didukung bukti.',
+        b: 'Mengajukan pertanyaan, menganalisis informasi, dan memberi alasan logis atas jawabannya.',
+        m: 'Menganalisis dari berbagai sudut pandang, menilai bukti, dan menyusun argumen serta solusi yang tepat.'
+      },
+      'Kreativitas': {
+        penguatan: 'Merancang variasi, karya, atau solusi sendiri pada tahap mengaplikasi.',
+        mb: 'Meniru contoh yang diberikan; gagasan sendiri masih sedikit.',
+        b: 'Menghasilkan gagasan atau variasi karya yang sesuai dengan tugas.',
+        m: 'Menghasilkan gagasan orisinal dan solusi inovatif yang relevan dengan konteks sekitar.'
+      },
+      'Kolaborasi': {
+        penguatan: 'Berbagi peran dalam kelompok, saling memberi umpan balik, dan menyelesaikan produk bersama.',
+        mb: 'Perlu didorong agar ikut berperan dan mendengarkan teman.',
+        b: 'Berbagi peran, mendengarkan, dan menyelesaikan tugas bersama dengan baik.',
+        m: 'Memfasilitasi kerja kelompok, menengahi perbedaan, dan memastikan semua anggota terlibat.'
+      },
+      'Kemandirian': {
+        penguatan: 'Mengelola waktu kerja kelompok, menyelesaikan tugas secara bertanggung jawab, dan merencanakan tindak lanjut belajar.',
+        mb: 'Masih bergantung pada arahan guru untuk memulai dan menyelesaikan tugas.',
+        b: 'Bertanggung jawab atas tugasnya dan menyelesaikannya tepat waktu.',
+        m: 'Berinisiatif, mengatur strategi belajar sendiri, dan menindaklanjuti umpan balik tanpa diminta.'
+      },
+      'Kesehatan': {
+        penguatan: 'Menjaga keselamatan, kebersihan, dan kebugaran selama kegiatan, serta mengelola emosi saat bekerja sama atau berkompetisi.',
+        mb: 'Perlu diingatkan menjaga kebersihan, keselamatan, dan kebugaran selama kegiatan.',
+        b: 'Menjaga kebersihan, keselamatan, dan kebugaran diri selama kegiatan.',
+        m: 'Menjadi contoh pola hidup bersih dan sehat serta mengingatkan teman menjaga keselamatan dan kesehatan.'
+      },
+      'Komunikasi': {
+        penguatan: 'Mempresentasikan hasil, bertanya dan menanggapi, serta menulis refleksi dengan bahasa yang santun.',
+        mb: 'Menyampaikan gagasan dengan bantuan dan belum runtut.',
+        b: 'Menyampaikan gagasan secara lisan atau tulisan dengan jelas dan santun.',
+        m: 'Menyampaikan gagasan secara runtut, meyakinkan, dan santun, serta menanggapi umpan balik secara konstruktif.'
+      }
+    };
+
+    // Sintaks model pembelajaran, disebar ke seluruh pertemuan
+    const MODEL_SINTAKS = {
+      'Problem-Based Learning (PBL)': [
+        { nama: 'Orientasi pada masalah', uraian: t => `Guru menyajikan masalah kontekstual terkait ${t}; peserta didik mengidentifikasi apa yang sudah diketahui dan apa yang perlu dicari tahu.` },
+        { nama: 'Mengorganisasikan peserta didik untuk belajar', uraian: t => `Peserta didik membentuk kelompok, membagi peran, dan menyusun rencana penyelidikan masalah ${t}.` },
+        { nama: 'Membimbing penyelidikan', uraian: t => `Kelompok mengumpulkan informasi atau data dan mencoba alternatif solusi untuk masalah ${t} dengan bimbingan guru.` },
+        { nama: 'Mengembangkan dan menyajikan hasil', uraian: t => `Kelompok menyusun produk atau solusi atas masalah ${t} dan menyiapkan penyajiannya.` },
+        { nama: 'Menganalisis dan mengevaluasi proses pemecahan masalah', uraian: t => `Kelas menilai efektivitas setiap solusi, memberi umpan balik, dan menarik kesimpulan tentang ${t}.` }
+      ],
+      'Project-Based Learning (PjBL)': [
+        { nama: 'Menentukan pertanyaan esensial', uraian: t => `Guru mengajukan pertanyaan esensial yang menantang tentang ${t}; peserta didik menentukan proyek yang akan dikerjakan.` },
+        { nama: 'Mendesain perencanaan proyek', uraian: t => `Kelompok merancang langkah, pembagian tugas, dan kebutuhan alat atau bahan proyek ${t}.` },
+        { nama: 'Menyusun jadwal', uraian: t => `Guru dan kelompok menyepakati jadwal serta tenggat setiap tahap proyek ${t}.` },
+        { nama: 'Memantau pelaksanaan proyek', uraian: t => `Kelompok mengerjakan proyek ${t}; guru memantau kemajuan, memberi umpan balik, dan mencatat proses.` },
+        { nama: 'Menguji hasil', uraian: t => `Kelompok menguji dan menyempurnakan produk proyek ${t}, lalu menyajikannya kepada kelas.` },
+        { nama: 'Mengevaluasi pengalaman', uraian: t => `Guru dan peserta didik merefleksikan proses serta hasil proyek ${t} dan menyimpulkan pelajaran yang diperoleh.` }
+      ],
+      'Discovery / Inquiry Learning': [
+        { nama: 'Stimulasi', uraian: t => `Guru memberi stimulus berupa pengamatan atau pertanyaan yang memancing rasa ingin tahu tentang ${t}.` },
+        { nama: 'Identifikasi masalah', uraian: t => `Peserta didik merumuskan pertanyaan atau dugaan sementara terkait ${t}.` },
+        { nama: 'Pengumpulan data', uraian: t => `Peserta didik mengumpulkan data melalui pengamatan, percobaan, wawancara, atau membaca sumber terkait ${t}.` },
+        { nama: 'Pengolahan data', uraian: t => `Peserta didik mengolah dan menganalisis data yang terkumpul tentang ${t}.` },
+        { nama: 'Pembuktian', uraian: t => `Peserta didik memeriksa dugaan awal dengan data dan bukti yang diperoleh tentang ${t}.` },
+        { nama: 'Menarik kesimpulan', uraian: t => `Peserta didik merumuskan kesimpulan (generalisasi) tentang ${t} dan mengomunikasikannya.` }
+      ],
+      'Teaching Games for Understanding (TGfU)': [
+        { nama: 'Bentuk permainan', uraian: t => `Peserta didik memainkan bentuk permainan atau simulasi sederhana yang memuat inti materi ${t}.` },
+        { nama: 'Apresiasi permainan', uraian: t => `Guru dan peserta didik membahas aturan, tujuan, dan masalah yang muncul saat memainkan ${t}.` },
+        { nama: 'Kesadaran taktik', uraian: t => `Peserta didik menemukan strategi atau taktik yang efektif dalam ${t} melalui diskusi singkat.` },
+        { nama: 'Pengambilan keputusan', uraian: t => `Peserta didik memilih keputusan yang tepat pada situasi permainan atau simulasi ${t}.` },
+        { nama: 'Pelaksanaan keterampilan', uraian: t => `Peserta didik melatih keterampilan yang dibutuhkan dalam ${t} secara berulang dengan umpan balik.` },
+        { nama: 'Performa', uraian: t => `Peserta didik menampilkan keterampilan dan strategi ${t} dalam permainan atau simulasi akhir untuk dinilai.` }
+      ]
+    };
+
+    function sintaksUntukPertemuan(steps, i, n) {
+      const S = steps.length;
+      const start = Math.min(S - 1, Math.floor((i * S) / n));
+      const end = Math.max(start + 1, Math.floor(((i + 1) * S) / n));
+      return steps.slice(start, end);
+    }
+
+    function fokusPengalaman(i, n) {
+      if (n === 1) return { label: 'Memahami, Mengaplikasi, dan Merefleksi', m: true, a: true, r: true };
+      if (n === 2) return i === 0
+        ? { label: 'Memahami dan memulai Mengaplikasi', m: true, a: true, r: false }
+        : { label: 'Mengaplikasi dan Merefleksi', m: false, a: true, r: true };
+      if (i === 0) return { label: 'Memahami', m: true, a: false, r: false };
+      if (i === n - 1) return { label: 'Merefleksi (penyajian hasil, umpan balik, dan refleksi)', m: false, a: false, r: true };
+      return { label: 'Mengaplikasi', m: false, a: true, r: false };
+    }
+
+    function listHtml(items, ordered) {
+      const tag = ordered ? 'ol' : 'ul';
+      const cls = ordered ? 'list-decimal' : 'list-disc';
+      return `<${tag} class="${cls} pl-5 space-y-1 text-slate-700">${items.map(x => `<li>${x}</li>`).join('')}</${tag}>`;
+    }
+
+    function detailPertemuan(d, prof, steps, i, n) {
+      const t = escapeHtml(d.materiTitle);
+      const fp = fokusPengalaman(i, n);
+      const isPJOK = d.mapelKey === 'pjok';
+      const sx = sintaksUntukPertemuan(steps, i, n);
+
+      const tujuan = [];
+      if (fp.m) tujuan.push(`menjelaskan konsep kunci ${t} dan mengajukan pertanyaannya sendiri`);
+      if (fp.a) tujuan.push(`menerapkan ${t} (berfokus pada ${escapeHtml(d.fokus)}) secara mandiri dan kolaboratif`);
+      if (fp.r) tujuan.push('menyajikan hasil, memberi dan menerima umpan balik, serta merefleksikan proses belajarnya');
+
+      const pendahuluan = [
+        'Guru menyapa dengan hangat, mengecek kehadiran, memastikan kesiapan fisik dan emosional peserta didik, serta memimpin doa sebelum belajar.',
+        i === 0
+          ? escapeHtml(d.mindfulIntro)
+          : `Guru mengajak peserta didik menenangkan diri sejenak, lalu mengulas hasil pertemuan sebelumnya melalui tanya jawab singkat dan menyampaikan tujuan pertemuan ini.`,
+        i === 0
+          ? `Guru menyampaikan tujuan pembelajaran dan mengajak peserta didik mendiskusikan pertanyaan pemantik: <em>${escapeHtml(d.pemantik[0])}</em>`
+          : `Guru memantik rasa ingin tahu dengan pertanyaan: <em>${escapeHtml(d.pemantik[i % d.pemantik.length])}</em>`
+      ];
+      if (i === 0) pendahuluan.push('Guru melakukan asesmen diagnostik singkat (tanya jawab atau kuis 3&ndash;5 butir) untuk mengetahui kesiapan dan pengetahuan awal peserta didik.');
+      if (isPJOK) pendahuluan.push(i === 0
+        ? 'Guru menegaskan aturan keselamatan penggunaan lapangan dan alat sebelum kegiatan dimulai.'
+        : 'Peserta didik melakukan pemanasan dinamis dan peregangan terpimpin; guru menegaskan kembali aturan keselamatan penggunaan lapangan dan alat.');
+
+      const inti = [
+        `<strong>Sintaks ${escapeHtml(d.model)}:</strong> ${sx.map(s => escapeHtml(s.nama)).join(' &rarr; ')}.`
+      ];
+      if (fp.m) {
+        inti.push(`<strong>Memahami &mdash;</strong> peserta didik mengamati ${escapeHtml(prof.stimulus)} terkait ${t}, kemudian ${escapeHtml(prof.memahami)}.`);
+        inti.push('Guru memberikan penguatan konsep kunci dan meluruskan kesalahpahaman yang muncul.');
+      }
+      sx.forEach(s => inti.push(`<em>${escapeHtml(s.nama)}:</em> ${s.uraian(t)}`));
+      if (fp.a) {
+        inti.push(`<strong>Mengaplikasi &mdash;</strong> ${d.skenarioMengaplikasi}`);
+        inti.push('Guru berkeliling memantau, memberi pertanyaan penuntun (scaffolding) tanpa langsung memberi jawaban, dan mencatat pengamatan pada lembar observasi.');
+        inti.push('<strong>Pendampingan berdiferensiasi:</strong> peserta didik yang cepat menguasai materi menjadi tutor sebaya atau mencoba variasi yang lebih menantang; peserta didik yang memerlukan bantuan mendapat bimbingan kelompok kecil dan contoh yang lebih sederhana.');
+      }
+      if (fp.r) {
+        inti.push(`<strong>Merefleksi &mdash;</strong> setiap kelompok menyajikan ${escapeHtml(prof.produk)} (presentasi, gallery walk, atau unjuk kerja).`);
+        inti.push('Teman memberi umpan balik dengan format <em>dua bintang, satu harapan</em> (dua hal yang sudah baik dan satu saran perbaikan).');
+        inti.push(`Guru memberi penguatan, menilai produk dengan rubrik, dan bersama peserta didik menyimpulkan makna ${t} bagi kehidupan sehari-hari.`);
+      }
+
+      const penutup = [
+        'Setiap peserta didik menuliskan refleksi singkat: <em>&ldquo;Hari ini saya belajar&hellip;&rdquo;</em>, <em>&ldquo;Bagian yang paling sulit bagi saya&hellip;&rdquo;</em>, dan <em>&ldquo;Yang akan saya lakukan selanjutnya&hellip;&rdquo;</em>.',
+        escapeHtml(d.joyfulClose),
+        i === n - 1
+          ? 'Guru memberikan apresiasi atas usaha dan proses belajar peserta didik, menyampaikan tindak lanjut (pengayaan atau remedial), lalu menutup kelas dengan doa.'
+          : 'Guru memberikan apresiasi, menyampaikan gambaran kegiatan pertemuan berikutnya beserta tugas persiapan, lalu menutup kelas dengan doa.'
+      ];
+      if (isPJOK) penutup.push('Peserta didik merapikan alat dan menjaga kebersihan area latihan.');
+
+      const asesmen = [];
+      if (i === 0) asesmen.push('Diagnostik: tanya jawab dan kuis kesiapan.');
+      if (fp.m || fp.a) asesmen.push('Formatif: observasi proses (lembar observasi), LKPD, dan penilaian antar-teman.');
+      if (fp.r) asesmen.push(`Sumatif: ${escapeHtml(prof.teknik)}.`);
+
+      return { fp, tujuan, pendahuluan, inti, penutup, asesmen };
+    }
+
+    function sarana(d) {
+      const pj = d.mapelKey === 'pjok';
+      if (d.alat === 'Lengkap') return pj
+        ? 'Alat praktik tersedia untuk setiap kelompok kecil, penanda area (cone), peluit, stopwatch, lembar observasi, dan perlengkapan P3K.'
+        : 'Media dan perangkat memadai (proyektor atau layar, perangkat per kelompok, bahan praktik, dan akses internet bila tersedia), LKPD, serta buku teks.';
+      if (d.alat === 'Minimal') return pj
+        ? 'Alat modifikasi sederhana (botol bekas, tali, kapur, atau bola modifikasi), peluit, dan lembar observasi.'
+        : 'Papan tulis, kartu aktivitas, buku teks, LKPD cetak, dan bahan dari lingkungan sekitar sekolah.';
+      return pj
+        ? 'Alat praktik secukupnya yang digunakan bergiliran (rotasi pos), penanda area (cone), peluit, stopwatch, dan lembar observasi.'
+        : 'LKPD cetak, kartu aktivitas, papan tulis, buku teks, dan satu atau dua perangkat per kelompok bila ada.';
+    }
+
     function renderModulHTML(d) {
-      const dimensiText = d.dimensi.join(', ');
-      const kepsekName = d.kepsek || '.................................';
-      const nipKepsekText = d.nipKepsek || '....................';
-      const kotaTanggalText = d.kotaTanggal || '...................., ....................';
+      const prof = MAPEL_PROFIL[d.mapelKey] || DEFAULT_PROFIL;
+      const t = escapeHtml(d.materiTitle);
+      const steps = MODEL_SINTAKS[d.model] || MODEL_SINTAKS['Problem-Based Learning (PBL)'];
+      const n = d.pertemuan;
+      const th = 'p-2 border border-slate-300 font-semibold bg-slate-50';
+      const td = 'p-2 border border-slate-300';
+      const row = (a, b) => `<tr><td class="${th} w-1/3 align-top">${a}</td><td class="${td}">${b}</td></tr>`;
+      const dimensi = d.dimensi.filter(x => DIMENSI_DETAIL[x]);
+
+      const tp = [
+        `Peserta didik mampu menjelaskan konsep kunci dan makna ${t} setelah mengamati serta berdiskusi.`,
+        `Peserta didik mampu menerapkan ${t} dengan berfokus pada ${escapeHtml(d.fokus)} secara mandiri dan kolaboratif.`,
+        `Peserta didik mampu menyajikan ${escapeHtml(prof.produk)} serta memberi dan menerima umpan balik secara santun.`,
+        `Peserta didik mampu merefleksikan proses belajarnya dan merencanakan tindak lanjut belajar.`
+      ];
+
+      const pertemuanHtml = Array.from({ length: n }, (_, i) => {
+        const p = detailPertemuan(d, prof, steps, i, n);
+        return `
+          <div class="mb-5" style="page-break-inside:avoid;">
+            <p class="font-semibold text-slate-900 mb-1.5">Pertemuan ${i + 1} &mdash; Fokus pengalaman belajar: ${p.fp.label}</p>
+            <p class="text-xs text-slate-600 mb-1.5"><strong>Tujuan pertemuan:</strong> Peserta didik mampu ${p.tujuan.join('; ')}. &nbsp;<strong>Alokasi:</strong> ${escapeHtml(d.jp)}.</p>
+            <div class="overflow-x-auto">
+              <table class="w-full text-xs sm:text-sm border-collapse border border-slate-400">
+                <thead>
+                  <tr class="bg-slate-100 text-slate-900">
+                    <th class="p-2.5 border border-slate-300 text-left w-1/4">Tahap &amp; Waktu</th>
+                    <th class="p-2.5 border border-slate-300 text-left">Kegiatan Guru dan Peserta Didik</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td class="p-2.5 border border-slate-300 align-top font-semibold">Pendahuluan<br/><span class="font-normal text-xs text-slate-600">(&plusmn;${d.menitAwal || 15} Menit)</span></td>
+                    <td class="p-2.5 border border-slate-300 align-top">${listHtml(p.pendahuluan, true)}</td>
+                  </tr>
+                  <tr>
+                    <td class="p-2.5 border border-slate-300 align-top font-semibold">Kegiatan Inti<br/><span class="font-normal text-xs text-slate-600">(&plusmn;${d.menitInti || 50} Menit)</span></td>
+                    <td class="p-2.5 border border-slate-300 align-top">${listHtml(p.inti, true)}</td>
+                  </tr>
+                  <tr>
+                    <td class="p-2.5 border border-slate-300 align-top font-semibold">Penutup<br/><span class="font-normal text-xs text-slate-600">(&plusmn;${d.menitAkhir || 15} Menit)</span></td>
+                    <td class="p-2.5 border border-slate-300 align-top">${listHtml(p.penutup, true)}</td>
+                  </tr>
+                  <tr>
+                    <td class="p-2.5 border border-slate-300 align-top font-semibold">Asesmen Pertemuan</td>
+                    <td class="p-2.5 border border-slate-300 align-top">${listHtml(p.asesmen, false)}</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>`;
+      }).join('');
+
+      const rubrikBaris = [
+        { k: 'Pemahaman &amp; Keterampilan', mb: 'Memerlukan bimbingan langsung dalam menjelaskan konsep dan mempraktikkan langkah dasar.', b: 'Mampu menjelaskan konsep dan menerapkan keterampilan utama dengan benar dan konsisten.', m: 'Mampu menjelaskan dengan tepat, memvariasikan strategi secara mandiri, dan membantu teman.' },
+        { k: 'Kualitas Produk / Unjuk Kerja', mb: `${escapeHtml(prof.produk.charAt(0).toUpperCase() + prof.produk.slice(1))} belum lengkap atau belum sesuai petunjuk.`, b: 'Produk atau unjuk kerja lengkap dan sesuai petunjuk.', m: 'Produk atau unjuk kerja lengkap, tepat, rapi, dan menunjukkan pengembangan sendiri.' }
+      ].concat(dimensi.map(x => ({ k: escapeHtml(x), mb: DIMENSI_DETAIL[x].mb, b: DIMENSI_DETAIL[x].b, m: DIMENSI_DETAIL[x].m })));
+      const skorMaks = rubrikBaris.length * 3;
+
+      const obsRows = Array.from({ length: 6 }, (_, k) => `<tr><td class="${td} text-center">${k + 1}</td><td class="${td}">&nbsp;</td>${rubrikBaris.map(() => `<td class="${td}">&nbsp;</td>`).join('')}<td class="${td}">&nbsp;</td></tr>`).join('');
 
       return `
         <!-- Kop Dokumen Formal -->
         <div class="border-b-2 border-slate-900 pb-3 mb-6 text-center">
           <h2 class="text-lg sm:text-xl font-bold text-slate-900 uppercase tracking-wide">MODUL AJAR ${escapeHtml(d.mapelShort.toUpperCase())}</h2>
           <p class="text-sm font-medium text-slate-700 mt-0.5">${escapeHtml(d.sekolah)} &mdash; Tahun Pelajaran ${escapeHtml(d.tahun)}</p>
+          <p class="text-xs text-slate-600 mt-0.5">Kurikulum Merdeka &bull; Pendekatan Pembelajaran Mendalam</p>
         </div>
 
         <!-- I. Informasi Umum -->
         <div class="mb-6">
           <h3 class="text-sm font-bold text-slate-900 uppercase mb-2.5">I. Informasi Umum</h3>
           <div class="overflow-x-auto">
-            <table class="w-full text-xs sm:text-sm border-collapse border border-slate-400">
-              <tbody>
-                <tr>
-                  <td class="p-2 border border-slate-300 font-semibold bg-slate-50 w-1/3">Nama Penyusun</td>
-                  <td class="p-2 border border-slate-300">${escapeHtml(d.guru)} (NIP. ${escapeHtml(d.nip)})</td>
-                </tr>
-                <tr>
-                  <td class="p-2 border border-slate-300 font-semibold bg-slate-50">Satuan Pendidikan</td>
-                  <td class="p-2 border border-slate-300">${escapeHtml(d.sekolah)}</td>
-                </tr>
-                <tr>
-                  <td class="p-2 border border-slate-300 font-semibold bg-slate-50">Jenjang / Fase / Kelas</td>
-                  <td class="p-2 border border-slate-300">SMP / Fase D / Kelas ${escapeHtml(d.kelasRomawi)} (Semester ${escapeHtml(d.semester)})</td>
-                </tr>
-                <tr>
-                  <td class="p-2 border border-slate-300 font-semibold bg-slate-50">Mata Pelajaran</td>
-                  <td class="p-2 border border-slate-300">${escapeHtml(d.mapelName)}</td>
-                </tr>
-                <tr>
-                  <td class="p-2 border border-slate-300 font-semibold bg-slate-50">Materi Pokok</td>
-                  <td class="p-2 border border-slate-300 font-medium">${escapeHtml(d.materiTitle)}</td>
-                </tr>
-                <tr>
-                  <td class="p-2 border border-slate-300 font-semibold bg-slate-50">Elemen Capaian Pembelajaran</td>
-                  <td class="p-2 border border-slate-300">${escapeHtml(d.elemen)} (${escapeHtml(d.cpRef)})</td>
-                </tr>
-                <tr>
-                  <td class="p-2 border border-slate-300 font-semibold bg-slate-50">Alokasi Waktu &amp; Target</td>
-                  <td class="p-2 border border-slate-300">${escapeHtml(d.jp)} (${d.pertemuan} Pertemuan) &bull; ${d.siswa} Peserta Didik</td>
-                </tr>
-                <tr>
-                  <td class="p-2 border border-slate-300 font-semibold bg-slate-50">Model &amp; Pendekatan</td>
-                  <td class="p-2 border border-slate-300">${escapeHtml(d.model)} dengan pendekatan Pembelajaran Mendalam</td>
-                </tr>
-                <tr>
-                  <td class="p-2 border border-slate-300 font-semibold bg-slate-50">Sarana &amp; Pengaturan Kelas</td>
-                  <td class="p-2 border border-slate-300">${escapeHtml(d.adaptasiAlat)}</td>
-                </tr>
-                <tr>
-                  <td class="p-2 border border-slate-300 font-semibold bg-slate-50">Dimensi Profil Lulusan</td>
-                  <td class="p-2 border border-slate-300">${escapeHtml(dimensiText)}</td>
-                </tr>
-              </tbody>
-            </table>
+            <table class="w-full text-xs sm:text-sm border-collapse border border-slate-400"><tbody>
+              ${row('Nama Penyusun', `${escapeHtml(d.guru)} (NIP. ${escapeHtml(d.nip)})`)}
+              ${row('Satuan Pendidikan', escapeHtml(d.sekolah))}
+              ${row('Jenjang / Fase / Kelas', `SMP / Fase D / Kelas ${escapeHtml(d.kelasRomawi)} (Semester ${escapeHtml(d.semester)})`)}
+              ${row('Mata Pelajaran', escapeHtml(d.mapelName))}
+              ${row('Materi Pokok', `<strong>${t}</strong>`)}
+              ${row('Elemen Capaian Pembelajaran', `${escapeHtml(d.elemen)} &mdash; ${escapeHtml(d.cpRef)}`)}
+              ${row('Alokasi Waktu', `${escapeHtml(d.jp)} per pertemuan &times; ${n} pertemuan`)}
+              ${row('Model &amp; Pendekatan', `${escapeHtml(d.model)} dengan pendekatan Pembelajaran Mendalam`)}
+              ${row('Dimensi Profil Lulusan', escapeHtml(d.dimensi.join(', ')))}
+              ${row('Kompetensi Awal', `Peserta didik ${escapeHtml(prof.kompetensiAwal)}. Kesiapan awal dipetakan melalui asesmen diagnostik pada pertemuan pertama.`)}
+              ${row('Target Peserta Didik', `Peserta didik reguler Kelas ${escapeHtml(d.kelasRomawi)} (${d.siswa} orang) dengan kemampuan beragam: sebagian memerlukan pendampingan, sebagian besar mencapai tujuan secara mandiri, dan sebagian mampu diberi tantangan lanjutan.`)}
+              ${row('Sarana &amp; Prasarana', `${escapeHtml(sarana(d))}`)}
+              ${row('Pengaturan Kelas', escapeHtml(d.adaptasiAlat))}
+              ${row('Sumber Belajar', escapeHtml(prof.sumber))}
+            </tbody></table>
           </div>
         </div>
 
         <!-- II. Komponen Inti -->
-        <div class="mb-6 space-y-3 text-sm">
+        <div class="mb-6 space-y-4 text-sm">
           <h3 class="text-sm font-bold text-slate-900 uppercase mb-2">II. Komponen Inti</h3>
 
           <div>
             <p class="font-semibold text-slate-900">A. Tujuan Pembelajaran</p>
-            <p class="text-slate-700 mt-1">Setelah mengikuti rangkaian kegiatan belajar dengan model ${escapeHtml(d.model)}, peserta didik diharapkan mampu ${escapeHtml(d.fokus)} secara sadar, bekerja sama dengan baik, dan bertanggung jawab.</p>
+            <p class="text-slate-700 mt-1 mb-1">Setelah mengikuti rangkaian pembelajaran dengan model ${escapeHtml(d.model)}, peserta didik mampu:</p>
+            ${listHtml(tp, true)}
           </div>
 
           <div>
@@ -1401,95 +1755,152 @@
 
           <div>
             <p class="font-semibold text-slate-900">C. Pertanyaan Pemantik</p>
-            <ol class="list-decimal pl-5 mt-1 space-y-1 text-slate-700">
-              ${d.pemantik.map(q => `<li>${escapeHtml(q)}</li>`).join('')}
-            </ol>
+            <div class="mt-1">${listHtml(d.pemantik.map(q => escapeHtml(q)), true)}</div>
+          </div>
+
+          <div>
+            <p class="font-semibold text-slate-900">D. Kerangka Pembelajaran Mendalam</p>
+            <div class="overflow-x-auto mt-1">
+              <table class="w-full text-xs sm:text-sm border-collapse border border-slate-400"><tbody>
+                ${row('Praktik Pedagogis', `Model <strong>${escapeHtml(d.model)}</strong> dengan sintaks: ${steps.map(s => escapeHtml(s.nama)).join('; ')}. Pembelajaran berdiferensiasi dan asesmen berkelanjutan dipakai sepanjang proses.`)}
+                ${row('Kemitraan Pembelajaran', escapeHtml(prof.kemitraan.charAt(0).toUpperCase() + prof.kemitraan.slice(1)) + '.')}
+                ${row('Lingkungan Pembelajaran', escapeHtml(prof.lingkungan.charAt(0).toUpperCase() + prof.lingkungan.slice(1)) + '. Suasana kelas dijaga aman, inklusif, dan mendorong keberanian bertanya.')}
+                ${row('Pemanfaatan Digital', escapeHtml(prof.digital.charAt(0).toUpperCase() + prof.digital.slice(1)) + '.')}
+              </tbody></table>
+            </div>
+          </div>
+
+          <div>
+            <p class="font-semibold text-slate-900">E. Penerapan Tiga Prinsip Pembelajaran Mendalam</p>
+            <div class="mt-1">${listHtml([
+              `<strong>Berkesadaran:</strong> guru menyampaikan tujuan belajar di awal, mengajak peserta didik menenangkan diri dan fokus, serta meminta mereka menyadari cara berpikirnya melalui refleksi di akhir.`,
+              `<strong>Bermakna:</strong> ${t} dikaitkan dengan pengalaman nyata peserta didik dan lingkungan sekitar (${escapeHtml(prof.lingkungan)}).`,
+              `<strong>Menggembirakan:</strong> kegiatan dirancang berupa tantangan kelompok, kolaborasi, dan apresiasi agar peserta didik merasa dihargai dan menemukan &ldquo;aha&rdquo; dalam belajar.`
+            ], false)}</div>
+          </div>
+
+          <div>
+            <p class="font-semibold text-slate-900">F. Penguatan Dimensi Profil Lulusan</p>
+            <div class="mt-1">${listHtml(dimensi.map(x => `<strong>${escapeHtml(x)}:</strong> ${escapeHtml(DIMENSI_DETAIL[x].penguatan)}`), false)}</div>
           </div>
         </div>
 
         <!-- III. Kegiatan Pembelajaran -->
         <div class="mb-6 text-sm">
           <h3 class="text-sm font-bold text-slate-900 uppercase mb-2.5">III. Kegiatan Pembelajaran</h3>
-          <div class="overflow-x-auto">
-            <table class="w-full text-xs sm:text-sm border-collapse border border-slate-400">
-              <thead>
-                <tr class="bg-slate-100 text-slate-900">
-                  <th class="p-2.5 border border-slate-300 text-left w-1/4">Tahap &amp; Waktu</th>
-                  <th class="p-2.5 border border-slate-300 text-left">Deskripsi Kegiatan Guru dan Peserta Didik</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr>
-                  <td class="p-2.5 border border-slate-300 align-top font-semibold">
-                    Pendahuluan<br/>
-                    <span class="font-normal text-xs text-slate-600">(±${d.menitAwal || 15} Menit)<br/>Tahap Memahami</span>
-                  </td>
-                  <td class="p-2.5 border border-slate-300 align-top">
-                    <ol class="list-decimal pl-4 space-y-1.5 text-slate-700">
-                      <li>Guru menyapa peserta didik dengan hangat, mengecek kehadiran, memastikan kesiapan fisik/emosional, serta memimpin doa sebelum belajar.</li>
-                      <li>${escapeHtml(d.mindfulIntro)}</li>
-                      <li>Guru menyampaikan tujuan pembelajaran dan mengajak peserta didik berdiskusi singkat menjawab pertanyaan pemantik terkait materi <strong>${escapeHtml(d.materiTitle)}</strong>.</li>
-                    </ol>
-                  </td>
-                </tr>
-                <tr>
-                  <td class="p-2.5 border border-slate-300 align-top font-semibold">
-                    Kegiatan Inti<br/>
-                    <span class="font-normal text-xs text-slate-600">(±${d.menitInti || 50} Menit)<br/>Tahap Mengaplikasi</span>
-                  </td>
-                  <td class="p-2.5 border border-slate-300 align-top space-y-2 text-slate-700">
-                    <p>${skenarioMengaplikasiHtml(d)}</p>
-                    <p class="text-slate-700"><strong>Pendampingan Berdiferensiasi:</strong> Peserta didik yang sudah menguasai materi lebih cepat didorong menjadi tutor sebaya atau mencoba variasi tugas lanjutan, sementara peserta didik yang masih kesulitan mendapat pendampingan bertahap dari guru.</p>
-                  </td>
-                </tr>
-                <tr>
-                  <td class="p-2.5 border border-slate-300 align-top font-semibold">
-                    Penutup<br/>
-                    <span class="font-normal text-xs text-slate-600">(±${d.menitAkhir || 15} Menit)<br/>Tahap Merefleksi</span>
-                  </td>
-                  <td class="p-2.5 border border-slate-300 align-top">
-                    <ol class="list-decimal pl-4 space-y-1.5 text-slate-700">
-                      <li>${escapeHtml(d.joyfulClose)}</li>
-                      <li>Guru memberikan apresiasi atas usaha dan proses belajar peserta didik, lalu menyampaikan gambaran materi untuk pertemuan berikutnya dan menutup kelas dengan doa.</li>
-                    </ol>
-                  </td>
-                </tr>
-              </tbody>
-            </table>
+          <p class="text-slate-700 mb-3">Langkah pembelajaran disusun melalui tiga pengalaman belajar: <strong>Memahami</strong>, <strong>Mengaplikasi</strong>, dan <strong>Merefleksi</strong>, dengan sintaks ${escapeHtml(d.model)} dibagi ke ${n} pertemuan.</p>
+          ${pertemuanHtml}
+        </div>
+
+        <!-- IV. Asesmen -->
+        <div class="mb-6 space-y-4 text-sm">
+          <h3 class="text-sm font-bold text-slate-900 uppercase mb-2">IV. Asesmen, Pengayaan &amp; Refleksi</h3>
+
+          <div>
+            <p class="font-semibold text-slate-900">A. Rancangan Asesmen</p>
+            <div class="overflow-x-auto mt-1">
+              <table class="w-full text-xs border-collapse border border-slate-400">
+                <thead><tr class="bg-slate-100 text-slate-900 text-left">
+                  <th class="p-2 border border-slate-300">Jenis</th><th class="p-2 border border-slate-300">Waktu</th><th class="p-2 border border-slate-300">Teknik</th><th class="p-2 border border-slate-300">Instrumen</th>
+                </tr></thead>
+                <tbody>
+                  <tr><td class="${td} font-semibold">Diagnostik</td><td class="${td}">Awal, Pertemuan 1</td><td class="${td}">Tanya jawab pemantik dan kuis singkat kesiapan</td><td class="${td}">Daftar pertanyaan 3&ndash;5 butir dan catatan kesiapan peserta didik</td></tr>
+                  <tr><td class="${td} font-semibold">Formatif</td><td class="${td}">Setiap pertemuan</td><td class="${td}">Observasi proses, penilaian diri dan antar-teman, serta LKPD</td><td class="${td}">Lembar observasi, LKPD, dan format umpan balik</td></tr>
+                  <tr><td class="${td} font-semibold">Sumatif</td><td class="${td}">Akhir pertemuan ke-${n}</td><td class="${td}">${escapeHtml(prof.teknik.charAt(0).toUpperCase() + prof.teknik.slice(1))}</td><td class="${td}">Rubrik penilaian (di bawah) dan butir soal atau tugas sesuai teknik</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div>
+            <p class="font-semibold text-slate-900">B. Rubrik Penilaian</p>
+            <div class="overflow-x-auto mt-1">
+              <table class="w-full text-xs border-collapse border border-slate-400">
+                <thead><tr class="bg-slate-100 text-slate-900 text-left">
+                  <th class="p-2 border border-slate-300">Kriteria</th><th class="p-2 border border-slate-300">Mulai Berkembang (1)</th><th class="p-2 border border-slate-300">Berkembang (2)</th><th class="p-2 border border-slate-300">Mahir (3)</th>
+                </tr></thead>
+                <tbody>
+                  ${rubrikBaris.map(r => `<tr><td class="${td} font-semibold align-top">${r.k}</td><td class="${td} align-top">${r.mb}</td><td class="${td} align-top">${r.b}</td><td class="${td} align-top">${r.m}</td></tr>`).join('')}
+                </tbody>
+              </table>
+            </div>
+            <p class="text-xs text-slate-700 mt-1.5"><strong>Pengolahan nilai:</strong> Nilai = (jumlah skor yang diperoleh &divide; ${skorMaks}) &times; 100. Ketuntasan mengacu pada Kriteria Ketercapaian Tujuan Pembelajaran (KKTP) yang ditetapkan sekolah.</p>
+          </div>
+
+          <div>
+            <p class="font-semibold text-slate-900">C. Pengayaan dan Remedial</p>
+            <div class="mt-1">${listHtml([
+              '<strong>Pengayaan</strong> (kategori Mahir): menjadi tutor sebaya, mengerjakan tantangan atau kasus yang lebih kompleks, dan mengembangkan produk ke tingkat yang lebih lanjut.',
+              '<strong>Remedial</strong> (kategori Mulai Berkembang): bimbingan kelompok kecil pada bagian yang belum dipahami, pengulangan dengan contoh atau media yang lebih sederhana, pendampingan tutor sebaya, lalu asesmen ulang.',
+              '<strong>Diferensiasi</strong>: konten (variasi bahan dan tingkat kesulitan), proses (pilihan peran dan cara kerja), serta produk (pilihan bentuk penyajian) disesuaikan dengan kesiapan dan minat peserta didik.'
+            ], false)}</div>
+          </div>
+
+          <div>
+            <p class="font-semibold text-slate-900">D. Refleksi</p>
+            <p class="text-slate-700 mt-1"><strong>Refleksi peserta didik:</strong> Apa yang paling bermakna bagi saya hari ini? Bagian mana yang masih sulit? Bagaimana saya akan memakai pelajaran ini dalam kehidupan sehari-hari?</p>
+            <p class="text-slate-700 mt-1"><strong>Refleksi guru:</strong> Apakah tujuan pembelajaran tercapai? Strategi apa yang efektif dan apa yang perlu diperbaiki? Peserta didik mana yang memerlukan pendampingan lanjutan?</p>
           </div>
         </div>
 
-        <!-- IV. Asesmen, Pengayaan & Remedial -->
-        <div class="mb-6 space-y-3 text-sm">
-          <h3 class="text-sm font-bold text-slate-900 uppercase mb-2">IV. Asesmen &amp; Tindak Lanjut</h3>
-          <p class="text-slate-700">Penilaian dilakukan melalui pengamatan langsung selama aktivitas berlangsung (formatif), penilaian antar-teman, serta catatan refleksi di akhir pertemuan.</p>
-          <div class="overflow-x-auto">
-            <table class="w-full text-xs border-collapse border border-slate-400">
-              <thead>
-                <tr class="bg-slate-100 text-slate-900 text-left">
-                  <th class="p-2 border border-slate-300">Kriteria</th>
-                  <th class="p-2 border border-slate-300">Mulai Berkembang</th>
-                  <th class="p-2 border border-slate-300">Berkembang</th>
-                  <th class="p-2 border border-slate-300">Mahir</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr>
-                  <td class="p-2 border border-slate-300 font-semibold">Pemahaman &amp; Keterampilan</td>
-                  <td class="p-2 border border-slate-300">Memerlukan bimbingan langsung dalam mempraktikkan langkah dasar.</td>
-                  <td class="p-2 border border-slate-300">Mampu menerapkan konsep dan keterampilan utama dengan konsisten.</td>
-                  <td class="p-2 border border-slate-300">Mampu memvariasikan strategi secara mandiri dan membantu teman.</td>
-                </tr>
-                <tr>
-                  <td class="p-2 border border-slate-300 font-semibold">Sikap &amp; Kerja Sama</td>
-                  <td class="p-2 border border-slate-300">Masih perlu diingatkan untuk terlibat aktif dan menaati aturan.</td>
-                  <td class="p-2 border border-slate-300">Aktif bekerja sama, sportif, dan menghargai peran teman.</td>
-                  <td class="p-2 border border-slate-300">Menunjukkan inisiatif, empati, dan kepemimpinan positif di kelompok.</td>
-                </tr>
-              </tbody>
-            </table>
+        <!-- Lampiran -->
+        <div style="page-break-before:always;"></div>
+        <div class="mb-6 space-y-5 text-sm">
+          <h3 class="text-sm font-bold text-slate-900 uppercase mb-2">V. Lampiran</h3>
+
+          <div>
+            <p class="font-semibold text-slate-900">Lampiran 1. Lembar Kerja Peserta Didik (LKPD): ${t}</p>
+            <div class="overflow-x-auto mt-1">
+              <table class="w-full text-xs sm:text-sm border-collapse border border-slate-400"><tbody>
+                ${row('Kelompok / Kelas', '..................................... / Kelas ' + escapeHtml(d.kelasRomawi))}
+                ${row('Anggota Kelompok', '1. ................................ &nbsp; 2. ................................<br/>3. ................................ &nbsp; 4. ................................')}
+                ${row('Tujuan', `Memahami dan menerapkan ${t}, lalu menyajikan hasilnya (${escapeHtml(prof.produk)}).`)}
+                ${row('Petunjuk', 'Bacalah setiap langkah, bagi peran dalam kelompok, kerjakan bersama, dan tanyakan kepada guru bila ada yang belum jelas.')}
+              </tbody></table>
+            </div>
+            <p class="font-semibold text-slate-800 mt-2">Kegiatan 1 &mdash; Memahami</p>
+            <p class="text-slate-700">Amati ${escapeHtml(prof.stimulus)}. Tuliskan: (a) hal yang sudah saya ketahui tentang ${t}: .......................; (b) pertanyaan yang ingin saya cari tahu: .......................</p>
+            <p class="font-semibold text-slate-800 mt-2">Kegiatan 2 &mdash; Mengaplikasi</p>
+            <div class="overflow-x-auto mt-1">
+              <table class="w-full text-xs border-collapse border border-slate-400">
+                <thead><tr class="bg-slate-100 text-left"><th class="p-2 border border-slate-300 w-10">No</th><th class="p-2 border border-slate-300">Langkah / Kegiatan yang dilakukan</th><th class="p-2 border border-slate-300">Hasil / Temuan</th><th class="p-2 border border-slate-300">Catatan</th></tr></thead>
+                <tbody>${[1, 2, 3, 4].map(k => `<tr><td class="${td} text-center">${k}</td><td class="${td}">&nbsp;</td><td class="${td}">&nbsp;</td><td class="${td}">&nbsp;</td></tr>`).join('')}</tbody>
+              </table>
+            </div>
+            <p class="font-semibold text-slate-800 mt-2">Kegiatan 3 &mdash; Merefleksi</p>
+            ${listHtml([
+              `Apa kesimpulan kelompok kami tentang ${t}?`,
+              'Bagian mana yang paling menantang dan bagaimana kami mengatasinya?',
+              'Bagaimana pelajaran ini dapat kami pakai dalam kehidupan sehari-hari?'
+            ], true)}
           </div>
-          <p class="text-xs text-slate-700"><strong>Pengayaan &amp; Remedial:</strong> Peserta didik pada kategori <em>Mahir</em> diberikan tugas pengayaan/peran pendamping kelompok, sedangkan peserta didik kategori <em>Mulai Berkembang</em> diberikan latihan ulang bertahap sesuai kebutuhan.</p>
+
+          <div>
+            <p class="font-semibold text-slate-900">Lampiran 2. Lembar Observasi dan Penilaian (skor 1&ndash;3 sesuai rubrik)</p>
+            <div class="overflow-x-auto mt-1">
+              <table class="w-full text-xs border-collapse border border-slate-400">
+                <thead><tr class="bg-slate-100 text-left"><th class="p-2 border border-slate-300 w-10">No</th><th class="p-2 border border-slate-300">Nama Peserta Didik</th>${rubrikBaris.map(r => `<th class="p-2 border border-slate-300">${r.k}</th>`).join('')}<th class="p-2 border border-slate-300">Nilai</th></tr></thead>
+                <tbody>${obsRows}</tbody>
+              </table>
+            </div>
+          </div>
+
+          <div>
+            <p class="font-semibold text-slate-900">Lampiran 3. Bahan Bacaan dan Glosarium</p>
+            <p class="text-slate-700 mt-1"><strong>Bahan bacaan peserta didik dan guru:</strong> rangkum konsep kunci ${t} dari sumber belajar berikut, lalu lengkapi sesuai kebutuhan kelas: ${escapeHtml(prof.sumber)}.</p>
+            <p class="text-slate-700 mt-1"><strong>Konsep kunci yang dirangkum:</strong> (1) ................................ (2) ................................ (3) ................................</p>
+            <p class="text-slate-700 mt-1"><strong>Glosarium:</strong> ................................ : ................................</p>
+          </div>
+
+          <div>
+            <p class="font-semibold text-slate-900">Lampiran 4. Daftar Pustaka</p>
+            ${listHtml([
+              `Kementerian Pendidikan Dasar dan Menengah. ${escapeHtml(d.cpRef)}. Capaian Pembelajaran ${escapeHtml(d.mapelName)}.`,
+              'Kementerian Pendidikan Dasar dan Menengah. Peraturan Menteri Pendidikan Dasar dan Menengah Nomor 10 Tahun 2025 tentang Standar Kompetensi Lulusan (Dimensi Profil Lulusan).',
+              'Kementerian Pendidikan Dasar dan Menengah. Panduan Pembelajaran dan Asesmen Kurikulum Merdeka serta Naskah Akademik Pembelajaran Mendalam.',
+              escapeHtml(prof.sumber) + '.'
+            ], true)}
+          </div>
         </div>
 
         ${renderSignatureBlock(d)}
@@ -2014,7 +2425,9 @@ INSTRUKSI PENYUSUNAN:
           .underline { text-decoration: underline; }
           .uppercase { text-transform: uppercase; }
           .border-b-2 { border-bottom: 2px solid #0f172a; padding-bottom: 8px; margin-bottom: 14px; }
-          ol { margin: 4px 0; padding-left: 22px; }
+          ol, ul { margin: 4px 0; padding-left: 22px; }
+          .align-top { vertical-align: top; }
+          em { font-style: italic; }
         </style></head>
         <body>${activePanel.innerHTML}</body></html>
       `;
